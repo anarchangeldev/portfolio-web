@@ -19,7 +19,7 @@ export interface Project {
 export const siteConfig = {
   name: 'Lukáš Petráček',
   nickname: 'anarchangel', // default — change this to whatever alias you want
-  location: 'Czechia' ,
+  location: 'Czechia',
 
   socials: {
     github: 'https://github.com/anarchangeldev',
