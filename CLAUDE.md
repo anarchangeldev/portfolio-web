@@ -26,6 +26,28 @@ siteConfig.skills[]         — { category, items: [{ name, percent? }] }
 siteConfig.projects[]       — { name, description, tags, repoUrl?, liveUrl? }
 ```
 
+## Localization
+
+Two languages: English (`en`) and Czech (`cs`). Client-side only — no URL changes, no SSR routing.
+
+**All UI strings:** `lib/translations.ts` — `Translations` type + `en` and `cs` objects + `translations` record.
+**Locale type/list:** `lib/locales.ts`
+**Context/state:** `components/LocaleProvider.tsx` — reads/writes `localStorage('locale')`, sets `document.documentElement.lang`, exports `useLocale()` hook.
+**Switcher:** `components/LocaleSwitcher.tsx` — two inline buttons `[EN]` `[CS]` in the Navbar.
+
+Consuming a translation in a component:
+```tsx
+'use client';
+import { useLocale } from './LocaleProvider';
+const { t, locale } = useLocale();
+// use t.nav.about, t.site.bio, t.contact.submit etc.
+```
+
+**What is translated:** nav labels, bio, job title, about-section labels, scroll hint, form labels/placeholders/messages, projects empty state.
+**What stays in English (TUI aesthetic):** terminal commands (`$ whoami`, `$ ls -la skills/`), file names (`about.txt`, `skills/`), social link labels (`github↗`), `> Exit code: 0`.
+
+To add a string: add it to `Translations` type in `lib/translations.ts`, then add EN + CS values to both locale objects.
+
 ## Themes
 
 Five themes defined as CSS custom properties. Theme is set via `data-theme` attribute on `<html>`.

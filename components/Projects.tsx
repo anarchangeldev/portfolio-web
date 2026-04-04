@@ -1,7 +1,10 @@
+'use client';
 import { TerminalChrome } from './TerminalChrome';
+import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
 
 export function Projects() {
+  const { t } = useLocale();
   const projects = siteConfig.projects;
 
   return (
@@ -19,9 +22,9 @@ export function Projects() {
         {projects.length === 0 ? (
           <TerminalChrome title="projects/">
             <div className="font-mono text-sm space-y-1 text-[var(--muted)]">
-              <p><span className="text-[var(--primary)]">//</span> no projects yet</p>
-              <p><span className="text-[var(--primary)]">//</span> add entries to config/content.ts to show them here</p>
-              <p><span className="text-[var(--primary)]">//</span> this section is hidden in production</p>
+              <p><span className="text-[var(--primary)]">//</span> {t.projects.empty.noProjects}</p>
+              <p><span className="text-[var(--primary)]">//</span> {t.projects.empty.addEntry}</p>
+              <p><span className="text-[var(--primary)]">//</span> {t.projects.empty.hiddenInProd}</p>
             </div>
           </TerminalChrome>
         ) : (
@@ -31,7 +34,6 @@ export function Projects() {
                 key={project.name}
                 className="border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition-colors group"
               >
-                {/* Card title bar */}
                 <div className="flex items-center gap-2 px-4 py-2 border-b border-[var(--border)]">
                   <div className="flex gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-red-500/50 block" />
@@ -43,13 +45,10 @@ export function Projects() {
                   </span>
                 </div>
 
-                {/* Card body */}
                 <div className="p-4 font-mono text-sm space-y-3">
                   <p className="text-[var(--text-body)] leading-relaxed text-xs">
                     {project.description}
                   </p>
-
-                  {/* Tags */}
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <span
@@ -60,8 +59,6 @@ export function Projects() {
                       </span>
                     ))}
                   </div>
-
-                  {/* Links */}
                   <div className="flex gap-3 text-xs pt-1">
                     {project.repoUrl && (
                       <a

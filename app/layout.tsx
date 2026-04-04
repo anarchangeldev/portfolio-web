@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { LocaleProvider } from '@/components/LocaleProvider';
 import { Navbar } from '@/components/Navbar';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -34,7 +35,7 @@ export default function RootLayout({
       className={jetbrainsMono.variable}
     >
       <head>
-        {/* Restore theme from localStorage before first paint — prevents flash */}
+        {/* Restore theme and locale from localStorage before first paint — prevents flash */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -42,14 +43,20 @@ export default function RootLayout({
                 var t = localStorage.getItem('theme');
                 if (t) document.documentElement.setAttribute('data-theme', t);
               } catch(e) {}
+              try {
+                var l = localStorage.getItem('locale');
+                if (l === 'cs') document.documentElement.lang = 'cs';
+              } catch(e) {}
             `,
           }}
         />
       </head>
       <body className="min-h-screen">
         <ThemeProvider>
-          <Navbar />
-          {children}
+          <LocaleProvider>
+            <Navbar />
+            {children}
+          </LocaleProvider>
         </ThemeProvider>
         <Analytics />
       </body>

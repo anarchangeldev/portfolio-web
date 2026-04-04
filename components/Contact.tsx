@@ -1,11 +1,13 @@
 'use client';
 import { useState, FormEvent } from 'react';
 import { TerminalChrome } from './TerminalChrome';
+import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
 
 type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 export function Contact() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<FormStatus>('idle');
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -14,7 +16,6 @@ export function Contact() {
 
     const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
     if (!formspreeId) {
-      // No Formspree ID configured — show a helpful error
       setStatus('error');
       return;
     }
@@ -45,26 +46,44 @@ export function Contact() {
           <div className="font-mono text-sm space-y-6">
             {status === 'sent' ? (
               <div className="space-y-2">
-                <p className="text-[var(--primary)]">&gt; Message sent successfully.</p>
+                <p className="text-[var(--primary)]">{t.contact.success.message}</p>
                 <p className="text-[var(--muted)]">&gt; Exit code: 0</p>
                 <button
                   onClick={() => setStatus('idle')}
                   className="mt-4 text-[var(--accent)] hover:underline text-xs"
                 >
-                  &gt; send another
+                  {t.contact.success.sendAnother}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <FormField id="name"    label="name"    type="text"  required />
-                <FormField id="email"   label="email"   type="email" required />
-                <FormField id="message" label="message" type="textarea" required />
+                <FormField
+                  id="name"
+                  label={t.contact.fields.name}
+                  placeholder={t.contact.placeholder('name')}
+                  type="text"
+                  required
+                />
+                <FormField
+                  id="email"
+                  label={t.contact.fields.email}
+                  placeholder={t.contact.placeholder('email')}
+                  type="email"
+                  required
+                />
+                <FormField
+                  id="message"
+                  label={t.contact.fields.message}
+                  placeholder={t.contact.placeholder('message')}
+                  type="textarea"
+                  required
+                />
 
                 {status === 'error' && (
                   <p className="text-red-400 text-xs">
                     &gt; Error: {process.env.NEXT_PUBLIC_FORMSPREE_ID
-                      ? 'Submission failed. Try again.'
-                      : 'NEXT_PUBLIC_FORMSPREE_ID not set in .env.local'}
+                      ? t.contact.error.failed
+                      : t.contact.error.noId}
                   </p>
                 )}
 
@@ -73,17 +92,15 @@ export function Contact() {
                   disabled={status === 'sending'}
                   className="px-6 py-2 border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--bg)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-xs"
                 >
-                  {status === 'sending' ? '[ sending... ]' : '[ send_message ]'}
+                  {status === 'sending' ? t.contact.sending : t.contact.submit}
                 </button>
               </form>
             )}
 
-            {/* Divider */}
             <div className="h-px bg-[var(--border)]" />
 
-            {/* Alt contact */}
             <div className="text-[var(--muted)] space-y-1 text-xs">
-              <p>// or reach me directly:</p>
+              <p>{t.contact.altContact}</p>
               <p>
                 &gt;{' '}
                 <a
@@ -115,11 +132,13 @@ export function Contact() {
 function FormField({
   id,
   label,
+  placeholder,
   type,
   required,
 }: {
   id: string;
   label: string;
+  placeholder: string;
   type: 'text' | 'email' | 'textarea';
   required?: boolean;
 }) {
@@ -142,7 +161,7 @@ function FormField({
             required={required}
             rows={4}
             className={baseClass + ' resize-none'}
-            placeholder={`// your ${label} here`}
+            placeholder={placeholder}
           />
         ) : (
           <input
@@ -151,7 +170,7 @@ function FormField({
             type={type}
             required={required}
             className={baseClass}
-            placeholder={`// ${label}`}
+            placeholder={placeholder}
           />
         )}
       </div>

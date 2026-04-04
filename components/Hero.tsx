@@ -1,20 +1,25 @@
 'use client';
 import { useMemo } from 'react';
 import { useTypewriter } from '@/lib/useTypewriter';
+import { useLocale } from './LocaleProvider';
 import { BlinkingCursor } from './BlinkingCursor';
 import { siteConfig } from '@/config/content';
 
 export function Hero() {
+  const { locale, t } = useLocale();
+
   const lines = useMemo(
     () => [
       `> ${siteConfig.name}`,
-      `> ${siteConfig.title}`,
+      `> ${t.site.jobTitle}`,
       `> Java · TypeScript · ${siteConfig.location}`,
     ],
-    []
+    // locale drives the rebuild; t.site.jobTitle changes with it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [locale]
   );
 
-  const { completedLines, currentTyping, isDone } = useTypewriter(lines, 45, 350);
+  const { completedLines, currentTyping, isDone } = useTypewriter(lines, 45, 350, locale);
 
   return (
     <section
@@ -38,24 +43,18 @@ export function Hero() {
 
           {/* Body */}
           <div className="p-8 sm:p-12">
-            {/* Big name / logo */}
             <div className="mb-8">
               <p className="text-xs font-mono text-[var(--muted)] mb-3">
                 $ whoami --verbose
               </p>
-              <h1
-                className="text-5xl sm:text-7xl font-mono font-bold tracking-tight text-[var(--primary)] hero-glow"
-              >
+              <h1 className="text-5xl sm:text-7xl font-mono font-bold tracking-tight text-[var(--primary)] hero-glow">
                 {siteConfig.nickname}
               </h1>
             </div>
 
-            {/* Typewriter output */}
             <div className="font-mono text-sm space-y-1 min-h-[5rem]">
               {completedLines.map((line, i) => (
-                <p key={i} className="text-[var(--secondary)]">
-                  {line}
-                </p>
+                <p key={i} className="text-[var(--secondary)]">{line}</p>
               ))}
               {!isDone && (
                 <p className="text-[var(--secondary)]">
@@ -70,7 +69,6 @@ export function Hero() {
               )}
             </div>
 
-            {/* Social links */}
             <div className="mt-8 flex flex-wrap gap-3 font-mono text-xs">
               <a
                 href={siteConfig.socials.github}
@@ -92,9 +90,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Scroll hint */}
         <p className="mt-6 text-center text-xs font-mono text-[var(--muted)] animate-pulse">
-          scroll down ↓
+          {t.hero.scrollHint}
         </p>
       </div>
     </section>
