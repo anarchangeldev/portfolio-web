@@ -1,18 +1,21 @@
 'use client';
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { ThemeSwitcher } from './ThemeSwitcher';
+import { LocaleSwitcher } from './LocaleSwitcher';
+import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
 
-const navLinks = [
-  { href: '#about',   label: 'about'   },
-  { href: '#skills',  label: 'skills'  },
-  { href: '#contact', label: 'contact' },
-];
-
 export function Navbar() {
+  const { t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  // Computed inside component — depends on translated t.nav.*
+  const navLinks = [
+    { href: '#about',   label: t.nav.about   },
+    { href: '#skills',  label: t.nav.skills  },
+    { href: '#contact', label: t.nav.contact },
+  ];
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -78,10 +81,15 @@ export function Navbar() {
           <div className="w-px h-4 bg-[var(--border)] mx-2" />
 
           <ThemeSwitcher />
+
+          <div className="w-px h-4 bg-[var(--border)] mx-1" />
+
+          <LocaleSwitcher />
         </div>
 
-        {/* Mobile: theme + hamburger */}
-        <div className="flex sm:hidden items-center gap-3">
+        {/* Mobile: locale + theme + hamburger */}
+        <div className="flex sm:hidden items-center gap-2">
+          <LocaleSwitcher />
           <ThemeSwitcher />
           <button
             onClick={() => setMenuOpen((o) => !o)}

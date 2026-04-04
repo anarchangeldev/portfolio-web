@@ -1,7 +1,11 @@
+'use client';
 import { TerminalChrome } from './TerminalChrome';
+import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
 
 export function About() {
+  const { t } = useLocale();
+
   return (
     <section id="about" className="px-4 py-20">
       <div className="max-w-3xl mx-auto">
@@ -13,26 +17,23 @@ export function About() {
           <div className="font-mono text-sm space-y-6">
             {/* Identity block */}
             <div className="space-y-1.5">
-              <InfoRow label="name"     value={siteConfig.name} />
-              <InfoRow label="alias"    value={siteConfig.nickname} />
-              <InfoRow label="role"     value={siteConfig.title} />
-              <InfoRow label="location" value={siteConfig.location} />
+              <InfoRow label={t.about.labels.name}     value={siteConfig.name} />
+              <InfoRow label={t.about.labels.alias}    value={siteConfig.nickname} />
+              <InfoRow label={t.about.labels.role}     value={t.site.jobTitle} />
+              <InfoRow label={t.about.labels.location} value={siteConfig.location} />
             </div>
 
-            {/* Divider */}
             <div className="h-px bg-[var(--border)]" />
 
-            {/* Bio */}
             <p className="text-[var(--text-body)] leading-relaxed">
-              {siteConfig.bio}
+              {t.site.bio}
             </p>
 
-            {/* Divider */}
             <div className="h-px bg-[var(--border)]" />
 
             {/* Languages */}
             <div>
-              <p className="text-[var(--muted)] text-xs mb-2">// spoken languages</p>
+              <p className="text-[var(--muted)] text-xs mb-2">{t.about.spokenLanguages}</p>
               {siteConfig.languages.map((lang) => (
                 <p key={lang.name} className="text-[var(--secondary)]">
                   <span className="text-[var(--primary)] mr-2">&gt;</span>

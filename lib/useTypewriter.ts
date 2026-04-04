@@ -1,12 +1,27 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-export function useTypewriter(lines: string[], speed = 40, lineDelay = 400) {
+export function useTypewriter(
+  lines: string[],
+  speed = 40,
+  lineDelay = 400,
+  resetKey?: string,
+) {
   const [completedLines, setCompletedLines] = useState<string[]>([]);
   const [currentTyping, setCurrentTyping] = useState('');
   const [lineIdx, setLineIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [isDone, setIsDone] = useState(false);
+
+  // Reset animation when resetKey changes (e.g. locale switch)
+  useEffect(() => {
+    if (resetKey === undefined) return;
+    setCompletedLines([]);
+    setCurrentTyping('');
+    setLineIdx(0);
+    setCharIdx(0);
+    setIsDone(false);
+  }, [resetKey]);
 
   useEffect(() => {
     if (lineIdx >= lines.length) {
