@@ -18,10 +18,8 @@ export interface Project {
 
 export const siteConfig = {
   name: 'Lukáš Petráček',
-  nickname: 'anarchangel',
+  nickname: 'anarchangel', // default — change this to whatever alias you want
   location: 'Czechia',
-  title: 'Backend Engineer',
-  bio: 'Backend developer focused on building reliable, scalable systems. Passionate about clean architecture and well-crafted APIs. When not writing Java, I explore TypeScript on the side.',
 
   socials: {
     github: 'https://github.com/anarchangeldev',
@@ -37,22 +35,25 @@ export const siteConfig = {
     {
       category: 'languages',
       items: [
-        { name: 'Java',       percent: 80 },
+        { name: 'Java',       percent: 90 },
         { name: 'TypeScript', percent: 60 },
         { name: 'SQL',        percent: 70 },
+        { name: 'MongoDB',        percent: 80 },
       ],
     },
     {
       category: 'backend',
       items: [
         { name: 'Spring Boot', percent: 75 },
-        { name: 'REST APIs',   percent: 80 },
+        { name: 'REST APIs',   percent: 100 },
       ],
     },
     {
       category: 'tools',
       items: [
         { name: 'Git',    percent: 75 },
+        { name: 'Vaadin',    percent: 60 },
+        { name: 'Kubernetes', percent: 60 },
         { name: 'Docker', percent: 50 },
       ],
     },

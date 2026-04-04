@@ -10,7 +10,6 @@ export function Hero() {
 
   const lines = useMemo(
     () => [
-      `> ${siteConfig.name}`,
       `> ${t.site.jobTitle}`,
       `> Java · TypeScript · ${siteConfig.location}`,
     ],
@@ -37,7 +36,7 @@ export function Hero() {
               <span className="w-3 h-3 rounded-full bg-green-500/70 block" />
             </div>
             <span className="text-xs font-mono text-[var(--muted)] flex-1 text-center select-none">
-              anarchangel@portfolio:~$
+              {siteConfig.nickname}@portfolio:~$
             </span>
           </div>
 
@@ -48,8 +47,11 @@ export function Hero() {
                 $ whoami --verbose
               </p>
               <h1 className="text-5xl sm:text-7xl font-mono font-bold tracking-tight text-[var(--primary)] hero-glow">
-                {siteConfig.nickname}
+                {siteConfig.name}
               </h1>
+              <p className="mt-2 font-mono text-lg text-[var(--secondary)]">
+                <span className="text-[var(--muted)]">~/</span>{siteConfig.nickname}
+              </p>
             </div>
 
             <div className="font-mono text-sm space-y-1 min-h-[5rem]">

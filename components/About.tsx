@@ -38,7 +38,7 @@ export function About() {
                 <p key={lang.name} className="text-[var(--secondary)]">
                   <span className="text-[var(--primary)] mr-2">&gt;</span>
                   <span className="inline-block w-10">{lang.name.toLowerCase()}</span>
-                  <span className="text-[var(--muted)] mx-2">::</span>
+                  <span className="text-[var(--muted)] mx-2"> ::</span>
                   <span className="text-[var(--accent)]">{lang.level.toLowerCase()}</span>
                 </p>
               ))}
