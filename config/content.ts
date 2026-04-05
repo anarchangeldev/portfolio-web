@@ -101,14 +101,12 @@ export const siteConfig = {
   ] as SkillCategory[],
 
   projects: [
-    // Uncomment and fill in when you have projects:
-    // {
-    //   name: 'project-name',
-    //   description: 'What this project does and why it matters.',
-    //   tags: ['java', 'spring', 'postgres'],
-    //   repoUrl: 'https://github.com/USERNAME/repo',
-    //   liveUrl: '',
-    // },
+    {
+      name: 'portfolio-web',
+      description: 'This portfolio site — built with Next.js, TypeScript, Tailwind CSS v4, and a TUI/terminal aesthetic.',
+      tags: ['next.js', 'typescript', 'tailwind'],
+      repoUrl: 'https://github.com/anarchangeldev/portfolio-web',
+    },
   ] as Project[],
 
   experience: [

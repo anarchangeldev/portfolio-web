@@ -4,15 +4,18 @@ import { Skills } from '@/components/Skills';
 import { Experience } from '@/components/Experience';
 import { Projects } from '@/components/Projects';
 import { Contact } from '@/components/Contact';
+import { showProjectsFlag } from '@/lib/flags';
 
-export default function Home() {
+export default async function Home() {
+  const showProjects = await showProjectsFlag();
+
   return (
     <main>
       <Hero />
       <About />
       <Skills />
       <Experience />
-      {process.env.NODE_ENV !== 'production' && <Projects />}
+      {showProjects && <Projects />}
       <Contact />
     </main>
   );
