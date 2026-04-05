@@ -3,13 +3,15 @@ import { useState, FormEvent } from 'react';
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
-import { commentPrefix } from '@/config/content'
+import { commentPrefix } from '@/config/content';
+import { useCommandTyping } from '@/lib/useCommandTyping';
 
 type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 export function Contact() {
   const { t } = useLocale();
   const [status, setStatus] = useState<FormStatus>('idle');
+  const { ref, displayed, done } = useCommandTyping('$ ./send_message.sh');
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,11 +40,16 @@ export function Contact() {
 
   return (
     <section id="contact" className="px-4 py-20 pb-32">
-      <div className="max-w-3xl mx-auto">
-        <p className="font-mono text-sm text-[var(--primary)] mb-4">
-          <span className="text-[var(--muted)]">$</span> ./send_message.sh
+      <div className="max-w-3xl mx-auto" ref={ref as React.RefObject<HTMLDivElement>}>
+        <p className="font-mono text-sm text-[var(--primary)] mb-4 min-h-[1.25rem]">
+          {done ? (
+            <><span className="text-[var(--muted)]">$</span> ./send_message.sh</>
+          ) : (
+            <>{displayed}<span className="cursor-blink">▌</span></>
+          )}
         </p>
 
+        <div className={`transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
         <TerminalChrome title="contact.sh">
           <div className="font-mono text-sm space-y-6">
             {status === 'sent' ? (
@@ -125,6 +132,7 @@ export function Contact() {
             </div>
           </div>
         </TerminalChrome>
+        </div>
       </div>
     </section>
   );

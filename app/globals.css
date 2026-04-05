@@ -105,6 +105,86 @@ body {
   animation: blink 1s step-end infinite;
 }
 
+/* ─── CRT Boot Animations ──────────────────────────────────────────────────── */
+
+@keyframes crt-expand {
+  0%   { clip-path: inset(50% 0); opacity: 0.7; }
+  40%  { clip-path: inset(20% 0); opacity: 1;   }
+  100% { clip-path: inset(0% 0);  opacity: 1;   }
+}
+
+@keyframes crt-collapse {
+  0%   { clip-path: inset(0% 0);  opacity: 1;   }
+  60%  { clip-path: inset(20% 0); opacity: 0.8; }
+  100% { clip-path: inset(50% 0); opacity: 0;   }
+}
+
+@keyframes crt-beam-fade {
+  0%, 50% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+@keyframes crt-fade-out {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes crt-blast {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: 0.85; }
+  55%  { transform: translate(-50%, -50%) scale(1.1); opacity: 0.5;  }
+  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0;    }
+}
+
+@keyframes crt-flicker {
+  0%, 97%, 100% { opacity: 1;    }
+  98%           { opacity: 0.93; }
+  99%           { opacity: 0.97; }
+}
+
+/* Boot screen scanlines — no media query, shown on all sizes during boot */
+.boot-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 2px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+}
+
+/* ─── Persistent CRT Overlay — desktop only ────────────────────────────────── */
+
+@media (min-width: 1024px) {
+  /* Scanlines + vignette in one element — avoids two separate composite layers */
+  .crt-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background:
+      radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.07) 2px,
+        rgba(0, 0, 0, 0.07) 4px
+      );
+  }
+
+  .crt-flicker-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    background: rgba(255, 255, 255, 0.015);
+    animation: crt-flicker 8s step-end infinite;
+  }
+}
+
 /* Hero glow — uses current theme primary */
 .hero-glow {
   text-shadow:

@@ -26,6 +26,31 @@ export interface Experience {
   url?: string;
 }
 
+// ─── Animation timings ────────────────────────────────────────────────────────
+// All durations in milliseconds unless the key ends with `S` (seconds).
+// Tweak these to speed up or slow down every animated element site-wide.
+
+export const animationConfig = {
+  // Boot screen phases
+  boot: {
+    crtOnMs:          800,   // how long the beam + screen-expand phase lasts
+    expandDurationS:  0.7,   // crt-expand CSS animation duration (seconds)
+    expandDelayS:     0.1,   // delay before expand starts so beam shows first (seconds)
+    beamFadeDurationS: 0.8,  // crt-beam-fade CSS animation duration (seconds)
+    typingCharMs:     5,    // ms per character while typing boot lines
+    typingLineMs:     68,    // ms pause between lines
+    typingBlankLineMs: 30,   // ms pause after blank (empty) lines
+    postTypingPauseMs: 475,  // ms pause after last line before collapse
+    crtOffMs:         450,   // how long the collapse animation phase lasts
+    collapseDurationS: 0.45, // crt-collapse CSS animation duration (seconds)
+  },
+
+  // Section command typing ($ whoami, $ ls -la skills/, etc.)
+  commandTyping: {
+    charMs: 20, // ms per character
+  },
+};
+
 // Character(s) used as the comment prefix in the TUI aesthetic.
 // Shown before comment-style lines (e.g. "// spoken languages", "// no projects yet").
 export const commentPrefix = '//';

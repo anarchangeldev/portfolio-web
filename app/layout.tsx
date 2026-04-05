@@ -4,6 +4,8 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { Navbar } from '@/components/Navbar';
+import { BootScreen } from '@/components/BootScreen';
+import { CRTOverlay } from '@/components/CRTOverlay';
 import { Analytics } from '@vercel/analytics/next';
 
 const jetbrainsMono = JetBrains_Mono({
@@ -54,8 +56,12 @@ export default function RootLayout({
       <body className="min-h-screen">
         <ThemeProvider>
           <LocaleProvider>
+            <BootScreen />
+            <CRTOverlay />
             <Navbar />
-            {children}
+            <div id="crt-content">
+              {children}
+            </div>
           </LocaleProvider>
         </ThemeProvider>
         <Analytics />

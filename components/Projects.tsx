@@ -2,23 +2,32 @@
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
 import { siteConfig, commentPrefix } from '@/config/content';
+import { useCommandTyping } from '@/lib/useCommandTyping';
 
 export function Projects() {
   const { t } = useLocale();
   const projects = siteConfig.projects;
+  const { ref, displayed, done } = useCommandTyping('$ ls projects/');
 
   return (
     <section id="projects" className="px-4 py-20">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto" ref={ref as React.RefObject<HTMLDivElement>}>
         <div className="flex items-center gap-3 mb-4 font-mono text-sm">
-          <p className="text-[var(--primary)]">
-            <span className="text-[var(--muted)]">$</span> ls projects/
+          <p className="text-[var(--primary)] min-h-[1.25rem]">
+            {done ? (
+              <><span className="text-[var(--muted)]">$</span> ls projects/</>
+            ) : (
+              <>{displayed}<span className="cursor-blink">▌</span></>
+            )}
           </p>
-          <span className="px-2 py-0.5 text-xs border border-yellow-500/40 text-yellow-500/70">
-            dev only
-          </span>
+          {done && (
+            <span className="px-2 py-0.5 text-xs border border-yellow-500/40 text-yellow-500/70">
+              dev only
+            </span>
+          )}
         </div>
 
+        <div className={`transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
         {projects.length === 0 ? (
           <TerminalChrome title="projects/">
             <div className="font-mono text-sm space-y-1 text-[var(--muted)]">
@@ -86,6 +95,7 @@ export function Projects() {
             ))}
           </div>
         )}
+        </div>
       </div>
     </section>
   );

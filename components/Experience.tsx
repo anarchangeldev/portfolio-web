@@ -3,6 +3,7 @@ import { ReactNode, useState } from 'react';
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
 import { siteConfig, commentPrefix } from '@/config/content';
+import { useCommandTyping } from '@/lib/useCommandTyping';
 
 const VISIBLE = 4;
 
@@ -11,6 +12,7 @@ export function Experience() {
   const experience = siteConfig.experience;
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [offset, setOffset] = useState(0);
+  const { ref, displayed, done } = useCommandTyping('$ cat experience.log');
 
   if (experience.length === 0) return null;
 
@@ -22,11 +24,16 @@ export function Experience() {
 
   return (
     <section id="experience" className="px-4 py-20">
-      <div className="max-w-3xl mx-auto">
-        <p className="font-mono text-sm text-[var(--primary)] mb-8">
-          <span className="text-[var(--muted)]">$</span> cat experience.log
+      <div className="max-w-3xl mx-auto" ref={ref as React.RefObject<HTMLDivElement>}>
+        <p className="font-mono text-sm text-[var(--primary)] mb-8 min-h-[1.25rem]">
+          {done ? (
+            <><span className="text-[var(--muted)]">$</span> cat experience.log</>
+          ) : (
+            <>{displayed}<span className="cursor-blink">▌</span></>
+          )}
         </p>
 
+        <div className={`transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
         {/* Carousel */}
         <div className="flex items-center gap-4 mb-8">
           {showArrows && (
@@ -123,6 +130,7 @@ export function Experience() {
             {t.experience.clickHint}
           </p>
         )}
+        </div>
       </div>
     </section>
   );
