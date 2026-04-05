@@ -138,13 +138,22 @@ Phase machine: `crt-on` → `typing` → `crt-off` → `done` (returns null).
 
 ## Projects section
 
-Rendered only when `process.env.NODE_ENV !== 'production'` (guarded in `app/page.tsx`). Hidden in Vercel production builds automatically.
+Controlled by the `show-projects` Vercel feature flag (`lib/flags.ts`). Default is `false` (hidden). Toggle in the Vercel dashboard or via the Vercel Toolbar. The flag is exposed at `/.well-known/vercel/flags` (rewritten from `/api/vercel-flags/route.ts`).
+
+## Feature flags
+
+Defined in `lib/flags.ts` using `@vercel/flags/next`. Discovery endpoint: `app/api/vercel-flags/route.ts`, rewritten via `next.config.ts`.
+
+| Flag key | Default | Effect |
+|---|---|---|
+| `show-projects` | `false` | Shows/hides the Projects section |
 
 ## Environment
 
 `.env.local` (gitignored):
 ```
 NEXT_PUBLIC_FORMSPREE_ID=xeeppoqk
+FLAGS_SECRET=<random base64url — mirror in Vercel project settings>
 ```
 
 Use `NEXT_PUBLIC_` prefix for any client-side env var. Mirror in Vercel project settings for production.
