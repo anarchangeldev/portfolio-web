@@ -16,6 +16,16 @@ export interface Project {
   liveUrl?: string;
 }
 
+export interface Experience {
+  name: string;
+  logo: string;        // path to file in /public, e.g. '/logos/company.svg'
+  role: string;
+  period?: string;      // e.g. '2022-06 → 2024-01'
+  stack: string[];
+  description: string;
+  url?: string;
+}
+
 // Character(s) used as the comment prefix in the TUI aesthetic.
 // Shown before comment-style lines (e.g. "// spoken languages", "// no projects yet").
 export const commentPrefix = '//';
@@ -73,4 +83,24 @@ export const siteConfig = {
     //   liveUrl: '',
     // },
   ] as Project[],
+
+  experience: [
+    {
+      name: "Deutsche Börse Group",
+      logo: "/logos/DBGLogo.svg",
+      role: "Software Engineer",
+      stack: ["Java", "Spring Boot", "SQL", "React", "AWS", "GCP"],
+      description: "Migrated company infrastrucutre to GCP & created internal tools for managing development environments",
+      url: "https://www.deutsche-boerse.com/dbg-en/"
+    },
+    {
+      name: "Solutions For The Masses",
+      logo: "/logos/S4MLogo.png",
+      period: "ongoing",
+      role: "Java Developer",
+      stack: ["Java", "Vaadin", "MongoDB", "Kubernetes", "Groovy"],
+      description: "Ongoing development of flagship product & customer communications",
+      url: "https://media-sol.com"
+    }
+  ] as Experience[],
 };

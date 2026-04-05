@@ -8,6 +8,7 @@ export type Translations = {
   nav: {
     about: string;
     skills: string;
+    experience: string;
     contact: string;
   };
   hero: {
@@ -20,6 +21,15 @@ export type Translations = {
       alias: string;
       role: string;
       location: string;
+    };
+  };
+  experience: {
+    clickHint: string;
+    labels: {
+      role: string;
+      period: string;
+      stack: string;
+      url: string;
     };
   };
   projects: {
@@ -56,9 +66,10 @@ const en: Translations = {
     bio: 'Backend developer focused on building reliable, scalable systems. Passionate about clean architecture and well-crafted APIs. When not writing Java, I explore TypeScript on the side.',
   },
   nav: {
-    about:   'about',
-    skills:  'skills',
-    contact: 'contact',
+    about:      'about',
+    skills:     'skills',
+    experience: 'experience',
+    contact:    'contact',
   },
   hero: {
     scrollHint: 'scroll down ↓',
@@ -70,6 +81,15 @@ const en: Translations = {
       alias:    'alias',
       role:     'role',
       location: 'location',
+    },
+  },
+  experience: {
+    clickHint: 'select an entry to view details',
+    labels: {
+      role:   'role',
+      period: 'period',
+      stack:  'stack',
+      url: 'url',
     },
   },
   projects: {
@@ -105,9 +125,10 @@ const cs: Translations = {
     bio: 'Backend vývojář zaměřený na budování spolehlivých a škálovatelných systémů. Vášnivý zastánce čisté architektury a dobře navržených API. Když zrovna nepíšu Javu, prozkoumávám TypeScript.',
   },
   nav: {
-    about:   'o mně',
-    skills:  'dovednosti',
-    contact: 'kontakt',
+    about:      'o mně',
+    skills:     'dovednosti',
+    experience: 'zkušenosti',
+    contact:    'kontakt',
   },
   hero: {
     scrollHint: 'dolů ↓',
@@ -119,6 +140,15 @@ const cs: Translations = {
       alias:    'alias',
       role:     'role',
       location: 'lokace',
+    },
+  },
+  experience: {
+    clickHint: 'vyber záznam pro zobrazení detailů',
+    labels: {
+      role:   'role',
+      period: 'období',
+      stack:  'stack',
+      url: 'odkaz,'
     },
   },
   projects: {
