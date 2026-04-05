@@ -1,9 +1,11 @@
 'use client';
-import { ReactNode, useState, useEffect } from 'react';
+import { ReactNode, useState, useEffect, useRef } from 'react';
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
 import { siteConfig, commentPrefix } from '@/config/content';
 import { useCommandTyping } from '@/lib/useCommandTyping';
+
+const ANIM_MS = 300;
 
 export function Experience() {
   const { t } = useLocale();
@@ -16,9 +18,13 @@ export function Experience() {
   })();
 
   const [activeIdx, setActiveIdx]   = useState(defaultIdx);
+  const [prevIdx,   setPrevIdx]     = useState<number | null>(null);
+  const [lastDir,   setLastDir]     = useState<'left' | 'right'>('right');
   const [showDetail, setShowDetail] = useState(true);
-  const [isMobile, setIsMobile]     = useState(false);
-  const { ref, displayed, done }    = useCommandTyping('$ cat experience.log');
+  const [isMobile,   setIsMobile]   = useState(false);
+  const busyRef = useRef(false);
+
+  const { ref, displayed, done } = useCommandTyping('$ cat experience.log');
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 639px)');
@@ -30,61 +36,37 @@ export function Experience() {
 
   if (n === 0) return null;
 
-  // ── Infinite navigation ─────────────────────────────────────────────────────
-  const prev = () => { setActiveIdx((activeIdx - 1 + n) % n); setShowDetail(true); };
-  const next = () => { setActiveIdx((activeIdx + 1) % n); setShowDetail(true); };
+  const goTo = (targetIdx: number, dir: 'left' | 'right') => {
+    if (busyRef.current || targetIdx === activeIdx) return;
+    busyRef.current = true;
+    setPrevIdx(activeIdx);
+    setActiveIdx(targetIdx);
+    setLastDir(dir);
+    setShowDetail(true);
+    setTimeout(() => {
+      setPrevIdx(null);
+      busyRef.current = false;
+    }, ANIM_MS);
+  };
 
-  // Desktop: 3-slot window — always derived from activeIdx via modulo
   const leftIdx  = (activeIdx - 1 + n) % n;
   const rightIdx = (activeIdx + 1) % n;
+  const prev = () => goTo(leftIdx,  'left');
+  const next = () => goTo(rightIdx, 'right');
 
   const selected = showDetail ? experience[activeIdx] : null;
 
-  // ── Logo button ─────────────────────────────────────────────────────────────
-  function LogoButton({
-    entryIdx,
-    className,
-    onClick,
-  }: {
-    entryIdx: number;
-    className?: string;
-    onClick: () => void;
-  }) {
-    const entry      = experience[entryIdx];
-    const isSelected = entryIdx === activeIdx && showDetail;
-    console.log(entry)
-    console.log(entryIdx)
-    return (
-      <button
-        onClick={onClick}
-        aria-pressed={isSelected}
-        title={entry.name}
-        className={`flex items-center justify-center p-3 border border-transparent transition-all duration-200 ${
-          isSelected ? 'opacity-90' : 'opacity-50 hover:opacity-75'
-        } ${className ?? ''}`}
-      >
-        <div
-          role="img"
-          aria-label={entry.name}
-          style={{
-            maskImage:          `url(${entry.logo})`,
-            WebkitMaskImage:    `url(${entry.logo})`,
-            maskSize:           'contain',
-            WebkitMaskSize:     'contain',
-            maskRepeat:         'no-repeat',
-            WebkitMaskRepeat:   'no-repeat',
-            maskPosition:       'center',
-            WebkitMaskPosition: 'center',
-            backgroundColor:    isSelected ? 'var(--primary)' : 'var(--muted)',
-            width:  '100%',
-            height: '100%',
-          }}
-        />
-      </button>
-    );
-  }
+  // Mobile: slide full width. Desktop: shift 1 slot (33.333% of 3-slot row).
+  const exitAnim  = (dir: 'left' | 'right', desktop: boolean) => {
+    const name = desktop ? 'carousel-shift' : 'carousel-slide';
+    const side = dir === 'right' ? 'left' : 'right';
+    return `${name}-out-${side} ${ANIM_MS}ms ease-in-out forwards`;
+  };
+  const enterAnim = (dir: 'left' | 'right', desktop: boolean) => {
+    const name = desktop ? 'carousel-shift' : 'carousel-slide';
+    return `${name}-in-${dir} ${ANIM_MS}ms ease-in-out`;
+  };
 
-  // ── Arrow button shared style ───────────────────────────────────────────────
   const arrowClass = (visible: boolean) =>
     `font-mono text-sm flex-shrink-0 transition-colors text-[var(--muted)] hover:text-[var(--primary)] ${
       visible ? '' : 'invisible pointer-events-none'
@@ -104,7 +86,7 @@ export function Experience() {
         <div className={`transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
 
           {isMobile ? (
-            /* ── Mobile: single-item infinite carousel ─────────────────────── */
+            /* ── Mobile: single-item carousel ──────────────────────────────── */
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-3">
                 <button onClick={prev} aria-label="Previous"
@@ -112,12 +94,20 @@ export function Experience() {
                   [←]
                 </button>
 
-                <div className="flex-1 h-28">
-                  <LogoButton
-                    entryIdx={activeIdx}
-                    className="w-full h-full"
-                    onClick={() => setShowDetail(s => !s)}
-                  />
+                <div className="relative flex-1 h-28 overflow-hidden">
+                  {prevIdx !== null && (
+                    <div key={`out-${prevIdx}`} className="absolute inset-0"
+                      style={{ animation: exitAnim(lastDir, false) }}>
+                      <LogoButton entry={experience[prevIdx]} isActive={false}
+                        className="w-full h-full" onClick={() => {}} />
+                    </div>
+                  )}
+                  <div key={`in-${activeIdx}`} className="absolute inset-0"
+                    style={{ animation: prevIdx !== null ? enterAnim(lastDir, false) : undefined }}>
+                    <LogoButton entry={experience[activeIdx]} isActive={showDetail}
+                      className="w-full h-full"
+                      onClick={() => { if (!busyRef.current) setShowDetail(s => !s); }} />
+                  </div>
                 </div>
 
                 <button onClick={next} aria-label="Next"
@@ -126,19 +116,13 @@ export function Experience() {
                 </button>
               </div>
 
-              {/* Dot indicators */}
               {n > 1 && (
                 <div className="flex justify-center gap-2 font-mono text-xs">
                   {experience.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => { setActiveIdx(i); setShowDetail(true); }}
+                    <button key={i}
+                      onClick={() => goTo(i, i > activeIdx ? 'right' : 'left')}
                       aria-label={`Go to ${experience[i].name}`}
-                      style={{
-                        color: i === activeIdx ? 'var(--primary)' : 'var(--border)',
-                        lineHeight: 1,
-                      }}
-                    >
+                      style={{ color: i === activeIdx ? 'var(--primary)' : 'var(--border)', lineHeight: 1 }}>
                       {i === activeIdx ? '■' : '□'}
                     </button>
                   ))}
@@ -146,61 +130,60 @@ export function Experience() {
               )}
             </div>
           ) : (
-            /* ── Desktop: 3-slot infinite carousel, center = active ─────────── */
+            /* ── Desktop: 3-slot row, whole row shifts 1 slot ───────────────── */
             <div className="flex items-center gap-3 mb-8 min-w-0">
-              <button onClick={prev} aria-label="Previous"
-                className={arrowClass(n > 1)}>
+              <button onClick={prev} aria-label="Previous" className={arrowClass(n > 1)}>
                 [←]
               </button>
 
-              {/* Logos container — overflow hidden, gradient fades on both edges */}
-              <div className="relative flex-1 min-w-0 overflow-hidden">
-                {/* Left fade — always shown for infinite feel when n > 1 */}
+              <div className="relative flex-1 min-w-0 overflow-hidden h-28">
                 {n > 1 && (
-                  <div
-                    className="absolute left-0 top-0 bottom-0 w-14 z-10 pointer-events-none"
-                    style={{ background: 'linear-gradient(to right, var(--bg), transparent)' }}
-                  />
+                  <div className="absolute left-0 top-0 bottom-0 w-14 z-10 pointer-events-none"
+                    style={{ background: 'linear-gradient(to right, var(--bg), transparent)' }} />
                 )}
 
-                <div className="flex gap-3">
-                  {/* Left slot */}
-                  {n > 1 && (
-                    <LogoButton
-                      entryIdx={leftIdx}
-                      className="flex-1 min-w-0 h-28"
-                      onClick={() => { setActiveIdx(leftIdx); setShowDetail(true); }}
-                    />
-                  )}
+                {/* Outgoing row — 1-slot exit */}
+                {prevIdx !== null && (() => {
+                  const pL = (prevIdx - 1 + n) % n;
+                  const pR = (prevIdx + 1) % n;
+                  return (
+                    <div key={`out-${prevIdx}`} className="absolute inset-0 flex gap-3"
+                      style={{ animation: exitAnim(lastDir, true) }}>
+                      {n > 1 && <LogoButton entry={experience[pL]} isActive={false} className="flex-1 min-w-0 h-full" onClick={() => {}} />}
+                      <LogoButton entry={experience[prevIdx]} isActive={false} className="flex-1 min-w-0 h-full" onClick={() => {}} />
+                      {n > 1 && <LogoButton entry={experience[pR]} isActive={false} className="flex-1 min-w-0 h-full" onClick={() => {}} />}
+                    </div>
+                  );
+                })()}
 
-                  {/* Center slot — clicking toggles detail panel */}
-                  <LogoButton
-                    entryIdx={activeIdx}
-                    className="flex-1 min-w-0 h-28"
-                    onClick={() => setShowDetail(s => !s)}
-                  />
+                {/* Incoming row — 1-slot enter */}
+                {(() => {
+                  const aL = (activeIdx - 1 + n) % n;
+                  const aR = (activeIdx + 1) % n;
+                  return (
+                    <div key={`in-${activeIdx}`} className="absolute inset-0 flex gap-3"
+                      style={{ animation: prevIdx !== null ? enterAnim(lastDir, true) : undefined }}>
+                      {n > 1 && (
+                        <LogoButton entry={experience[aL]} isActive={false} className="flex-1 min-w-0 h-full"
+                          onClick={() => goTo(aL, 'left')} />
+                      )}
+                      <LogoButton entry={experience[activeIdx]} isActive={showDetail} className="flex-1 min-w-0 h-full"
+                        onClick={() => { if (!busyRef.current) setShowDetail(s => !s); }} />
+                      {n > 1 && (
+                        <LogoButton entry={experience[aR]} isActive={false} className="flex-1 min-w-0 h-full"
+                          onClick={() => goTo(aR, 'right')} />
+                      )}
+                    </div>
+                  );
+                })()}
 
-                  {/* Right slot */}
-                  {n > 1 && (
-                    <LogoButton
-                      entryIdx={rightIdx}
-                      className="flex-1 min-w-0 h-28"
-                      onClick={() => { setActiveIdx(rightIdx); setShowDetail(true); }}
-                    />
-                  )}
-                </div>
-
-                {/* Right fade */}
                 {n > 1 && (
-                  <div
-                    className="absolute right-0 top-0 bottom-0 w-14 z-10 pointer-events-none"
-                    style={{ background: 'linear-gradient(to left, var(--bg), transparent)' }}
-                  />
+                  <div className="absolute right-0 top-0 bottom-0 w-14 z-10 pointer-events-none"
+                    style={{ background: 'linear-gradient(to left, var(--bg), transparent)' }} />
                 )}
               </div>
 
-              <button onClick={next} aria-label="Next"
-                className={arrowClass(n > 1)}>
+              <button onClick={next} aria-label="Next" className={arrowClass(n > 1)}>
                 [→]
               </button>
             </div>
@@ -240,6 +223,47 @@ export function Experience() {
         </div>
       </div>
     </section>
+  );
+}
+
+function LogoButton({
+  entry,
+  isActive,
+  className,
+  onClick,
+}: {
+  entry: (typeof siteConfig.experience)[number];
+  isActive: boolean;
+  className?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={isActive}
+      title={entry.name}
+      className={`flex items-center justify-center p-3 border border-transparent transition-all duration-200 ${
+        isActive ? 'opacity-90' : 'opacity-50 hover:opacity-75'
+      } ${className ?? ''}`}
+    >
+      <div
+        role="img"
+        aria-label={entry.name}
+        style={{
+          maskImage:          `url(${entry.logo})`,
+          WebkitMaskImage:    `url(${entry.logo})`,
+          maskSize:           'contain',
+          WebkitMaskSize:     'contain',
+          maskRepeat:         'no-repeat',
+          WebkitMaskRepeat:   'no-repeat',
+          maskPosition:       'center',
+          WebkitMaskPosition: 'center',
+          backgroundColor:    isActive ? 'var(--primary)' : 'var(--muted)',
+          width:  '100%',
+          height: '100%',
+        }}
+      />
+    </button>
   );
 }
 

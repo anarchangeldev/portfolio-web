@@ -141,6 +141,20 @@ body {
   99%           { opacity: 0.97; }
 }
 
+/* ─── Carousel slide animations ────────────────────────────────────────────── */
+
+/* Mobile / single-slot: full-width slide */
+@keyframes carousel-slide-out-left  { to   { transform: translateX(-100%);    } }
+@keyframes carousel-slide-out-right { to   { transform: translateX(100%);     } }
+@keyframes carousel-slide-in-right  { from { transform: translateX(100%);     } }
+@keyframes carousel-slide-in-left   { from { transform: translateX(-100%);    } }
+
+/* Desktop / 3-slot: one-slot slide (1/3 of row width) */
+@keyframes carousel-shift-out-left  { to   { transform: translateX(-33.333%); } }
+@keyframes carousel-shift-out-right { to   { transform: translateX(33.333%);  } }
+@keyframes carousel-shift-in-right  { from { transform: translateX(33.333%);  } }
+@keyframes carousel-shift-in-left   { from { transform: translateX(-33.333%); } }
+
 /* Boot screen scanlines — no media query, shown on all sizes during boot */
 .boot-scanlines {
   position: absolute;
