@@ -6,6 +6,7 @@ import { LocaleProvider } from '@/components/LocaleProvider';
 import { Navbar } from '@/components/Navbar';
 import { BootScreen } from '@/components/BootScreen';
 import { CRTOverlay } from '@/components/CRTOverlay';
+import { ScrollBar } from '@/components/ScrollBar';
 import { Analytics } from '@vercel/analytics/next';
 
 const jetbrainsMono = JetBrains_Mono({
@@ -57,8 +58,9 @@ export default function RootLayout({
         <ThemeProvider>
           <LocaleProvider>
             <BootScreen />
-            <CRTOverlay />
             <Navbar />
+            <CRTOverlay />
+            <ScrollBar />
             <div id="crt-content">
               {children}
             </div>

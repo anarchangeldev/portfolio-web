@@ -31,6 +31,7 @@ export type Translations = {
       stack: string;
       url: string;
     };
+    descriptions: Record<string, string>;
   };
   projects: {
     empty: {
@@ -89,7 +90,11 @@ const en: Translations = {
       role:   'role',
       period: 'period',
       stack:  'stack',
-      url: 'url',
+      url:    'url',
+    },
+    descriptions: {
+      'deutsche-boerse': 'Migrated company infrastructure to GCP & created internal tools for managing development environments.',
+      's4m':             'Ongoing development of flagship product & customer communications.',
     },
   },
   projects: {
@@ -148,7 +153,11 @@ const cs: Translations = {
       role:   'role',
       period: 'období',
       stack:  'stack',
-      url: 'odkaz,'
+      url:    'odkaz',
+    },
+    descriptions: {
+      'deutsche-boerse': 'Migroval jsem infrastrukturu společnosti na GCP a vytvořil interní nástroje pro správu vývojových prostředí.',
+      's4m':             'Průběžný vývoj vlajkového produktu a komunikace se zákazníky.',
     },
   },
   projects: {

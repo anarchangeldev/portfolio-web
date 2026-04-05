@@ -1,18 +1,6 @@
 'use client';
-import { useState, useEffect } from 'react';
 
 export function CRTOverlay() {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsDesktop(window.innerWidth >= 1024);
-    check();
-    window.addEventListener('resize', check, { passive: true });
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
-  if (!isDesktop) return null;
-
   return (
     <>
       {/* Scanlines + vignette — single element, no SVG filter */}

@@ -80,18 +80,18 @@ body {
 
 /* ─── Scrollbar ───────────────────────────────────────────────────────────── */
 
-::-webkit-scrollbar {
-  width: 6px;
+/* Desktop: hide native scrollbar — replaced by <ScrollBar /> ASCII component */
+@media (min-width: 1024px) {
+  html { scrollbar-width: none; }
+  ::-webkit-scrollbar { display: none; }
 }
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 0;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+
+/* Mobile: keep a minimal native scrollbar */
+@media (max-width: 1023px) {
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 }
 
 /* ─── Animations ──────────────────────────────────────────────────────────── */
@@ -155,34 +155,36 @@ body {
   );
 }
 
-/* ─── Persistent CRT Overlay — desktop only ────────────────────────────────── */
+/* ─── Persistent CRT Overlay ────────────────────────────────────────────────── */
+/*
+  z-index 30/29: above page content, below navbar (z-40) and scrollbar (z-200).
+  Navbar and scrollbar are naturally unaffected on both mobile and desktop.
+*/
 
-@media (min-width: 1024px) {
-  /* Scanlines + vignette in one element — avoids two separate composite layers */
-  .crt-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background:
-      radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 0, 0, 0.07) 2px,
-        rgba(0, 0, 0, 0.07) 4px
-      );
-  }
+/* Scanlines + vignette in one element — avoids two separate composite layers */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.07) 2px,
+      rgba(0, 0, 0, 0.07) 4px
+    );
+}
 
-  .crt-flicker-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9998;
-    background: rgba(255, 255, 255, 0.015);
-    animation: crt-flicker 8s step-end infinite;
-  }
+.crt-flicker-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 29;
+  background: rgba(255, 255, 255, 0.015);
+  animation: crt-flicker 8s step-end infinite;
 }
 
 /* Hero glow — uses current theme primary */

@@ -22,8 +22,10 @@ export interface Experience {
   role: string;
   period?: string;      // e.g. '2022-06 → 2024-01'
   stack: string[];
-  description: string;
+  description: string;         // English fallback shown when descriptionKey is not set
+  descriptionKey?: string;     // key into t.experience.descriptions for translated text
   url?: string;
+  main?: boolean;       // auto-selected on load; falls back to the last entry if omitted
 }
 
 // ─── Animation timings ────────────────────────────────────────────────────────
@@ -115,7 +117,8 @@ export const siteConfig = {
       logo: "/logos/DBGLogo.svg",
       role: "Software Engineer",
       stack: ["Java", "Spring Boot", "SQL", "React", "AWS", "GCP"],
-      description: "Migrated company infrastrucutre to GCP & created internal tools for managing development environments",
+      description: "Migrated company infrastructure to GCP & created internal tools for managing development environments",
+      descriptionKey: "deutsche-boerse",
       url: "https://www.deutsche-boerse.com/dbg-en/"
     },
     {
@@ -125,7 +128,9 @@ export const siteConfig = {
       role: "Java Developer",
       stack: ["Java", "Vaadin", "MongoDB", "Kubernetes", "Groovy"],
       description: "Ongoing development of flagship product & customer communications",
-      url: "https://media-sol.com"
+      descriptionKey: "s4m",
+      url: "https://media-sol.com",
+      main: true,
     }
   ] as Experience[],
 };
