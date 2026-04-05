@@ -36,8 +36,6 @@ export type Translations = {
       email: string;
       message: string;
     };
-    // fieldId is the HTML id attribute (always English: 'name', 'email', 'message')
-    placeholder: (fieldId: string) => string;
     submit: string;
     sending: string;
     success: {
@@ -66,7 +64,7 @@ const en: Translations = {
     scrollHint: 'scroll down ↓',
   },
   about: {
-    spokenLanguages: '// spoken languages',
+    spokenLanguages: 'spoken languages',
     labels: {
       name:     'name',
       alias:    'alias',
@@ -87,8 +85,6 @@ const en: Translations = {
       email:   'email',
       message: 'message',
     },
-    placeholder: (fieldId) =>
-      fieldId === 'message' ? '// your message here' : `// ${fieldId}`,
     submit:  '[ send_message ]',
     sending: '[ sending... ]',
     success: {
@@ -99,7 +95,7 @@ const en: Translations = {
       failed: 'Submission failed. Try again.',
       noId:   'NEXT_PUBLIC_FORMSPREE_ID not set in .env.local',
     },
-    altContact: '// or reach me directly:',
+    altContact: 'or reach me directly:',
   },
 };
 
@@ -117,7 +113,7 @@ const cs: Translations = {
     scrollHint: 'dolů ↓',
   },
   about: {
-    spokenLanguages: '// mluvené jazyky',
+    spokenLanguages: 'mluvené jazyky',
     labels: {
       name:     'jméno',
       alias:    'alias',
@@ -138,8 +134,6 @@ const cs: Translations = {
       email:   'email',
       message: 'zpráva',
     },
-    placeholder: (fieldId) =>
-      fieldId === 'message' ? '// tvoje zpráva zde' : `// ${fieldId}`,
     submit:  '[ odeslat_zprávu ]',
     sending: '[ odesílám... ]',
     success: {
@@ -150,7 +144,7 @@ const cs: Translations = {
       failed: 'Odeslání selhalo. Zkus to znovu.',
       noId:   'NEXT_PUBLIC_FORMSPREE_ID není nastaveno v .env.local',
     },
-    altContact: '// nebo mě kontaktuj přímo:',
+    altContact: 'nebo mě kontaktuj přímo:',
   },
 };
 

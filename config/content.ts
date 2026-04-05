@@ -16,9 +16,13 @@ export interface Project {
   liveUrl?: string;
 }
 
+// Character(s) used as the comment prefix in the TUI aesthetic.
+// Shown before comment-style lines (e.g. "// spoken languages", "// no projects yet").
+export const commentPrefix = '//';
+
 export const siteConfig = {
   name: 'Lukáš Petráček',
-  nickname: 'anarchangel', // default — change this to whatever alias you want
+  nickname: 'anarchangel',
   location: 'Czechia',
 
   socials: {

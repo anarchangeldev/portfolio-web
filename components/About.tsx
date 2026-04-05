@@ -1,7 +1,7 @@
 'use client';
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
-import { siteConfig } from '@/config/content';
+import { siteConfig, commentPrefix } from '@/config/content';
 
 export function About() {
   const { t } = useLocale();
@@ -33,7 +33,7 @@ export function About() {
 
             {/* Languages */}
             <div>
-              <p className="text-[var(--muted)] text-xs mb-2">{t.about.spokenLanguages}</p>
+              <p className="text-[var(--muted)] text-xs mb-2">{commentPrefix} {t.about.spokenLanguages}</p>
               {siteConfig.languages.map((lang) => (
                 <p key={lang.name} className="text-[var(--secondary)]">
                   <span className="text-[var(--primary)] mr-2">&gt;</span>

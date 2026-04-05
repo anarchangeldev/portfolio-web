@@ -3,6 +3,7 @@ import { useState, FormEvent } from 'react';
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
+import { commentPrefix } from '@/config/content'
 
 type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -60,21 +61,21 @@ export function Contact() {
                 <FormField
                   id="name"
                   label={t.contact.fields.name}
-                  placeholder={t.contact.placeholder('name')}
+                  placeholder={commentPrefix}
                   type="text"
                   required
                 />
                 <FormField
                   id="email"
                   label={t.contact.fields.email}
-                  placeholder={t.contact.placeholder('email')}
+                  placeholder={commentPrefix}
                   type="email"
                   required
                 />
                 <FormField
                   id="message"
                   label={t.contact.fields.message}
-                  placeholder={t.contact.placeholder('message')}
+                  placeholder={commentPrefix}
                   type="textarea"
                   required
                 />
@@ -100,7 +101,7 @@ export function Contact() {
             <div className="h-px bg-[var(--border)]" />
 
             <div className="text-[var(--muted)] space-y-1 text-xs">
-              <p>{t.contact.altContact}</p>
+              <p>{commentPrefix} {t.contact.altContact}</p>
               <p>
                 &gt;{' '}
                 <a

@@ -1,7 +1,7 @@
 'use client';
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
-import { siteConfig } from '@/config/content';
+import { siteConfig, commentPrefix } from '@/config/content';
 
 export function Projects() {
   const { t } = useLocale();
@@ -22,9 +22,9 @@ export function Projects() {
         {projects.length === 0 ? (
           <TerminalChrome title="projects/">
             <div className="font-mono text-sm space-y-1 text-[var(--muted)]">
-              <p><span className="text-[var(--primary)]">//</span> {t.projects.empty.noProjects}</p>
-              <p><span className="text-[var(--primary)]">//</span> {t.projects.empty.addEntry}</p>
-              <p><span className="text-[var(--primary)]">//</span> {t.projects.empty.hiddenInProd}</p>
+              <p><span className="text-[var(--primary)]">{commentPrefix}</span> {t.projects.empty.noProjects}</p>
+              <p><span className="text-[var(--primary)]">{commentPrefix}</span> {t.projects.empty.addEntry}</p>
+              <p><span className="text-[var(--primary)]">{commentPrefix}</span> {t.projects.empty.hiddenInProd}</p>
             </div>
           </TerminalChrome>
         ) : (
