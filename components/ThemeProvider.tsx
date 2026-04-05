@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { ThemeName, themes } from '@/lib/themes';
+import { defaultTheme, ThemeName, themes } from '@/lib/themes';
 
 interface ThemeContextValue {
   theme: ThemeName;
@@ -8,12 +8,12 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'matrix',
+  theme: defaultTheme,
   setTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeName>('matrix');
+  const [theme, setThemeState] = useState<ThemeName>(defaultTheme);
 
   useEffect(() => {
     try {

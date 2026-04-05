@@ -1,35 +1,34 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { TerminalChrome } from './TerminalChrome';
 import { siteConfig } from '@/config/content';
+import { useCommandTyping } from '@/lib/useCommandTyping';
 
 export function Skills() {
   const [animated, setAnimated] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const { ref, displayed, done } = useCommandTyping('$ ls -la skills/');
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setAnimated(true), 100);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+    if (done) {
+      const t = setTimeout(() => setAnimated(true), 200);
+      return () => clearTimeout(t);
+    }
+  }, [done]);
 
   const skills = siteConfig.skills;
 
   return (
     <section id="skills" className="px-4 py-20">
-      <div className="max-w-3xl mx-auto" ref={ref}>
-        <p className="font-mono text-sm text-[var(--primary)] mb-4">
-          <span className="text-[var(--muted)]">$</span> ls -la skills/
+      <div className="max-w-3xl mx-auto" ref={ref as React.RefObject<HTMLDivElement>}>
+        <p className="font-mono text-sm text-[var(--primary)] mb-4 min-h-[1.25rem]">
+          {done ? (
+            <><span className="text-[var(--muted)]">$</span> ls -la skills/</>
+          ) : (
+            <>{displayed}<span className="cursor-blink">▌</span></>
+          )}
         </p>
 
+        <div className={`transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
         <TerminalChrome title="skills/">
           <div className="font-mono text-sm">
             <p className="text-[var(--secondary)] mb-3">skills/</p>
@@ -82,6 +81,7 @@ export function Skills() {
             })}
           </div>
         </TerminalChrome>
+        </div>
       </div>
     </section>
   );

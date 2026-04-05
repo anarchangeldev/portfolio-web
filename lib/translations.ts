@@ -8,6 +8,7 @@ export type Translations = {
   nav: {
     about: string;
     skills: string;
+    experience: string;
     contact: string;
   };
   hero: {
@@ -21,6 +22,16 @@ export type Translations = {
       role: string;
       location: string;
     };
+  };
+  experience: {
+    clickHint: string;
+    labels: {
+      role: string;
+      period: string;
+      stack: string;
+      url: string;
+    };
+    descriptions: Record<string, string>;
   };
   projects: {
     empty: {
@@ -36,8 +47,6 @@ export type Translations = {
       email: string;
       message: string;
     };
-    // fieldId is the HTML id attribute (always English: 'name', 'email', 'message')
-    placeholder: (fieldId: string) => string;
     submit: string;
     sending: string;
     success: {
@@ -58,20 +67,34 @@ const en: Translations = {
     bio: 'Backend developer focused on building reliable, scalable systems. Passionate about clean architecture and well-crafted APIs. When not writing Java, I explore TypeScript on the side.',
   },
   nav: {
-    about:   'about',
-    skills:  'skills',
-    contact: 'contact',
+    about:      'about',
+    skills:     'skills',
+    experience: 'experience',
+    contact:    'contact',
   },
   hero: {
     scrollHint: 'scroll down ↓',
   },
   about: {
-    spokenLanguages: '// spoken languages',
+    spokenLanguages: 'spoken languages',
     labels: {
       name:     'name',
       alias:    'alias',
       role:     'role',
       location: 'location',
+    },
+  },
+  experience: {
+    clickHint: 'select an entry to view details',
+    labels: {
+      role:   'role',
+      period: 'period',
+      stack:  'stack',
+      url:    'url',
+    },
+    descriptions: {
+      'deutsche-boerse': 'Migrated company infrastructure to GCP & created internal tools for managing development environments.',
+      's4m':             'Ongoing development of flagship product & customer communications.',
     },
   },
   projects: {
@@ -87,8 +110,6 @@ const en: Translations = {
       email:   'email',
       message: 'message',
     },
-    placeholder: (fieldId) =>
-      fieldId === 'message' ? '// your message here' : `// ${fieldId}`,
     submit:  '[ send_message ]',
     sending: '[ sending... ]',
     success: {
@@ -99,7 +120,7 @@ const en: Translations = {
       failed: 'Submission failed. Try again.',
       noId:   'NEXT_PUBLIC_FORMSPREE_ID not set in .env.local',
     },
-    altContact: '// or reach me directly:',
+    altContact: 'or reach me directly:',
   },
 };
 
@@ -109,20 +130,34 @@ const cs: Translations = {
     bio: 'Backend vývojář zaměřený na budování spolehlivých a škálovatelných systémů. Vášnivý zastánce čisté architektury a dobře navržených API. Když zrovna nepíšu Javu, prozkoumávám TypeScript.',
   },
   nav: {
-    about:   'o mně',
-    skills:  'dovednosti',
-    contact: 'kontakt',
+    about:      'o mně',
+    skills:     'dovednosti',
+    experience: 'zkušenosti',
+    contact:    'kontakt',
   },
   hero: {
     scrollHint: 'dolů ↓',
   },
   about: {
-    spokenLanguages: '// mluvené jazyky',
+    spokenLanguages: 'mluvené jazyky',
     labels: {
       name:     'jméno',
       alias:    'alias',
       role:     'role',
       location: 'lokace',
+    },
+  },
+  experience: {
+    clickHint: 'vyber záznam pro zobrazení detailů',
+    labels: {
+      role:   'role',
+      period: 'období',
+      stack:  'stack',
+      url:    'odkaz',
+    },
+    descriptions: {
+      'deutsche-boerse': 'Migroval jsem infrastrukturu společnosti na GCP a vytvořil interní nástroje pro správu vývojových prostředí.',
+      's4m':             'Průběžný vývoj vlajkového produktu a komunikace se zákazníky.',
     },
   },
   projects: {
@@ -138,8 +173,6 @@ const cs: Translations = {
       email:   'email',
       message: 'zpráva',
     },
-    placeholder: (fieldId) =>
-      fieldId === 'message' ? '// tvoje zpráva zde' : `// ${fieldId}`,
     submit:  '[ odeslat_zprávu ]',
     sending: '[ odesílám... ]',
     success: {
@@ -150,7 +183,7 @@ const cs: Translations = {
       failed: 'Odeslání selhalo. Zkus to znovu.',
       noId:   'NEXT_PUBLIC_FORMSPREE_ID není nastaveno v .env.local',
     },
-    altContact: '// nebo mě kontaktuj přímo:',
+    altContact: 'nebo mě kontaktuj přímo:',
   },
 };
 

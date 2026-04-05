@@ -1,4 +1,5 @@
 export type ThemeName = 'matrix' | 'claude' | 'dracula' | 'nord' | 'phosphor';
+export const defaultTheme = 'matrix'
 
 export interface ThemeDefinition {
   id: ThemeName;
