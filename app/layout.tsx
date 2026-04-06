@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, Fira_Code } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { FontProvider } from '@/components/FontProvider';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { Navbar } from '@/components/Navbar';
 import { BootScreen } from '@/components/BootScreen';
@@ -12,6 +13,12 @@ import { Analytics } from '@vercel/analytics/next';
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-jetbrains',
+  display: 'swap',
+});
+
+const firaCode = Fira_Code({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-firacode',
   display: 'swap',
 });
 
@@ -37,16 +44,20 @@ export default function RootLayout({
       lang="en"
       data-theme="matrix"
       suppressHydrationWarning
-      className={jetbrainsMono.variable}
+      className={`${jetbrainsMono.variable} ${firaCode.variable}`}
     >
       <head>
-        {/* Restore theme and locale from localStorage before first paint — prevents flash */}
+        {/* Restore theme, font, and locale from localStorage before first paint — prevents flash */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
                 var t = localStorage.getItem('theme');
                 if (t) document.documentElement.setAttribute('data-theme', t);
+              } catch(e) {}
+              try {
+                var f = localStorage.getItem('font');
+                if (f) document.documentElement.setAttribute('data-font', f);
               } catch(e) {}
               try {
                 var l = localStorage.getItem('locale');
@@ -76,15 +87,17 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen">
         <ThemeProvider>
-          <LocaleProvider>
-            <BootScreen />
-            <Navbar />
-            <CRTOverlay />
-            <ScrollBar />
-            <div id="crt-content">
-              {children}
-            </div>
-          </LocaleProvider>
+          <FontProvider>
+            <LocaleProvider>
+              <BootScreen />
+              <Navbar />
+              <CRTOverlay />
+              <ScrollBar />
+              <div id="crt-content">
+                {children}
+              </div>
+            </LocaleProvider>
+          </FontProvider>
         </ThemeProvider>
         <Analytics />
       </body>

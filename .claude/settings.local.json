@@ -22,7 +22,14 @@
       "Bash(vercel flags:*)",
       "Bash(node -e \"const f = require\\(''C:/MATRIX/PROJECTS/portfolio-web/node_modules/flags/dist/next.js''\\); console.log\\(Object.keys\\(f\\)\\)\")",
       "Bash(npm uninstall:*)",
-      "Bash(vercel --prod)"
+      "Bash(vercel --prod)",
+      "mcp__6454f075-1af7-43a1-8852-7a79ccd45b7c__get_runtime_logs",
+      "Bash(vercel)",
+      "mcp__6454f075-1af7-43a1-8852-7a79ccd45b7c__web_fetch_vercel_url",
+      "Bash(vercel curl:*)",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(python3 -c \":*)"
     ]
   }
 }

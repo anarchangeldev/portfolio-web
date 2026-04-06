@@ -6,6 +6,10 @@
 
 > **Roadmap:** All planned features, the multi-page architecture plan, and the feature-flag inventory live in **`.claude/ROADMAP.md`**. Read it at the start of any session involving new features or structural changes. Update it whenever a planned item is completed or a new one is added.
 
+> **Deployments:** NEVER run `vercel --prod`. Always use `vercel` (preview only). The user promotes to production themselves.
+
+> **Config reuse:** Always import from existing config/lib files (`config/content.ts`, `lib/themes.ts`, `lib/translations.ts`, etc.) rather than duplicating values. If a value is needed somewhere new, export it from its canonical source — never copy-paste constants.
+
 Personal portfolio for Lukáš Petráček (anarchangel). Next.js 16, TypeScript, Tailwind CSS v4, App Router. Currently a single-page site — planned migration to multi-page (`/`, `/about`, `/projects`, `/blog`). TUI/terminal aesthetic and 5 runtime color themes.
 
 ## Commands

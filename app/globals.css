@@ -99,12 +99,32 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ─── Font family variable — overridden per data-font value ──────────────── */
+
+:root {
+  --font-family: var(--font-jetbrains), 'JetBrains Mono', 'Courier New', monospace;
+}
+
+[data-font="firacode"] {
+  --font-family: var(--font-firacode), 'Fira Code', 'Courier New', monospace;
+}
+
+[data-font="comic-sans"] {
+  --font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+}
+
 body {
   background-color: var(--bg);
   color: var(--text-body);
-  font-family: var(--font-jetbrains), 'JetBrains Mono', 'Courier New', monospace;
+  font-family: var(--font-family);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Make font-mono use the switchable --font-family variable so the font switcher
+   applies everywhere — without this, Tailwind's font-mono overrides it per element */
+.font-mono {
+  font-family: var(--font-family);
 }
 
 /* ─── Scrollbar ───────────────────────────────────────────────────────────── */

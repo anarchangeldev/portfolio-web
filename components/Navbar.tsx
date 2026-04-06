@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { ThemeSwitcher } from './ThemeSwitcher';
+import { FontSwitcher } from './FontSwitcher';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
@@ -85,12 +86,17 @@ export function Navbar() {
 
           <div className="w-px h-4 bg-[var(--border)] mx-1" />
 
+          <FontSwitcher />
+
+          <div className="w-px h-4 bg-[var(--border)] mx-1" />
+
           <LocaleSwitcher />
         </div>
 
         {/* Mobile: locale + theme + hamburger */}
         <div className="flex sm:hidden items-center gap-2">
           <LocaleSwitcher />
+          <FontSwitcher />
           <ThemeSwitcher />
           <button
             onClick={() => setMenuOpen((o) => !o)}
