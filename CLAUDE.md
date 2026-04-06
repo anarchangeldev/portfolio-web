@@ -4,7 +4,9 @@
 
 > **Maintenance note:** Keep this file up to date. When adding components, hooks, config keys, CSS patterns, or architectural decisions, add a brief note here so future sessions have accurate context. Not every detail — just things that aren't obvious from reading the code.
 
-Personal portfolio for Lukáš Petráček (anarchangel). Next.js 16, TypeScript, Tailwind CSS v4, App Router. Single-page site with TUI/terminal aesthetic and 5 runtime color themes.
+> **Roadmap:** All planned features, the multi-page architecture plan, and the feature-flag inventory live in **`.claude/ROADMAP.md`**. Read it at the start of any session involving new features or structural changes. Update it whenever a planned item is completed or a new one is added.
+
+Personal portfolio for Lukáš Petráček (anarchangel). Next.js 16, TypeScript, Tailwind CSS v4, App Router. Currently a single-page site — planned migration to multi-page (`/`, `/about`, `/projects`, `/blog`). TUI/terminal aesthetic and 5 runtime color themes.
 
 ## Commands
 
@@ -142,11 +144,19 @@ Controlled by the `show-projects` Vercel feature flag (`lib/flags.ts`). Default 
 
 ## Feature flags
 
-Defined in `lib/flags.ts` using `@vercel/flags/next`. Discovery endpoint: `app/api/vercel-flags/route.ts`, rewritten via `next.config.ts`.
+Defined in `lib/flags.ts` using `flags/next` + `@flags-sdk/vercel`. Discovery endpoint: `app/api/vercel-flags/route.ts`, rewritten via `next.config.ts`.
+
+**Critical:** Never add a `decide()` function alongside `adapter: vercelAdapter()` — `decide` takes precedence and will bypass the adapter entirely, hardwiring the flag value.
+
+Full flag inventory (including planned flags) in `.claude/ROADMAP.md`.
 
 | Flag key | Default | Effect |
 |---|---|---|
+| `show-whoami` | `true` | Shows/hides the About section |
+| `show-skills` | `true` | Shows/hides the Skills section |
+| `show-experience` | `true` | Shows/hides the Experience section |
 | `show-projects` | `false` | Shows/hides the Projects section |
+| `show-contact` | `true` | Shows/hides the Contact section |
 
 ## Environment
 
