@@ -97,6 +97,7 @@ Replace hash-scroll navigation with page routing. New design:
 - [ ] Add `[ download resume.pdf ]` button to `Hero.tsx`, styled like existing social links (same `[github↗]` pattern).
 - [ ] Also render as a link at the top of `/about`.
 - [ ] Create flag on Vercel: `vercel flags create show-cv-download --kind boolean`.
+- [ ] Able to change dynamically from vercel? (Maybe a flag type?) - user added, please consult this and find optional solution
 
 ### "Now" status (`show-now` flag, default: true)
 - [ ] Add `siteConfig.now: { text: string; updatedAt: string }` to `config/content.ts`.
