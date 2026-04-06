@@ -1,9 +1,7 @@
-import { verifyAccess } from '@vercel/flags';
-import { getProviderData } from '@vercel/flags/next';
+import { createFlagsDiscoveryEndpoint, getProviderData } from 'flags/next';
 import * as flags from '@/lib/flags';
 
-export async function GET(request: Request) {
-  const access = await verifyAccess(request.headers.get('Authorization'));
-  if (!access) return Response.json(null, { status: 401 });
-  return Response.json(getProviderData(flags));
-}
+export const GET = createFlagsDiscoveryEndpoint(
+  () => getProviderData(flags),
+  { secret: process.env.FLAGS_SECRET },
+);
