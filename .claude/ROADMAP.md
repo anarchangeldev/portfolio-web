@@ -30,42 +30,17 @@ Boot screen stays session-gated (plays once per browser session, not per page).
 
 ---
 
-## Phase 1 — Light themes
+## Phase 1 — Light themes + font switcher
 
-Add two new themes to `lib/themes.ts` and `app/globals.css`. ThemeSwitcher picks them up automatically.
+Theme CSS is generated from `lib/themes.ts` by `generateThemeCSS()` in `app/layout.tsx` and injected as a `<style>` tag — **`globals.css` no longer contains any theme colour blocks**. ThemeSwitcher picks up new themes from the array automatically.
 
-- [x] **Paper** theme (`id: 'paper'`)
-  ```css
-  [data-theme="paper"] {
-    --bg:         #f5f0e8;
-    --surface:    #ede8df;
-    --primary:    #2d6a4f;
-    --secondary:  #52b788;
-    --accent:     #1b6ca8;
-    --border:     #c8bfb0;
-    --muted:      #8a7f72;
-    --text-body:  #1a1a1a;
-    --crt-enabled: 0;        /* disables CRT overlay + flicker */
-  }
-  ```
-
-- [x] **Solarized** theme (`id: 'solarized'`)
-  ```css
-  [data-theme="solarized"] {
-    --bg:         #fdf6e3;
-    --surface:    #eee8d5;
-    --primary:    #268bd2;
-    --secondary:  #2aa198;
-    --accent:     #cb4b16;
-    --border:     #d3cbb8;
-    --muted:      #93a1a1;
-    --text-body:  #586e75;
-    --crt-enabled: 0;
-  }
-  ```
-
+- [x] **Paper** theme (`id: 'paper'`, `crtEnabled: false`)
+- [x] **Solarized** theme (`id: 'solarized'`, `crtEnabled: false`)
 - [x] Update `ThemeName` type in `lib/themes.ts` to include `'paper' | 'solarized'`.
 - [x] Add preview swatches: Paper `#2d6a4f`, Solarized `#268bd2`.
+- [x] **CSS single source of truth** — `ThemeDefinition` now includes a `colors: ThemeColors` object and `crtEnabled: boolean`. `generateThemeCSS()` in `layout.tsx` maps the array to `[data-theme="id"] { ... }` blocks. Theme colour blocks removed from `globals.css`.
+- [x] **Font switcher** — `lib/fonts.ts` (registry), `components/FontProvider.tsx` (context + localStorage), `components/FontSwitcher.tsx` (`Aa▾` dropdown). Fonts: JetBrains Mono (default), Fira Code, Comic Sans. `Fira_Code` loaded via `next/font/google` with `variable: '--font-firacode'`. Flash prevention: inline script in `<head>` restores `data-font` before first paint.
+  - Fix: Tailwind v4 `font-mono` uses `font-family: var(--font-mono)` internally. Override `--font-mono: var(--font-family)` unlayered in `:root`/`[data-font]` blocks (beats `@layer theme`). No `.font-mono` class override needed.
 
 ---
 
@@ -95,9 +70,9 @@ Replace hash-scroll navigation with page routing. New design:
   ```
 
 **Key implementation changes:**
-- `components/Navbar.tsx` — replace `handleNavClick` + hash links with `next/link`. Use `usePathname()` from `next/navigation` for active detection. Desktop logo shows `~/anarchangel${pathname === '/' ? '' : pathname}`.
-- `lib/translations.ts` — add `nav.home`, `nav.projects`, `nav.blog` keys (EN/CS).
-- Mobile menu: replace current dropdown with full-screen overlay (new `MobileMenu.tsx` or inline).
+- [ ] `components/Navbar.tsx` — replace `handleNavClick` + hash links with `next/link`. Use `usePathname()` from `next/navigation` for active detection. Desktop logo shows `~/anarchangel${pathname === '/' ? '' : pathname}`.
+- [ ] `lib/translations.ts` — add `nav.home`, `nav.projects`, `nav.blog` keys (EN/CS).
+- [ ] Mobile menu: replace current dropdown with full-screen overlay (new `MobileMenu.tsx` or inline).
 
 ---
 
@@ -181,11 +156,18 @@ Replace hash-scroll navigation with page routing. New design:
 ## Completed
 
 - [x] 5 runtime color themes (Matrix, Claude, Dracula, Nord, Phosphor)
+- [x] 2 light themes (Paper, Solarized) with `--crt-enabled: 0`
+- [x] Theme CSS generated from `lib/themes.ts` — single source of truth, no duplication in `globals.css`
+- [x] Font switcher (JetBrains Mono, Fira Code, Comic Sans) with localStorage persistence
 - [x] EN / CS localization
 - [x] Vercel Feature Flags SDK (`flags` v4 + `@flags-sdk/vercel`)
 - [x] Section flags: whoami, skills, experience, projects, contact
 - [x] Vercel Analytics
 - [x] CRT boot screen (session-gated)
+- [x] `prefers-reduced-motion` — skips boot animation + kills CRT/carousel/typing animations
+- [x] OpenGraph image (`app/opengraph-image.tsx`) sourcing content from `lib/themes.ts` + `config/content.ts`
+- [x] Sitemap (`app/sitemap.ts`)
+- [x] JSON-LD Person schema in `app/layout.tsx`
 - [x] TUI aesthetic — TerminalChrome, ASCII icons, command-typing animations
 - [x] Experience carousel (desktop 3-slot, mobile single-slot)
 - [x] Contact form via Formspree
