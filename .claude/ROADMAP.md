@@ -65,7 +65,7 @@ Replace hash-scroll navigation with page routing. New design:
   │  $ cd ~/projects           [■ projects  ]  ← active  │
   │  $ cd ~/blog               [ blog       ]            │
   │                                                      │
-  │  [github↗]  [linkedin↗]    ◉ theme   [EN] [CS]      │
+  │  [github↗]  [linkedin↗]    ◉ theme   [EN] [CS]       │
   └──────────────────────────────────────────────────────┘
   ```
 
