@@ -1,91 +1,8 @@
 @import "tailwindcss";
 
 /* ─── Themes ──────────────────────────────────────────────────────────────── */
-
-:root,
-[data-theme="matrix"] {
-  --bg:          #0d1117;
-  --surface:     #161b22;
-  --primary:     #22c55e;
-  --secondary:   #86efac;
-  --accent:      #22d3ee;
-  --border:      #21262d;
-  --muted:       #4d7a5c;
-  --text-body:   #c9d1d9;
-  --crt-enabled: 1;
-}
-
-[data-theme="claude"] {
-  --bg:          #1a1a1a;
-  --surface:     #252525;
-  --primary:     #e8912f;
-  --secondary:   #f5b45a;
-  --accent:      #7dd3fc;
-  --border:      #333333;
-  --muted:       #666666;
-  --text-body:   #e0e0e0;
-  --crt-enabled: 1;
-}
-
-[data-theme="dracula"] {
-  --bg:          #282a36;
-  --surface:     #343746;
-  --primary:     #ff79c6;
-  --secondary:   #bd93f9;
-  --accent:      #8be9fd;
-  --border:      #44475a;
-  --muted:       #6272a4;
-  --text-body:   #f8f8f2;
-  --crt-enabled: 1;
-}
-
-[data-theme="nord"] {
-  --bg:          #2e3440;
-  --surface:     #3b4252;
-  --primary:     #88c0d0;
-  --secondary:   #81a1c1;
-  --accent:      #5e81ac;
-  --border:      #434c5e;
-  --muted:       #4c566a;
-  --text-body:   #d8dee9;
-  --crt-enabled: 1;
-}
-
-[data-theme="phosphor"] {
-  --bg:          #0c0900;
-  --surface:     #1a1200;
-  --primary:     #ffb000;
-  --secondary:   #ff8c00;
-  --accent:      #ffd700;
-  --border:      #2a1f00;
-  --muted:       #5a4200;
-  --text-body:   #e8c060;
-  --crt-enabled: 1;
-}
-
-[data-theme="paper"] {
-  --bg:          #f5f0e8;
-  --surface:     #ede8df;
-  --primary:     #2d6a4f;
-  --secondary:   #52b788;
-  --accent:      #1b6ca8;
-  --border:      #c8bfb0;
-  --muted:       #8a7f72;
-  --text-body:   #1a1a1a;
-  --crt-enabled: 0;
-}
-
-[data-theme="solarized"] {
-  --bg:          #fdf6e3;
-  --surface:     #eee8d5;
-  --primary:     #268bd2;
-  --secondary:   #2aa198;
-  --accent:      #cb4b16;
-  --border:      #d3cbb8;
-  --muted:       #93a1a1;
-  --text-body:   #586e75;
-  --crt-enabled: 0;
-}
+/* Theme CSS variables are generated from lib/themes.ts and injected as a      */
+/* <style> tag in app/layout.tsx — single source of truth, no duplication.     */
 
 /* ─── Base ────────────────────────────────────────────────────────────────── */
 
@@ -100,17 +17,25 @@ html {
 }
 
 /* ─── Font family variable — overridden per data-font value ──────────────── */
+/*
+  Tailwind v4 uses `font-family: var(--font-mono)` inside @layer utilities for
+  the .font-mono class. We override that variable here (unlayered = beats @layer theme)
+  so the font switcher propagates through every .font-mono element automatically.
+*/
 
 :root {
   --font-family: var(--font-jetbrains), 'JetBrains Mono', 'Courier New', monospace;
+  --font-mono:   var(--font-family); /* override Tailwind's --font-mono */
 }
 
 [data-font="firacode"] {
   --font-family: var(--font-firacode), 'Fira Code', 'Courier New', monospace;
+  --font-mono:   var(--font-family);
 }
 
 [data-font="comic-sans"] {
   --font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+  --font-mono:   var(--font-family);
 }
 
 body {
@@ -119,12 +44,6 @@ body {
   font-family: var(--font-family);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Make font-mono use the switchable --font-family variable so the font switcher
-   applies everywhere — without this, Tailwind's font-mono overrides it per element */
-.font-mono {
-  font-family: var(--font-family);
 }
 
 /* ─── Scrollbar ───────────────────────────────────────────────────────────── */

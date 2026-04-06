@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Fira_Code } from 'next/font/google';
 import './globals.css';
+import { themes } from '@/lib/themes';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { FontProvider } from '@/components/FontProvider';
 import { LocaleProvider } from '@/components/LocaleProvider';
@@ -21,6 +22,28 @@ const firaCode = Fira_Code({
   variable: '--font-firacode',
   display: 'swap',
 });
+
+/** Generate theme CSS from the single source of truth in lib/themes.ts */
+function generateThemeCSS(): string {
+  return themes
+    .map((theme) => {
+      const { bg, surface, primary, secondary, accent, border, muted, textBody } = theme.colors;
+      const block = `[data-theme="${theme.id}"] {
+  --bg:          ${bg};
+  --surface:     ${surface};
+  --primary:     ${primary};
+  --secondary:   ${secondary};
+  --accent:      ${accent};
+  --border:      ${border};
+  --muted:       ${muted};
+  --text-body:   ${textBody};
+  --crt-enabled: ${theme.crtEnabled ? 1 : 0};
+}`;
+      // Matrix is also the default — duplicate as :root so nothing is unstyled on SSR
+      return theme.id === 'matrix' ? `:root { --crt-enabled: 1; }\n${block}` : block;
+    })
+    .join('\n');
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.anarchangel.cz'),
@@ -47,6 +70,8 @@ export default function RootLayout({
       className={`${jetbrainsMono.variable} ${firaCode.variable}`}
     >
       <head>
+        {/* Theme CSS — generated from lib/themes.ts so colors have a single source of truth */}
+        <style dangerouslySetInnerHTML={{ __html: generateThemeCSS() }} />
         {/* Restore theme, font, and locale from localStorage before first paint — prevents flash */}
         <script
           dangerouslySetInnerHTML={{
