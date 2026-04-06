@@ -4,19 +4,32 @@ import { Skills } from '@/components/Skills';
 import { Experience } from '@/components/Experience';
 import { Projects } from '@/components/Projects';
 import { Contact } from '@/components/Contact';
-import { showProjectsFlag } from '@/lib/flags';
+import {
+  showWhoamiFlag,
+  showSkillsFlag,
+  showExperienceFlag,
+  showProjectsFlag,
+  showContactFlag,
+} from '@/lib/flags';
 
 export default async function Home() {
-  const showProjects = await showProjectsFlag();
+  const [showWhoami, showSkills, showExperience, showProjects, showContact] =
+    await Promise.all([
+      showWhoamiFlag(),
+      showSkillsFlag(),
+      showExperienceFlag(),
+      showProjectsFlag(),
+      showContactFlag(),
+    ]);
 
   return (
     <main>
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      {showProjects && <Projects />}
-      <Contact />
+      {showWhoami    && <About />}
+      {showSkills    && <Skills />}
+      {showExperience && <Experience />}
+      {showProjects  && <Projects />}
+      {showContact   && <Contact />}
     </main>
   );
 }
