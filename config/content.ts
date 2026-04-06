@@ -76,8 +76,9 @@ export const siteConfig = {
     {
       category: 'languages',
       items: [
-        { name: 'Java',       percent: 90 },
-        { name: 'TypeScript', percent: 60 },
+        { name: 'Java',       percent: 95 },
+        { name: 'Kotlin',       percent: 70 },
+        { name: 'TypeScript', percent: 75 },
         { name: 'SQL',        percent: 70 },
         { name: 'MongoDB',        percent: 80 },
       ],
@@ -85,14 +86,14 @@ export const siteConfig = {
     {
       category: 'backend',
       items: [
-        { name: 'Spring Boot', percent: 75 },
+        { name: 'Spring Boot', percent: 90 },
         { name: 'REST APIs',   percent: 100 },
       ],
     },
     {
       category: 'tools',
       items: [
-        { name: 'Git',    percent: 75 },
+        { name: 'Git',    percent: 90 },
         { name: 'Vaadin',    percent: 60 },
         { name: 'Kubernetes', percent: 60 },
         { name: 'Docker', percent: 50 },

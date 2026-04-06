@@ -36,8 +36,12 @@ export function BootScreen() {
   const [currentLine, setCurrentLine] = useState('');
   const [typingDone, setTypingDone] = useState(false);
 
-  // Session gate
+  // Session gate — also skip for users who prefer reduced motion
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSkip(true);
+      return;
+    }
     try {
       if (sessionStorage.getItem('crt-booted')) {
         setSkip(true);

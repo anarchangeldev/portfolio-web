@@ -22,11 +22,11 @@ Boot screen stays session-gated (plays once per browser session, not per page).
 ## Phase 0 — Invisible / infrastructure
 *No visible layout changes. Do first.*
 
-- [ ] **`prefers-reduced-motion`** — `@media (prefers-reduced-motion: reduce)` in `globals.css` cutting CRT flicker, carousel and command-typing delays. Check in `BootScreen.tsx` to skip animation when media query matches.
-- [ ] **Per-theme effect variables** — add `--crt-enabled: 1` (dark themes) / `--crt-enabled: 0` (light themes) to each `[data-theme]` block. `.crt-overlay` and `.crt-flicker-layer` read `opacity: var(--crt-enabled, 1)`. Lets each theme declaratively opt out of CRT effects; Paper and Solarized ship with it off.
-- [ ] **OpenGraph image** — `app/opengraph-image.tsx` using `@vercel/og` (Edge runtime). Themed card: name, role, tagline. Update `metadataBase` in `app/layout.tsx`.
-- [ ] **Sitemap** — `app/sitemap.ts` exporting `/`, `/about`, `/projects`.
-- [ ] **Structured data** — JSON-LD `Person` schema in `app/layout.tsx`.
+- [x] **`prefers-reduced-motion`** — `@media (prefers-reduced-motion: reduce)` in `globals.css` cutting CRT flicker, carousel and command-typing delays. Check in `BootScreen.tsx` to skip animation when media query matches.
+- [x] **Per-theme effect variables** — add `--crt-enabled: 1` (dark themes) / `--crt-enabled: 0` (light themes) to each `[data-theme]` block. `.crt-overlay` and `.crt-flicker-layer` read `opacity: var(--crt-enabled, 1)`. Lets each theme declaratively opt out of CRT effects; Paper and Solarized ship with it off.
+- [x] **OpenGraph image** — `app/opengraph-image.tsx` using `next/og` (Edge runtime). Themed card: name, role, tagline. `metadataBase` added to `app/layout.tsx`.
+- [x] **Sitemap** — `app/sitemap.ts` exporting `/`, `/about`, `/projects`.
+- [x] **Structured data** — JSON-LD `Person` schema in `app/layout.tsx`.
 
 ---
 
@@ -34,7 +34,7 @@ Boot screen stays session-gated (plays once per browser session, not per page).
 
 Add two new themes to `lib/themes.ts` and `app/globals.css`. ThemeSwitcher picks them up automatically.
 
-- [ ] **Paper** theme (`id: 'paper'`)
+- [x] **Paper** theme (`id: 'paper'`)
   ```css
   [data-theme="paper"] {
     --bg:         #f5f0e8;
@@ -49,7 +49,7 @@ Add two new themes to `lib/themes.ts` and `app/globals.css`. ThemeSwitcher picks
   }
   ```
 
-- [ ] **Solarized** theme (`id: 'solarized'`)
+- [x] **Solarized** theme (`id: 'solarized'`)
   ```css
   [data-theme="solarized"] {
     --bg:         #fdf6e3;
@@ -64,8 +64,8 @@ Add two new themes to `lib/themes.ts` and `app/globals.css`. ThemeSwitcher picks
   }
   ```
 
-- [ ] Update `ThemeName` type in `lib/themes.ts` to include `'paper' | 'solarized'`.
-- [ ] Add preview swatches: Paper `#2d6a4f`, Solarized `#268bd2`.
+- [x] Update `ThemeName` type in `lib/themes.ts` to include `'paper' | 'solarized'`.
+- [x] Add preview swatches: Paper `#2d6a4f`, Solarized `#268bd2`.
 
 ---
 

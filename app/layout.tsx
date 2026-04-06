@@ -16,12 +16,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.anarchangel.cz'),
   title: 'anarchangel — Lukáš Petráček',
   description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
   openGraph: {
     title: 'anarchangel — Lukáš Petráček',
-    description: 'Backend engineer from Czechia.',
+    description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
     type: 'website',
+    url: 'https://www.anarchangel.cz',
   },
 };
 
@@ -51,6 +53,24 @@ export default function RootLayout({
                 if (l === 'cs') document.documentElement.lang = 'cs';
               } catch(e) {}
             `,
+          }}
+        />
+        {/* Structured data — Person schema for rich search snippets */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Lukáš Petráček',
+              alternateName: 'anarchangel',
+              jobTitle: 'Backend Engineer',
+              url: 'https://www.anarchangel.cz',
+              sameAs: [
+                'https://github.com/anarchangeldev',
+                'https://linkedin.com/in/lukas-petracek-zen1th/',
+              ],
+            }),
           }}
         />
       </head>
