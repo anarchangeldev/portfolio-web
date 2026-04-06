@@ -8,7 +8,21 @@
       "Bash(npm --version)",
       "Bash(npm install:*)",
       "Bash(node -e \"console.log\\(require\\(''crypto''\\).randomBytes\\(32\\).toString\\(''base64url''\\)\\)\")",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(npm list:*)",
+      "Bash(vercel --version)",
+      "Bash(npm i:*)",
+      "Bash(npx plugins:*)",
+      "Read(//c/Users/Zen1th/.claude/**)",
+      "Read(//mnt/c/Users/Zen1th/**)",
+      "Bash(grep -r \"flags\\\\|feature.flag\\\\|FLAGS_SECRET\" ~/.cache/plugins/github.com-vercel-vercel-plugin/skills/ --include=*.md -l)",
+      "Bash(grep -r \"vercel flags\\\\|flags SDK\\\\|FLAGS_SECRET\\\\|@flags-sdk\" ~/.cache/plugins/github.com-vercel-vercel-plugin/ --include=*.md -l)",
+      "Bash(vercel link:*)",
+      "Bash(vercel env:*)",
+      "Bash(vercel flags:*)",
+      "Bash(node -e \"const f = require\\(''C:/MATRIX/PROJECTS/portfolio-web/node_modules/flags/dist/next.js''\\); console.log\\(Object.keys\\(f\\)\\)\")",
+      "Bash(npm uninstall:*)",
+      "Bash(vercel --prod)"
     ]
   }
 }
