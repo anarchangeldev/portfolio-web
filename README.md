@@ -1,5 +1,5 @@
 # anarchangel — portfolio
-
+ 
 Personal portfolio site for Lukáš Petráček (anarchangel). Built with Next.js 16, TypeScript, and Tailwind CSS v4. Terminal/TUI aesthetic with 5 selectable color themes.
 
 ## Tech stack
