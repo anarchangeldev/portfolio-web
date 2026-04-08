@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 
 export default function Error({
   error,
@@ -21,11 +22,11 @@ export default function Error({
         </p>
         <div className="space-y-1">
           <p className="text-[var(--muted)]">
-            // an unexpected error occurred
+            {'// an unexpected error occurred'}
           </p>
           {error.digest && (
             <p className="text-[var(--muted)]">
-              // digest: {error.digest}
+              {'// digest: '}{error.digest}
             </p>
           )}
         </div>
@@ -39,12 +40,12 @@ export default function Error({
           >
             [ retry ]
           </button>
-          <a
+          <Link
             href="/"
             className="px-4 py-2 border border-[var(--border)] text-[var(--muted)] hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors text-xs"
           >
             [ cd ~/ ]
-          </a>
+          </Link>
         </div>
       </div>
     </main>

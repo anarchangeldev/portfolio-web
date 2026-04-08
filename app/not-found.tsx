@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { TerminalChrome } from '@/components/TerminalChrome';
 
 export default function NotFound() {
@@ -16,12 +17,12 @@ export default function NotFound() {
             <p className="text-[var(--text-body)]">
               <span className="text-[var(--primary)]">&gt;</span> Exit code: 1
             </p>
-            <a
+            <Link
               href="/"
               className="inline-block px-4 py-2 border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--bg)] transition-colors text-xs"
             >
               [ cd ~/ ]
-            </a>
+            </Link>
           </div>
         </TerminalChrome>
       </div>

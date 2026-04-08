@@ -18,11 +18,12 @@ const LocaleContext = createContext<LocaleContextValue>({
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(defaultLocale);
 
+  // Sync initial state from localStorage on mount — intentional SSR hydration pattern
   useEffect(() => {
     try {
       const saved = localStorage.getItem('locale') as Locale | null;
       if (saved && locales.some((l) => l.id === saved)) {
-        setLocaleState(saved);
+        setLocaleState(saved); // eslint-disable-line react-hooks/set-state-in-effect
         document.documentElement.lang = saved;
       }
     } catch {

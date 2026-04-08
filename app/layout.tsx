@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { JetBrains_Mono, Fira_Code } from 'next/font/google';
 import './globals.css';
 import { themes } from '@/lib/themes';
@@ -95,22 +96,17 @@ export default async function RootLayout({
       <head>
         {/* Theme CSS — generated from lib/themes.ts so colors have a single source of truth */}
         <style dangerouslySetInnerHTML={{ __html: generateThemeCSS() }} />
+      </head>
+      <body className="min-h-screen">
         {/* Restore theme, font, and locale from localStorage before first paint — prevents flash */}
-        <script
+        <Script
+          id="flash-prevention"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              try {
-                var t = localStorage.getItem('theme');
-                if (t) document.documentElement.setAttribute('data-theme', t);
-              } catch(e) {}
-              try {
-                var f = localStorage.getItem('font');
-                if (f) document.documentElement.setAttribute('data-font', f);
-              } catch(e) {}
-              try {
-                var l = localStorage.getItem('locale');
-                if (l === 'cs') document.documentElement.lang = 'cs';
-              } catch(e) {}
+              try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+              try{var f=localStorage.getItem('font');if(f)document.documentElement.setAttribute('data-font',f)}catch(e){}
+              try{var l=localStorage.getItem('locale');if(l==='cs')document.documentElement.lang='cs'}catch(e){}
             `,
           }}
         />
@@ -129,11 +125,9 @@ export default async function RootLayout({
                 'https://github.com/anarchangeldev',
                 'https://linkedin.com/in/lukas-petracek-zen1th/',
               ],
-            }),
+            }).replace(/</g, '\\u003c'),
           }}
         />
-      </head>
-      <body className="min-h-screen">
         <ThemeProvider>
           <FontProvider>
             <LocaleProvider>

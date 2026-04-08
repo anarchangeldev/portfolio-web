@@ -6,9 +6,11 @@ export type Translations = {
     bio: string;
   };
   nav: {
+    home: string;
     about: string;
     skills: string;
     experience: string;
+    projects: string;
     contact: string;
   };
   hero: {
@@ -67,9 +69,11 @@ const en: Translations = {
     bio: 'Backend developer focused on building reliable, scalable systems. Passionate about clean architecture and well-crafted APIs. When not writing Java, I explore TypeScript on the side.',
   },
   nav: {
+    home:       'home',
     about:      'about',
     skills:     'skills',
     experience: 'experience',
+    projects:   'projects',
     contact:    'contact',
   },
   hero: {
@@ -130,9 +134,11 @@ const cs: Translations = {
     bio: 'Backend vývojář zaměřený na budování spolehlivých a škálovatelných systémů. Vášnivý zastánce čisté architektury a dobře navržených API. Když zrovna nepíšu Javu, prozkoumávám TypeScript.',
   },
   nav: {
+    home:       'domů',
     about:      'o mně',
     skills:     'dovednosti',
     experience: 'zkušenosti',
+    projects:   'projekty',
     contact:    'kontakt',
   },
   hero: {

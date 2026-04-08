@@ -15,11 +15,12 @@ const ThemeContext = createContext<ThemeContextValue>({
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeName>(defaultTheme);
 
+  // Sync initial state from localStorage on mount — intentional SSR hydration pattern
   useEffect(() => {
     try {
       const saved = localStorage.getItem('theme') as ThemeName | null;
       if (saved && themes.some((t) => t.id === saved)) {
-        setThemeState(saved);
+        setThemeState(saved); // eslint-disable-line react-hooks/set-state-in-effect
       }
     } catch {
       // localStorage not available

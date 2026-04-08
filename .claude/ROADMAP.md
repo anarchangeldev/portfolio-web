@@ -47,44 +47,18 @@ Boot screen stays session-gated (plays once per browser session, not per page).
 
 ---
 
-## Phase 2 — Quick wins (do before big UI work)
+## Phase 2 — Quick wins ✅
 
-### Speed Insights
-- [ ] `npm install @vercel/speed-insights`
-- [ ] Add `<SpeedInsights />` to `app/layout.tsx` next to `<Analytics />`
-
-### Security headers
-- [ ] Add `headers()` to `next.config.ts`:
-  - `X-Frame-Options: DENY`
-  - `X-Content-Type-Options: nosniff`
-  - `Referrer-Policy: origin-when-cross-origin`
-  - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
-
-### robots.txt
-- [ ] Add `app/robots.ts` — allow all crawlers, reference sitemap URL
-
-### Canonical URLs
-- [ ] Add `alternates.canonical` to metadata in each page's `export const metadata`
-
-### Skew Protection
-- [ ] 🧑 **User action:** Enable in Vercel Dashboard → Project Settings → Deployment Protection → Skew Protection. No code needed.
-
-### Preview PR comments
-- [ ] 🧑 **User action:** Enable in Vercel Dashboard → Project Settings → Git → "Comment on Pull Requests". Every PR gets auto-preview link.
-
-### String flags (default-theme, default-locale)
-- [ ] Add `defaultThemeFlag` as `flag<string>()` in `lib/flags.ts` with all theme IDs as options
-- [ ] Add `defaultLocaleFlag` as `flag<string>()` with `'en'`/`'cs'` options
-- [ ] Flash-prevention script reads flag value (via server component prop or cookie) as fallback when no localStorage exists
-- [ ] 🧑 **User action:** Create the flags in Vercel Dashboard → Flags tab, or they auto-appear via the discovery endpoint
-
-### Vercel Toolbar (for preview flag overrides)
-- [ ] `npm install @vercel/toolbar`
-- [ ] Add toolbar component to layout (preview only, gated by `VERCEL_ENV`)
-
-### Error boundary
-- [ ] Create `components/ErrorBoundary.tsx` — terminal-style `Segmentation fault (core dumped)` with link back to `~/`
-- [ ] Add `app/error.tsx` (Next.js error boundary) using the component
+- [x] Speed Insights (`<SpeedInsights />` in layout)
+- [x] Security headers (X-Frame-Options, HSTS, etc. in `next.config.ts`)
+- [x] `app/robots.ts` — allow all crawlers, reference sitemap
+- [x] Canonical URLs (`alternates.canonical` in metadata)
+- [x] String flags (`default-theme`, `default-locale`) in `lib/flags.ts` + created in Vercel CLI
+- [x] Vercel Toolbar (`@vercel/toolbar/next`, gated by `VERCEL_ENV`)
+- [x] Error boundary (`app/error.tsx`) — terminal-style `Segmentation fault`
+- [x] 404 page (`app/not-found.tsx`) — `bash: cd: /nonexistent: No such file or directory`
+- [ ] 🧑 **User action:** Enable Skew Protection in Vercel Dashboard → Project Settings → Deployment Protection
+- [ ] 🧑 **User action:** Enable Preview PR comments in Vercel Dashboard → Project Settings → Git
 
 ---
 
@@ -92,9 +66,9 @@ Boot screen stays session-gated (plays once per browser session, not per page).
 
 *Merged from old Phase 2 + 3. Pages and navbar are tightly coupled — build together.*
 
-### Animated logo
-- [ ] **"Decode" effect** — on page load, logo shows scrambled characters that resolve left-to-right into `~/anarchangel` (~400ms). Fixed-width container (same character count throughout → no layout shift in `font-mono`). Cursor `▌` blinks at the end after resolve.
-- [ ] Logo always `~/anarchangel` — no path morphing (avoids layout shift). Active page communicated by tab highlight.
+### Animated logo ✅
+- [x] **"Decode" effect** — scrambled characters resolve left-to-right into `~/anarchangel` (~400ms). Fixed-width `ch` container prevents layout shift. Cursor `▌` blinks after resolve. Session-gated via `sessionStorage`.
+- [x] Logo always `~/anarchangel` — no path morphing. Active page communicated by `■` prefix on nav tabs.
 
 ### Navbar redesign
 Desktop layout:
@@ -105,32 +79,26 @@ Desktop layout:
 - Inactive: `text-[var(--muted)]`
 - On `/`: "about", "skills", "experience", "contact" scroll to hash sections
 - On other pages: navigate via `next/link`
-- [ ] Smart nav links — context-aware: hash-scroll on `/`, page navigation elsewhere
-- [ ] `usePathname()` from `next/navigation` for active detection
-- [ ] `lib/translations.ts` — add `nav.home`, `nav.projects`, `nav.blog` keys (EN/CS)
+- [x] Smart nav links — context-aware: hash-scroll on `/`, page navigation elsewhere
+- [x] `usePathname()` from `next/navigation` for active detection with `■` prefix
+- [x] `lib/translations.ts` — added `nav.home`, `nav.projects` keys (EN/CS)
 
 Mobile:
-- [ ] Keep slide-down dropdown (not full-screen overlay — overkill for 4 links)
-- [ ] Update links to page navigation with `$ cd ~/about` prefix styling
-- [ ] Include socials, theme/font/locale switchers in dropdown
+- [x] Slide-down dropdown with `$ cd ~/about` prefix styling
+- [x] Socials, theme/font/locale switchers in header bar
+- [x] Auto-close on route change + scroll
 
-### New pages
-- [ ] **`app/about/page.tsx`** — async server component. Flags: `show-whoami`, `show-skills`, `show-experience`. Renders About, Skills, Experience. Own `metadata` export.
-- [ ] **`app/projects/page.tsx`** — async server component. Flags: `show-projects`, (future: `show-now`, `show-github-graph`). Own `metadata` export.
-- [ ] **Home page stays rich** — Hero + About + Skills + Experience + Contact. All existing sections remain. No `DirectoryNav` stripping.
-- [ ] Update `app/sitemap.ts` to include new routes dynamically
+### New pages ✅
+- [x] **`app/about/page.tsx`** — async server component. Flags: `show-whoami`, `show-skills`, `show-experience`. Own `metadata` export.
+- [x] **`app/projects/page.tsx`** — async server component. Flag: `show-projects`. "Coming soon" fallback when flag is off. Own `metadata` export.
+- [x] **Home page stays rich** — Hero + About + Skills + Experience + Contact. All existing sections remain.
+- [x] `app/sitemap.ts` already includes `/about` and `/projects` routes
 
-### 404 page
-- [ ] `app/not-found.tsx` — terminal-style:
-  ```
-  $ cd /nonexistent
-  bash: cd: /nonexistent: No such file or directory
-  > Exit code: 1
-  [← back to ~/]
-  ```
+### 404 page ✅
+- [x] `app/not-found.tsx` — terminal-style `bash: cd: /nonexistent`
 
-### Loading states
-- [ ] `app/loading.tsx` and/or `app/about/loading.tsx` — terminal cursor blinking: `Loading... ▌`
+### Loading states ✅
+- [x] `app/loading.tsx`, `app/about/loading.tsx`, `app/projects/loading.tsx` — terminal cursor blinking with route-specific text
 
 ---
 
@@ -206,8 +174,8 @@ Mobile:
 | `show-experience` | boolean | `true` | Experience section | ✅ Live |
 | `show-projects` | boolean | `false` | Projects section | ✅ Live |
 | `show-contact` | boolean | `true` | Contact section | ✅ Live |
-| `default-theme` | string | `'matrix'` | Default theme for new visitors | ⬜ Phase 2 |
-| `default-locale` | string | `'en'` | Default locale for new visitors | ⬜ Phase 2 |
+| `default-theme` | string | `'matrix'` | Default theme for new visitors | ✅ Live |
+| `default-locale` | string | `'en'` | Default locale for new visitors | ✅ Live |
 | `show-cv-download` | boolean | `true` | CV button in Hero + /about | ⬜ Phase 4 |
 | `show-now` | boolean | `true` | "Now" status block | ⬜ Phase 4 |
 | `show-github-graph` | boolean | `true` | GitHub contribution graph | ⬜ Phase 4 |
@@ -220,13 +188,13 @@ Mobile:
 | Feature | Status | Notes |
 |---|---|---|
 | Analytics (page views) | ✅ Live | `<Analytics />` in layout |
-| Speed Insights (Web Vitals) | ⬜ Phase 2 | `<SpeedInsights />` in layout |
+| Speed Insights (Web Vitals) | ✅ Live | `<SpeedInsights />` in layout |
 | Feature Flags (boolean) | ✅ Live | 5 section visibility flags |
-| Feature Flags (string) | ⬜ Phase 2 | default-theme, default-locale |
-| Toolbar (flag overrides) | ⬜ Phase 2 | Preview deployment flag toggling |
+| Feature Flags (string) | ✅ Live | default-theme, default-locale |
+| Toolbar (flag overrides) | ✅ Live | Preview deployment flag toggling |
 | Edge Config | ⬜ Phase 4 | Dynamic "now" status without redeploying |
 | Geo headers (`X-Vercel-IP-Country`) | ⬜ Phase 5 | Auto-Czech locale detection |
-| Security headers | ⬜ Phase 2 | CSP, HSTS, X-Frame-Options |
+| Security headers | ✅ Live | HSTS, X-Frame-Options, etc. in `next.config.ts` |
 | Skew Protection | ⬜ Phase 2 | 🧑 Enable in dashboard |
 | Preview PR comments | ⬜ Phase 2 | 🧑 Enable in dashboard |
 
@@ -251,5 +219,7 @@ Mobile:
 - [x] Contact form via Formspree
 - [x] ASCII scrollbar (desktop)
 - [x] `/.well-known/vercel/flags` discovery endpoint
-- [x] Mobile menu auto-close on scroll
+- [x] Mobile menu auto-close on scroll + route change
 - [x] Bug fixes: language spacing, hardcoded error colour
+- [x] Fixed React `<script>` warning — migrated to `next/script` with `beforeInteractive`
+- [x] Full ESLint cleanup — zero errors

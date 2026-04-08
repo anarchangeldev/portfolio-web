@@ -34,7 +34,7 @@ export function ScrollBar() {
   }, []);
 
   useEffect(() => {
-    update();
+    update(); // eslint-disable-line react-hooks/set-state-in-effect
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     const ro = new ResizeObserver(update);
