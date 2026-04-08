@@ -128,9 +128,9 @@ export default async function RootLayout({
             }).replace(/</g, '\\u003c'),
           }}
         />
-        <ThemeProvider>
+        <ThemeProvider initialTheme={defaultTheme}>
           <FontProvider>
-            <LocaleProvider>
+            <LocaleProvider initialLocale={defaultLocale}>
               <BootScreen />
               <Navbar />
               <CRTOverlay />

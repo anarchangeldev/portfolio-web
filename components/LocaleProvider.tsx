@@ -15,10 +15,22 @@ const LocaleContext = createContext<LocaleContextValue>({
   t: translations[defaultLocale],
 });
 
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
+interface LocaleProviderProps {
+  children: ReactNode;
+  /** Initial locale from server-side flag evaluation (falls back to defaultLocale) */
+  initialLocale?: string;
+}
 
-  // Sync initial state from localStorage on mount — intentional SSR hydration pattern
+export function LocaleProvider({ children, initialLocale }: LocaleProviderProps) {
+  // Use the flag value as initial state if it's a valid locale, otherwise fall back
+  const resolvedInitial =
+    initialLocale && locales.some((l) => l.id === initialLocale)
+      ? (initialLocale as Locale)
+      : defaultLocale;
+
+  const [locale, setLocaleState] = useState<Locale>(resolvedInitial);
+
+  // Sync from localStorage on mount — overrides flag value if user has a saved preference
   useEffect(() => {
     try {
       const saved = localStorage.getItem('locale') as Locale | null;
