@@ -33,7 +33,13 @@
       "mcp__Claude_Preview__preview_start",
       "Bash(timeout 8)",
       "Bash(ping -n 8 127.0.0.1)",
-      "mcp__6454f075-1af7-43a1-8852-7a79ccd45b7c__search_vercel_documentation"
+      "mcp__6454f075-1af7-43a1-8852-7a79ccd45b7c__search_vercel_documentation",
+      "Bash(timeout 3)",
+      "Bash(ping -n 3 127.0.0.1)",
+      "Bash(curl -s http://localhost:3000/robots.txt)",
+      "Bash(curl -sI http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(ping -n 9 127.0.0.1)"
     ]
   }
 }
