@@ -6,7 +6,7 @@
 
 > **Roadmap:** All planned features, the multi-page architecture plan, and the feature-flag inventory live in **`.claude/ROADMAP.md`**. Read it at the start of any session involving new features or structural changes. Update it whenever a planned item is completed or a new one is added.
 
-> **Deployments:** NEVER run `vercel --prod`. Always use `vercel` (preview only). The user promotes to production themselves.
+> **Deployments:** Pushing to `devel` auto-deploys a Vercel preview. Pushing to `main` auto-deploys to production. NEVER run `vercel --prod`. You can run `vercel` for a manual preview deploy, but pushing to `devel` is usually enough. The user promotes devel → main for production.
 
 > **Config reuse:** Always import from existing config/lib files (`config/content.ts`, `lib/themes.ts`, `lib/translations.ts`, etc.) rather than duplicating values. If a value is needed somewhere new, export it from its canonical source — never copy-paste constants.
 
@@ -197,4 +197,8 @@ Use `NEXT_PUBLIC_` prefix for any client-side env var. Mirror in Vercel project 
 
 ## Deployment
 
-Vercel. Auto-deploys from `main` branch.
+Vercel. Two auto-deploy branches:
+- **`devel`** → preview deployment (auto-deploys on push)
+- **`main`** → production deployment (auto-deploys on push)
+
+Workflow: push to `devel` → verify on preview URL → user merges `devel` → `main` for production.

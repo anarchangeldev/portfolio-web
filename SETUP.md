@@ -52,9 +52,16 @@ npm run lint     # ESLint
 
 ## 5. Deploy
 
+Pushing to a branch auto-deploys to Vercel:
+
+- **`devel`** → preview deployment (auto-deploys on every push)
+- **`main`** → production deployment (auto-deploys on every push)
+
+So normally you just push to `devel` and Vercel handles the rest. For a manual one-off preview:
+
 ```bash
-vercel           # preview deployment (always use this)
-# NEVER run: vercel --prod  (user promotes to production manually in dashboard)
+vercel           # manual preview deployment
+# NEVER run: vercel --prod  (user merges devel → main for production)
 ```
 
 ---
@@ -100,9 +107,9 @@ These are already configured in `.claude/` for this project:
 ## Git workflow
 
 ```
-main              production (auto-deploys on Vercel)
+main              production (auto-deploys to Vercel production)
   |
-devel             development integration branch
+devel             development integration (auto-deploys to Vercel preview)
   |
 feature/*         feature branches (e.g. feature/ui-redesign)
 ```
