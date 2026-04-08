@@ -32,7 +32,8 @@
       "Bash(python3 -c \":*)",
       "mcp__Claude_Preview__preview_start",
       "Bash(timeout 8)",
-      "Bash(ping -n 8 127.0.0.1)"
+      "Bash(ping -n 8 127.0.0.1)",
+      "mcp__6454f075-1af7-43a1-8852-7a79ccd45b7c__search_vercel_documentation"
     ]
   }
 }

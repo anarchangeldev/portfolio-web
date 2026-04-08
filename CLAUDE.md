@@ -10,7 +10,11 @@
 
 > **Config reuse:** Always import from existing config/lib files (`config/content.ts`, `lib/themes.ts`, `lib/translations.ts`, etc.) rather than duplicating values. If a value is needed somewhere new, export it from its canonical source — never copy-paste constants.
 
-Personal portfolio for Lukáš Petráček (anarchangel). Next.js 16, TypeScript, Tailwind CSS v4, App Router. Currently a single-page site — planned migration to multi-page (`/`, `/about`, `/projects`, `/blog`). TUI/terminal aesthetic and 5 runtime color themes.
+> **Vercel flags & features:** Prefer Vercel feature flags for any toggleable or configurable behaviour — not just booleans, also string/number flags (e.g. default theme). Use `@vercel/speed-insights` for Web Vitals, `@vercel/analytics` for page views. Explore Edge Config for dynamic site settings. Always expose flags via the discovery endpoint for the Vercel Toolbar.
+
+> **Git workflow:** Always work on `devel` branch (never directly on `main` unless explicitly asked). Create feature branches off `devel` for features/featuresets (e.g. `devel/ui-redesign`, `devel/contrast-fixes`). Merge feature → devel. User promotes devel → main for production. When using parallel agents, create a shared topic branch they can all work from.
+
+Personal portfolio for Lukáš Petráček (anarchangel). Next.js 16, TypeScript, Tailwind CSS v4, App Router. Currently a single-page site — planned migration to multi-page (`/`, `/about`, `/projects`, `/blog`). TUI/terminal aesthetic and 7 runtime color themes (5 dark + 2 light).
 
 ## Commands
 
@@ -64,15 +68,16 @@ Experience descriptions are keyed: add a `descriptionKey` on the experience entr
 
 ## Themes
 
-Five themes defined as CSS custom properties set via `data-theme` on `<html>`.
+Seven themes (5 dark + 2 light) defined in `lib/themes.ts`. CSS custom properties set via `data-theme` on `<html>`.
 
-**Required variables:** `--bg` `--surface` `--primary` `--secondary` `--accent` `--border` `--muted` `--text-body`
+**Required variables:** `--bg` `--surface` `--primary` `--secondary` `--accent` `--border` `--muted` `--text-body` `--crt-enabled`
 
-- **Registry:** `lib/themes.ts` — `{ id, label, preview }`
-- **Variables:** `app/globals.css` — `[data-theme="id"] { ... }`
+- **Registry (single source of truth):** `lib/themes.ts` — `ThemeDefinition` with `colors`, `crtEnabled`, `preview`
+- **CSS generation:** `generateThemeCSS()` in `app/layout.tsx` — generates `[data-theme]` blocks from `lib/themes.ts` and injects as `<style>` tag. **No theme colour blocks in `globals.css`.**
 - **State:** `components/ThemeProvider.tsx` — reads/writes localStorage
+- **Contrast:** All `muted/bg` ratios ≥ 4.2:1 (WCAG AA). Audit comment in `lib/themes.ts`.
 
-Never use Tailwind colour utilities (`text-green-500`) for themed colours. Always use `text-[var(--primary)]` etc.
+Never use Tailwind colour utilities (`text-green-500`) for themed colours. Always use `text-[var(--primary)]` etc. Never use hardcoded colours for error/success states — use theme variables.
 
 ## Component conventions
 
@@ -161,6 +166,20 @@ Full flag inventory (including planned flags) in `.claude/ROADMAP.md`.
 | `show-experience` | `true` | Shows/hides the Experience section |
 | `show-projects` | `false` | Shows/hides the Projects section |
 | `show-contact` | `true` | Shows/hides the Contact section |
+
+## Vercel platform features
+
+| Feature | Package | Status | Notes |
+|---|---|---|---|
+| Analytics (page views) | `@vercel/analytics` | ✅ Live | `<Analytics />` in layout |
+| Speed Insights (Web Vitals) | `@vercel/speed-insights` | ⬜ Planned | Add `<SpeedInsights />` in layout |
+| Feature Flags | `flags` + `@flags-sdk/vercel` | ✅ Live | Boolean + string flags; discovery at `/.well-known/vercel/flags` |
+| Toolbar | `@vercel/toolbar` | ⬜ Planned | Flag overrides in preview deployments |
+| Edge Config | `@vercel/edge-config` | ⬜ Planned | Dynamic site config without redeploying |
+| Geo headers | built-in | ⬜ Planned | `X-Vercel-IP-Country` for auto-locale detection |
+| Security headers | `next.config.ts` headers | ⬜ Planned | CSP, X-Frame-Options, HSTS |
+
+**Flag types:** The `flags` SDK supports `flag<boolean>()`, `flag<string>()`, `flag<number>()`. Use string flags for things like default theme, default locale. All controllable from the Vercel dashboard without redeploying.
 
 ## Environment
 
