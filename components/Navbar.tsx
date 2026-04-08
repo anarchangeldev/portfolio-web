@@ -25,6 +25,17 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handler);
   }, []);
 
+  // Close mobile menu after scrolling 100px from where it was opened
+  useEffect(() => {
+    if (!menuOpen) return;
+    const startY = window.scrollY;
+    const handler = () => {
+      if (Math.abs(window.scrollY - startY) > 100) setMenuOpen(false);
+    };
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+  }, [menuOpen]);
+
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
     const el = document.querySelector(href);

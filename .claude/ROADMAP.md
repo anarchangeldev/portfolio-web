@@ -19,6 +19,16 @@ Boot screen stays session-gated (plays once per browser session, not per page).
 
 ---
 
+## Bug fixes / polish (do first)
+
+- [x] **Language spacing in About** — Language names now use `w-16` (matching InfoRow) and `text-[var(--muted)]` for consistency. `english :: native` no longer collides.
+- [x] **Nord theme contrast** — Muted bumped from #4c566a (1.69:1) to #969fb3 (4.70:1). Accent from #5e81ac (3.10:1) to #82a3c6 (4.76:1). Nav items and labels now clearly readable.
+- [x] **WCAG contrast audit across all themes** — All `muted/bg` ratios now ≥4.2:1 (previously as low as 1.69:1). Paper and Solarized `secondary` and `primary` also fixed. Full results in `lib/themes.ts` comment.
+- [x] **Mobile menu close on scroll** — Scroll listener tracks `startY` when menu opens; closes after 100px delta. Cleaned up on close/unmount.
+- [x] **Hardcoded `text-red-400` in Contact.tsx** — Replaced with `text-[var(--accent)]` so error messages respect the active theme.
+
+---
+
 ## Phase 0 — Invisible / infrastructure
 *No visible layout changes. Do first.*
 
@@ -128,13 +138,25 @@ Replace hash-scroll navigation with page routing. New design:
 
 ---
 
-## Phase 5 — Blog (future, low priority)
+## Phase 5 — UX polish & micro-interactions
+
+- [ ] **Keyboard shortcuts** — `t` toggles theme picker, `f` toggles font picker, `?` shows a help overlay listing all shortcuts. Fits the power-user TUI aesthetic.
+- [ ] **404 page** — terminal-style `$ cd /nonexistent → bash: cd: /nonexistent: No such file or directory`. Show `> Exit code: 1` and a link back to `~/`.
+- [ ] **Page transitions** — brief CRT blink or `$ cd /about` typing animation when navigating between pages (after multi-page is live). Use `next/navigation` events.
+- [ ] **Favicon** — generate a terminal cursor (`▌`) favicon in `--primary` colour per theme. Could use `app/icon.tsx` (dynamic route) or a static SVG.
+- [ ] **Print / PDF stylesheet** — `@media print` hiding CRT overlays, nav, scrollbar. Clean single-column layout for resume/about printing.
+- [ ] **Easter egg** — typing `sudo` in the terminal command area triggers a fun response (e.g. `Permission denied. Nice try.`).
+
+---
+
+## Phase 6 — Blog (future, low priority)
 *Build only when content exists.*
 
 - [ ] MDX setup (`@next/mdx` or `contentlayer`)
 - [ ] `app/blog/page.tsx` — post listing (`$ ls posts/`)
 - [ ] `app/blog/[slug]/page.tsx` — individual post view
 - [ ] Add to Navbar tabs and `sitemap.ts`
+- [ ] RSS feed (`app/feed.xml/route.ts`) — XML feed for blog posts, auto-discoverable via `<link>` in `<head>`
 
 ---
 

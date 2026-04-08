@@ -29,7 +29,10 @@
       "Bash(vercel curl:*)",
       "Read(//tmp/**)",
       "Bash(curl -s http://localhost:3000)",
-      "Bash(python3 -c \":*)"
+      "Bash(python3 -c \":*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(timeout 8)",
+      "Bash(ping -n 8 127.0.0.1)"
     ]
   }
 }
