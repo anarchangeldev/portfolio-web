@@ -10,6 +10,8 @@ import { BootScreen } from '@/components/BootScreen';
 import { CRTOverlay } from '@/components/CRTOverlay';
 import { ScrollBar } from '@/components/ScrollBar';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+import { defaultThemeFlag, defaultLocaleFlag } from '@/lib/flags';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin', 'latin-ext'],
@@ -25,10 +27,24 @@ const firaCode = Fira_Code({
 
 /** Generate theme CSS from the single source of truth in lib/themes.ts */
 function generateThemeCSS(): string {
-  return themes
+  const matrixTheme = themes.find((t) => t.id === 'matrix')!;
+  // :root block uses matrix as the ultimate fallback (before JS/flags run)
+  const rootBlock = `:root {
+  --bg:          ${matrixTheme.colors.bg};
+  --surface:     ${matrixTheme.colors.surface};
+  --primary:     ${matrixTheme.colors.primary};
+  --secondary:   ${matrixTheme.colors.secondary};
+  --accent:      ${matrixTheme.colors.accent};
+  --border:      ${matrixTheme.colors.border};
+  --muted:       ${matrixTheme.colors.muted};
+  --text-body:   ${matrixTheme.colors.textBody};
+  --crt-enabled: ${matrixTheme.crtEnabled ? 1 : 0};
+}`;
+
+  const themeBlocks = themes
     .map((theme) => {
       const { bg, surface, primary, secondary, accent, border, muted, textBody } = theme.colors;
-      const block = `[data-theme="${theme.id}"] {
+      return `[data-theme="${theme.id}"] {
   --bg:          ${bg};
   --surface:     ${surface};
   --primary:     ${primary};
@@ -39,16 +55,17 @@ function generateThemeCSS(): string {
   --text-body:   ${textBody};
   --crt-enabled: ${theme.crtEnabled ? 1 : 0};
 }`;
-      // Matrix is also the default — duplicate as :root so nothing is unstyled on SSR
-      return theme.id === 'matrix' ? `:root { --crt-enabled: 1; }\n${block}` : block;
     })
     .join('\n');
+
+  return `${rootBlock}\n${themeBlocks}`;
 }
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.anarchangel.cz'),
   title: 'anarchangel — Lukáš Petráček',
   description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'anarchangel — Lukáš Petráček',
     description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
@@ -57,15 +74,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [defaultTheme, defaultLocale] = await Promise.all([
+    defaultThemeFlag(),
+    defaultLocaleFlag(),
+  ]);
+
   return (
     <html
-      lang="en"
-      data-theme="matrix"
+      lang={defaultLocale === 'cs' ? 'cs' : 'en'}
+      data-theme={defaultTheme}
       suppressHydrationWarning
       className={`${jetbrainsMono.variable} ${firaCode.variable}`}
     >
@@ -125,6 +147,7 @@ export default function RootLayout({
           </FontProvider>
         </ThemeProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

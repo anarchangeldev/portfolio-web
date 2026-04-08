@@ -12,7 +12,7 @@
 
 > **Vercel flags & features:** Prefer Vercel feature flags for any toggleable or configurable behaviour — not just booleans, also string/number flags (e.g. default theme). Use `@vercel/speed-insights` for Web Vitals, `@vercel/analytics` for page views. Explore Edge Config for dynamic site settings. Always expose flags via the discovery endpoint for the Vercel Toolbar.
 
-> **Git workflow:** Always work on `devel` branch (never directly on `main` unless explicitly asked). Create feature branches off `devel` for features/featuresets (e.g. `devel/ui-redesign`, `devel/contrast-fixes`). Merge feature → devel. User promotes devel → main for production. When using parallel agents, create a shared topic branch they can all work from.
+> **Git workflow:** Always work on `devel` branch (never directly on `main` unless explicitly asked). Create feature branches off `devel` using `feature/` prefix (e.g. `feature/ui-redesign`, `feature/contrast-fixes`). Merge feature → devel. User promotes devel → main for production. When using parallel agents, create a shared topic branch they can all work from. Always write descriptive commit messages that explain *what* and *why*.
 
 Personal portfolio for Lukáš Petráček (anarchangel). Next.js 16, TypeScript, Tailwind CSS v4, App Router. Currently a single-page site — planned migration to multi-page (`/`, `/about`, `/projects`, `/blog`). TUI/terminal aesthetic and 7 runtime color themes (5 dark + 2 light).
 
