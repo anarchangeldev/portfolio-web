@@ -115,7 +115,7 @@ export function AnimatedLogo({
       <span className={prefixClassName}>{displayedPrefix}</span>
       {displayedText}
       {pathSuffix && (
-        <span className="hidden sm:inline text-[var(--muted)]">{pathSuffix}</span>
+        <span className="hidden lg:inline text-[var(--muted)]">{pathSuffix}</span>
       )}
     </span>
   );

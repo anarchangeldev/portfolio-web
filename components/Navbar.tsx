@@ -98,7 +98,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden sm:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
             <Link
               key={link.labelKey}
@@ -147,7 +147,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile: locale + theme + hamburger */}
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <LocaleSwitcher />
           <FontSwitcher />
           <ThemeSwitcher />
@@ -163,7 +163,7 @@ export function Navbar() {
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="sm:hidden border-t border-[var(--border)] bg-[var(--surface)]">
+        <div className="lg:hidden border-t border-[var(--border)] bg-[var(--surface)]">
           {navLinks.map((link) => (
             <Link
               key={link.labelKey}
