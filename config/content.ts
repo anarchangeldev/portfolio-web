@@ -57,10 +57,30 @@ export const animationConfig = {
 // Shown before comment-style lines (e.g. "// spoken languages", "// no projects yet").
 export const commentPrefix = '//';
 
+export interface Testimonial {
+  quote: string;
+  name: string;
+  company: string;
+  /** Key into t.testimonials.quotes for translated text (optional) */
+  quoteKey?: string;
+}
+
 export const siteConfig = {
   name: 'Lukáš Petráček',
   nickname: 'anarchangel',
   location: 'Czechia',
+  githubUsername: 'anarchangeldev',
+
+  /** Path to CV/resume PDF in /public. Leave empty to hide the download button. */
+  cvUrl: '',
+
+  /** "Now" status — what you're currently up to. Leave text empty to hide. */
+  now: {
+    text: 'Building my portfolio site with Next.js and a TUI aesthetic.',
+    updatedAt: '2026-04',
+  },
+
+  testimonials: [] as Testimonial[],
 
   socials: {
     github: 'https://github.com/anarchangeldev',

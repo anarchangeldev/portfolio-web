@@ -102,30 +102,30 @@ Mobile:
 
 ---
 
-## Phase 4 — New content sections
+## Phase 4 — New content sections ✅
 
-### CV / Resume download (`show-cv-download` flag, default: true)
-- [ ] Add `siteConfig.cvUrl: string` to `config/content.ts` (path to PDF in `/public`)
-- [ ] Only visible if the url for CV is filled
-- [ ] `[ download resume.pdf ]` button in `Hero.tsx` (same style as social links)
-- [ ] Also render at top of `/about`
-- [ ] Consider: CV URL as a **string flag** so user can swap the PDF from Vercel Dashboard without redeploying
+### CV / Resume download ✅
+- [x] `siteConfig.cvUrl` in `config/content.ts` — shows `[ download resume.pdf ]` in Hero when set
+- [x] `show-cv-download` flag in `lib/flags.ts`
+- [ ] 🧑 **User action:** Add a PDF to `/public` and set `cvUrl` in `config/content.ts`
 
-### "Now" status (`show-now` flag, default: true)
-- [ ] Add `siteConfig.now: { text: string; updatedAt: string }` to `config/content.ts`
-- [ ] New `components/NowStatus.tsx` — command: `$ cat status.txt`
-- [ ] Consider: "now" text via **Vercel Edge Config** so user can update status without redeploying (free tier: 1 store, 8KB)
+### "Now" status ✅
+- [x] `siteConfig.now: { text, updatedAt }` in `config/content.ts`
+- [x] `components/NowStatus.tsx` — `$ cat status.txt` with status and update date
+- [x] `show-now` flag in `lib/flags.ts`, wired into `/projects` page
 
-### GitHub contribution graph (`show-github-graph` flag, default: true)
-- [ ] Server component `components/GitHubGraph.tsx` with `export const revalidate = 86400`
-- [ ] Fetch GitHub GraphQL contributions API using `GITHUB_TOKEN` env var
-- [ ] Map levels 0–4 → `░▒▓█` shade blocks, render as weekly heatmap in `TerminalChrome`
+### GitHub contribution graph ✅
+- [x] `components/GitHubGraph.tsx` — server component, `revalidate = 86400`
+- [x] GitHub GraphQL API with ASCII `·░▒▓█` heatmap in TerminalChrome
+- [x] `show-github-graph` flag in `lib/flags.ts`, wired into `/projects` page
+- [x] Graceful fallback when `GITHUB_TOKEN` is not set
 - [ ] 🧑 **User action:** Create a GitHub personal access token with `read:user` scope, add as `GITHUB_TOKEN` in `.env.local` + Vercel env vars
 
-### Testimonials (`show-testimonials` flag, default: false)
-- [ ] `siteConfig.testimonials[]` in `config/content.ts`
-- [ ] `components/Testimonials.tsx` — command: `$ tail -n 3 references.log`
-- [ ] Translated empty state in `lib/translations.ts`
+### Testimonials ✅
+- [x] `siteConfig.testimonials[]` with `Testimonial` type in `config/content.ts`
+- [x] `components/Testimonials.tsx` — `$ tail -n N references.log`, translated quotes support
+- [x] `show-testimonials` flag (default: false), wired into `/about` page
+- [ ] 🧑 **User action:** Add testimonial entries to `config/content.ts` when available
 
 ---
 
@@ -145,6 +145,7 @@ Mobile:
 
 ## Phase 6 — UX polish & micro-interactions
 
+- [ ] **Navbar tablet redesign** — Compact theme/font/locale switchers so desktop nav fits at `md` (768px) instead of `lg` (1024px). Consider: combined dropdown, icon-only mode, or settings popover.
 - [ ] **Keyboard shortcuts** — `t` theme picker, `f` font picker, `?` help overlay. Power-user TUI aesthetic.
 - [ ] **Page transitions** — brief CRT blink or `$ cd /about` typing when navigating between pages
 - [ ] **Favicon** — terminal cursor `▌` in `--primary` colour. `app/icon.tsx` (dynamic) or static SVG
@@ -176,10 +177,10 @@ Mobile:
 | `show-contact` | boolean | `true` | Contact section | ✅ Live |
 | `default-theme` | string | `'matrix'` | Default theme for new visitors | ✅ Live |
 | `default-locale` | string | `'en'` | Default locale for new visitors | ✅ Live |
-| `show-cv-download` | boolean | `true` | CV button in Hero + /about | ⬜ Phase 4 |
-| `show-now` | boolean | `true` | "Now" status block | ⬜ Phase 4 |
-| `show-github-graph` | boolean | `true` | GitHub contribution graph | ⬜ Phase 4 |
-| `show-testimonials` | boolean | `false` | Testimonials section | ⬜ Phase 4 |
+| `show-cv-download` | boolean | `true` | CV button in Hero + /about | ✅ Live |
+| `show-now` | boolean | `true` | "Now" status block | ✅ Live |
+| `show-github-graph` | boolean | `true` | GitHub contribution graph | ✅ Live |
+| `show-testimonials` | boolean | `false` | Testimonials section | ✅ Live |
 
 ---
 

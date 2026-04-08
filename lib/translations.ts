@@ -43,6 +43,9 @@ export type Translations = {
       hiddenInProd: string;
     };
   };
+  testimonials: {
+    quotes: Record<string, string>;
+  };
   contact: {
     fields: {
       name: string;
@@ -108,6 +111,9 @@ const en: Translations = {
       hiddenInProd: 'this section is hidden in production',
     },
   },
+  testimonials: {
+    quotes: {},
+  },
   contact: {
     fields: {
       name:    'name',
@@ -172,6 +178,9 @@ const cs: Translations = {
       addEntry:     'přidej záznamy do config/content.ts',
       hiddenInProd: 'tato sekce je v produkci skrytá',
     },
+  },
+  testimonials: {
+    quotes: {},
   },
   contact: {
     fields: {

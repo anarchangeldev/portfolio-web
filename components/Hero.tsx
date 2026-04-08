@@ -88,6 +88,15 @@ export function Hero() {
               >
                 [ linkedin↗ ]
               </a>
+              {siteConfig.cvUrl && (
+                <a
+                  href={siteConfig.cvUrl}
+                  download
+                  className="px-4 py-2 border border-[var(--border)] text-[var(--muted)] hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors"
+                >
+                  [ download resume.pdf ]
+                </a>
+              )}
             </div>
           </div>
         </div>

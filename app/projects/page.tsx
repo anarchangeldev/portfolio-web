@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import { Projects } from '@/components/Projects';
-import { showProjectsFlag } from '@/lib/flags';
+import { NowStatus } from '@/components/NowStatus';
+import { GitHubGraph } from '@/components/GitHubGraph';
+import {
+  showProjectsFlag,
+  showNowFlag,
+  showGithubGraphFlag,
+} from '@/lib/flags';
 
 export const metadata: Metadata = {
   title: 'projects — anarchangel',
@@ -9,15 +15,21 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const showProjects = await showProjectsFlag();
+  const [showProjects, showNow, showGithubGraph] = await Promise.all([
+    showProjectsFlag(),
+    showNowFlag(),
+    showGithubGraphFlag(),
+  ]);
 
   return (
     <main className="pt-12">
+      {showNow && <NowStatus />}
+      {showGithubGraph && <GitHubGraph />}
       {showProjects ? (
         <Projects />
       ) : (
-        <section className="min-h-screen flex items-center justify-center px-4 py-24">
-          <div className="max-w-3xl w-full">
+        <section className="px-4 py-20">
+          <div className="max-w-3xl mx-auto">
             <div className="border border-[var(--border)] bg-[var(--surface)] p-8">
               <p className="text-xs font-mono text-[var(--muted)] mb-4">
                 $ ls projects/

@@ -57,6 +57,50 @@ export const showContactFlag = flag<boolean>({
   ],
 });
 
+export const showCvDownloadFlag = flag<boolean>({
+  key: 'show-cv-download',
+  defaultValue: true,
+  description: 'Show the CV/resume download button',
+  adapter: vercelAdapter(),
+  options: [
+    { value: false, label: 'Hidden' },
+    { value: true, label: 'Visible' },
+  ],
+});
+
+export const showNowFlag = flag<boolean>({
+  key: 'show-now',
+  defaultValue: true,
+  description: 'Show the "Now" status section',
+  adapter: vercelAdapter(),
+  options: [
+    { value: false, label: 'Hidden' },
+    { value: true, label: 'Visible' },
+  ],
+});
+
+export const showGithubGraphFlag = flag<boolean>({
+  key: 'show-github-graph',
+  defaultValue: true,
+  description: 'Show the GitHub contribution graph',
+  adapter: vercelAdapter(),
+  options: [
+    { value: false, label: 'Hidden' },
+    { value: true, label: 'Visible' },
+  ],
+});
+
+export const showTestimonialsFlag = flag<boolean>({
+  key: 'show-testimonials',
+  defaultValue: false,
+  description: 'Show the Testimonials section',
+  adapter: vercelAdapter(),
+  options: [
+    { value: false, label: 'Hidden' },
+    { value: true, label: 'Visible' },
+  ],
+});
+
 /* ─── String flags — configurable from the Vercel dashboard ──────────── */
 
 export const defaultThemeFlag = flag<string>({
