@@ -11,6 +11,7 @@ import { CRTOverlay } from '@/components/CRTOverlay';
 import { ScrollBar } from '@/components/ScrollBar';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { VercelToolbar } from '@vercel/toolbar/next';
 import { defaultThemeFlag, defaultLocaleFlag } from '@/lib/flags';
 
 const jetbrainsMono = JetBrains_Mono({
@@ -148,6 +149,7 @@ export default async function RootLayout({
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
+        {process.env.VERCEL_ENV !== 'production' && <VercelToolbar />}
       </body>
     </html>
   );
