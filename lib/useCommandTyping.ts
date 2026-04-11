@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { animationConfig } from '@/config/content';
 
 export function useCommandTyping(command: string, speed = animationConfig.commandTyping.charMs) {
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const [started, setStarted] = useState(false);
   const [displayed, setDisplayed] = useState('');
   const [done, setDone] = useState(false);

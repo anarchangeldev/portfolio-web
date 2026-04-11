@@ -1,23 +1,43 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { FontSwitcher } from './FontSwitcher';
 import { LocaleSwitcher } from './LocaleSwitcher';
+import { AnimatedLogo } from './AnimatedLogo';
 import { useLocale } from './LocaleProvider';
 import { siteConfig } from '@/config/content';
 
+type NavItem = {
+  href: string;
+  labelKey: keyof typeof import('@/lib/translations').translations.en.nav;
+};
+
+/** Top-level page links only — sections live within their pages */
+const NAV_ITEMS: NavItem[] = [
+  { href: '/about',    labelKey: 'about' },
+  { href: '/projects', labelKey: 'projects' },
+  { href: '#contact',  labelKey: 'contact' },
+];
+
 export function Navbar() {
   const { t } = useLocale();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Computed inside component — depends on translated t.nav.*
-  const navLinks = [
-    { href: '#about',      label: t.nav.about      },
-    { href: '#skills',     label: t.nav.skills     },
-    { href: '#experience', label: t.nav.experience },
-    { href: '#contact',    label: t.nav.contact    },
-  ];
+  const isHome = pathname === '/';
+
+  const navLinks = useMemo(
+    () =>
+      NAV_ITEMS.map((item) => ({
+        ...item,
+        label: t.nav[item.labelKey],
+        isActive: !item.href.startsWith('#') && item.href === pathname,
+      })),
+    [t, pathname]
+  );
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -25,10 +45,37 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handler);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMenuOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: 'smooth' });
+  // Close mobile menu after scrolling 100px
+  useEffect(() => {
+    if (!menuOpen) return;
+    const startY = window.scrollY;
+    const handler = () => {
+      if (Math.abs(window.scrollY - startY) > 100) setMenuOpen(false);
+    };
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+  }, [menuOpen]);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMenuOpen(false); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [pathname]);
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#')) {
+      // Hash links: on home page scroll to section, elsewhere go home + hash
+      if (isHome) {
+        e.preventDefault();
+        setMenuOpen(false);
+        const el = document.querySelector(href);
+        el?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        // Let the Link navigate to /{hash} which will land on home page + scroll
+        setMenuOpen(false);
+      }
+    } else {
+      setMenuOpen(false);
+    }
   };
 
   return (
@@ -38,27 +85,33 @@ export function Navbar() {
       }`}
     >
       <nav className="max-w-5xl mx-auto px-4 h-12 flex items-center justify-between gap-4">
-        {/* Logo */}
-        <a
-          href="#home"
-          onClick={(e) => { e.preventDefault(); handleNavClick('#home'); }}
+        {/* Logo — shows path suffix when on subpages */}
+        <Link
+          href="/"
           className="text-[var(--primary)] text-sm font-bold hover:opacity-80 transition-opacity flex-shrink-0"
         >
-          <span className="text-[var(--muted)]">~/</span>
-          {siteConfig.nickname}
-        </a>
+          <AnimatedLogo
+            text={siteConfig.nickname}
+            prefix="~/"
+            prefixClassName="text-[var(--muted)]"
+          />
+        </Link>
 
         {/* Desktop nav */}
-        <div className="hidden sm:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-              className="px-3 py-1 text-xs text-[var(--muted)] hover:text-[var(--primary)] hover:bg-[var(--surface)] transition-colors"
+            <Link
+              key={link.labelKey}
+              href={link.href.startsWith('#') && isHome ? link.href : (link.href.startsWith('#') ? `/${link.href}` : link.href)}
+              onClick={(e) => handleClick(e, link.href)}
+              className={`px-3 py-1 text-xs transition-colors ${
+                link.isActive
+                  ? 'text-[var(--primary)]'
+                  : 'text-[var(--muted)] hover:text-[var(--primary)] hover:bg-[var(--surface)]'
+              }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
 
           <div className="w-px h-4 bg-[var(--border)] mx-2" />
@@ -94,7 +147,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile: locale + theme + hamburger */}
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <LocaleSwitcher />
           <FontSwitcher />
           <ThemeSwitcher />
@@ -110,16 +163,20 @@ export function Navbar() {
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="sm:hidden border-t border-[var(--border)] bg-[var(--surface)]">
+        <div className="lg:hidden border-t border-[var(--border)] bg-[var(--surface)]">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-              className="block px-6 py-3 text-sm text-[var(--muted)] hover:text-[var(--primary)] hover:bg-[var(--border)] transition-colors font-mono border-b border-[var(--border)] last:border-0"
+            <Link
+              key={link.labelKey}
+              href={link.href.startsWith('#') && isHome ? link.href : (link.href.startsWith('#') ? `/${link.href}` : link.href)}
+              onClick={(e) => handleClick(e, link.href)}
+              className={`block px-6 py-3 text-sm transition-colors font-mono border-b border-[var(--border)] last:border-0 ${
+                link.isActive
+                  ? 'text-[var(--primary)] bg-[var(--bg)]'
+                  : 'text-[var(--muted)] hover:text-[var(--primary)] hover:bg-[var(--border)]'
+              }`}
             >
-              <span className="text-[var(--primary)]">$</span> {link.label}
-            </a>
+              <span className="text-[var(--primary)]">$</span> cd ~/{link.label}
+            </Link>
           ))}
           <a
             href={siteConfig.socials.github}

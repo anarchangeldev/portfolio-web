@@ -34,7 +34,7 @@ export function ScrollBar() {
   }, []);
 
   useEffect(() => {
-    update();
+    update(); // eslint-disable-line react-hooks/set-state-in-effect
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     const ro = new ResizeObserver(update);
@@ -94,7 +94,7 @@ export function ScrollBar() {
 
   return (
     <div
-      className="fixed right-0 top-0 bottom-0 flex flex-col items-center py-2 font-mono select-none"
+      className="fixed right-0 top-12 bottom-0 flex flex-col items-center py-2 font-mono select-none"
       style={{ width: '18px', zIndex: 200, cursor: dragging ? 'ns-resize' : undefined }}
     >
       {/* Up arrow */}

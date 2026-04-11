@@ -88,7 +88,7 @@ export function Contact() {
                 />
 
                 {status === 'error' && (
-                  <p className="text-red-400 text-xs">
+                  <p className="text-[var(--accent)] text-xs">
                     &gt; Error: {process.env.NEXT_PUBLIC_FORMSPREE_ID
                       ? t.contact.error.failed
                       : t.contact.error.noId}
