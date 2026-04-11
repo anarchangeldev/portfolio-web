@@ -26,6 +26,12 @@ Boot screen stays session-gated (plays once per browser session, not per page).
 - [x] **WCAG contrast audit across all themes** — All `muted/bg` ratios now ≥4.2:1. Full results in `lib/themes.ts`.
 - [x] **Mobile menu close on scroll** — Closes after 100px scroll delta.
 - [x] **Hardcoded `text-red-400` in Contact.tsx** — Replaced with `text-[var(--accent)]`.
+- [x] **Geo/country locale detection** — `proxy.ts` sets `locale-hint=cs` cookie for CZ visitors; `LocaleProvider` reads it on mount. Fallback: `navigator.language`. Priority: localStorage > cookie > browser lang > flag default.
+- [x] **Git graph month labels broken** — Month labels used `position: absolute` inside 10px flex cells, causing overlap and broken horizontal scroll. Fixed by computing month groups (label + week count) and rendering proportional-width cells.
+- [x] **Git graph date parsing** — Replaced `new Date(date)` with manual `YYYY-MM-DD` split to avoid UTC→local timezone shift at month boundaries.
+- [x] **Git graph last column misaligned** — Flex cells had no `flex-shrink-0`, so empty/partial cells shrank differently than filled ones under width pressure. Replaced flex layout with `inline-block` + `whitespace-nowrap` inside a `width: max-content` wrapper so cells keep their exact 10px width regardless of container width. Month-group logic now counts every week (not just those with `contributionDays[0]`) so the header row and grid rows always match. Month labels on groups narrower than 20px (1-week orphan months at the calendar edges) are hidden to avoid clipped text.
+- [x] **Mobile navbar overflows in Chrome DevTools simulation** — Chrome reserved inline scrollbar space when a custom `width: 4px` scrollbar was defined for mobile. Removed the mobile scrollbar override; all viewports now hide the native scrollbar (`scrollbar-width: none`). Chrome simulation now matches real mobile (overlay scrollbar, no viewport width consumed).
+- [x] **Contact link from non-home pages doesn't scroll** — `HashScroller` client component fires on every route change, reads `window.location.hash`, and smoothly scrolls to the matching element after a 100ms settle delay.
 
 ---
 
@@ -131,10 +137,11 @@ Mobile:
 
 ## Phase 5 — Auto-detection (locale + theme)
 
-### Auto-locale (priority — do after UI changes)
-- [ ] **Server-side: `X-Vercel-IP-Country`** — middleware reads `request.geo?.country`. If `CZ` and no `locale` cookie → set `locale-hint=cs` cookie. `LocaleProvider` reads cookie on first render. Better than client-side: instant, no hydration flash, detects Czech *residents* not just Czech *speakers*.
-- [ ] Fallback: client-side `navigator.language.startsWith('cs')` for non-Vercel environments (localhost)
-- [ ] Only fires when user hasn't manually chosen (no `localStorage('locale')`)
+### Auto-locale ✅
+- [x] **Server-side: `X-Vercel-IP-Country`** — `proxy.ts` reads `x-vercel-ip-country` header. If `CZ` and no existing locale cookie → sets `locale-hint=cs` response cookie.
+- [x] **`LocaleProvider` reads cookie** — on mount, checks `locale-hint` cookie as fallback when no `localStorage('locale')` exists.
+- [x] **`navigator.language` fallback** — for localhost / non-Vercel environments.
+- [x] Only fires when user hasn't manually chosen. Priority: localStorage > cookie > browser lang > flag default.
 
 ### Auto-theme from OS preference (low priority)
 - [ ] `prefers-color-scheme` detection in `ThemeProvider` + flash-prevention `<script>`: if no `localStorage('theme')` and OS is light → Paper, else Matrix

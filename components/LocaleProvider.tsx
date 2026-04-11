@@ -30,16 +30,47 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
 
   const [locale, setLocaleState] = useState<Locale>(resolvedInitial);
 
-  // Sync from localStorage on mount — overrides flag value if user has a saved preference
+  // Sync locale on mount. Priority:
+  //  1. localStorage (explicit user choice)
+  //  2. locale-hint cookie (set by proxy.ts from X-Vercel-IP-Country)
+  //  3. navigator.language (browser locale, covers localhost/non-Vercel)
+  //  4. initialLocale from Vercel flag (already set as initial state)
   useEffect(() => {
     try {
       const saved = localStorage.getItem('locale') as Locale | null;
       if (saved && locales.some((l) => l.id === saved)) {
         setLocaleState(saved); // eslint-disable-line react-hooks/set-state-in-effect
         document.documentElement.lang = saved;
+        return;
       }
     } catch {
       // localStorage not available
+    }
+
+    // Check locale-hint cookie (written by proxy.ts for CZ visitors)
+    try {
+      const cookieHint = document.cookie
+        .split(';')
+        .map((c) => c.trim())
+        .find((c) => c.startsWith('locale-hint='))
+        ?.split('=')[1] as Locale | undefined;
+      if (cookieHint && locales.some((l) => l.id === cookieHint)) {
+        setLocaleState(cookieHint);
+        document.documentElement.lang = cookieHint;
+        return;
+      }
+    } catch {
+      // cookies not accessible
+    }
+
+    // Fall back to browser language (works on localhost / non-Vercel)
+    try {
+      if (navigator.language.startsWith('cs')) {
+        setLocaleState('cs');
+        document.documentElement.lang = 'cs';
+      }
+    } catch {
+      // navigator not available
     }
   }, []);
 

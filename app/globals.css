@@ -48,19 +48,12 @@ body {
 
 /* ─── Scrollbar ───────────────────────────────────────────────────────────── */
 
-/* Desktop: hide native scrollbar — replaced by <ScrollBar /> ASCII component */
-@media (min-width: 1024px) {
-  html { scrollbar-width: none; }
-  ::-webkit-scrollbar { display: none; }
-}
-
-/* Mobile: keep a minimal native scrollbar */
-@media (max-width: 1023px) {
-  ::-webkit-scrollbar       { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 0; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-}
+/* Hide native scrollbar everywhere — desktop uses <ScrollBar /> ASCII component,
+   mobile uses browser overlay scrollbars (no viewport width consumed).
+   This also fixes Chrome DevTools simulation which reserves inline scrollbar
+   space when the custom width rule is present, causing navbar overflow. */
+html { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
 
 /* ─── Animations ──────────────────────────────────────────────────────────── */
 

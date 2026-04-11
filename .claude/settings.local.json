@@ -39,7 +39,11 @@
       "Bash(curl -s http://localhost:3000/robots.txt)",
       "Bash(curl -sI http://localhost:3000/)",
       "Bash(curl -s http://localhost:3000/)",
-      "Bash(ping -n 9 127.0.0.1)"
+      "Bash(ping -n 9 127.0.0.1)",
+      "Bash(curl -s http://localhost:3000/projects)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/about)",
+      "Bash(curl -s http://localhost:3000/*)"
     ]
   }
 }

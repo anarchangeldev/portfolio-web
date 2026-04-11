@@ -10,6 +10,7 @@ import { Navbar } from '@/components/Navbar';
 import { BootScreen } from '@/components/BootScreen';
 import { CRTOverlay } from '@/components/CRTOverlay';
 import { ScrollBar } from '@/components/ScrollBar';
+import { HashScroller } from '@/components/HashScroller';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { VercelToolbar } from '@vercel/toolbar/next';
@@ -131,6 +132,7 @@ export default async function RootLayout({
         <ThemeProvider initialTheme={defaultTheme}>
           <FontProvider>
             <LocaleProvider initialLocale={defaultLocale}>
+              <HashScroller />
               <BootScreen />
               <Navbar />
               <CRTOverlay />
