@@ -40,7 +40,10 @@ All user-facing data lives in **`config/content.ts`**. Do not hardcode content i
 
 **Main site (`/`):** texts and the project list live in `config/site.ts`, components in `components/site/`,
 styles in `app/(site)/`. `/about` and `/projects` redirect to the sections of the home page. The CV is the page `/cv`; after changing its
-content run `node scripts/cv.mjs` against a running server to regenerate both PDFs in `public/media/`.
+content run `node scripts/cv.mjs` against a running server to regenerate the PDFs in `public/media/`.
+It has three designs (`cvDesigns` in `config/site.ts`, first = default, others at `/cv?design=<id>`) over one markup in
+`CvPage.tsx`; a design is only CSS, `--u` is one millimetre of the A4 sheet. `cvFile()` gives the PDF of a design and language.
+Matrikář may be renamed: change `name` and `repo` in `config/site.ts`, then rerun both scripts (`cv.mjs`, `og.mjs`).
 The share images (`app/(site)/opengraph-image.png`, `public/share/<slug>.png` per project) are drawn from the home page
 the same way: `node scripts/og.mjs`.
 Links to a project go through `components/site/ProjectLink.tsx`, which flies from the element marked `data-tile`

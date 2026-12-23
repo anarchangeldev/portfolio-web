@@ -53,6 +53,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'matrikar',
+    // The name and repo below are the only places to rename; just the first fun fact on its page explains the word itself.
     name: 'Matrikář',
     stack: 'Python, Pydantic, SQLite, Astro',
     tone: 'mint',
@@ -236,7 +237,8 @@ export const ui = {
     title: { cs: 'Životopis', en: 'CV' },
     open: { cs: 'Zobrazit životopis', en: 'View my CV' },
     download: { cs: 'Stáhnout PDF', en: 'Download PDF' },
-    file: { cs: '/media/lukas-petracek-cv-cs.pdf', en: '/media/lukas-petracek-cv-en.pdf' },
+    design: { cs: 'Vzhled', en: 'Design' },
+    contact: { cs: 'Kontakt', en: 'Contact' },
     role: { cs: 'Backend vývojář, Java', en: 'Backend developer, Java' },
     lead: {
       cs: 'Javě se v práci věnuju od roku 2022. Mám rád logické hádanky a problémy všeho druhu, ať je to hlavolam, chyba na produkci nebo faktura, která nesedí o korunu. A když mě něco zdržuje, napíšu si na to vlastní nástroj.',
@@ -250,7 +252,7 @@ export const ui = {
     czech: { cs: 'Čeština', en: 'Czech' },
     native: { cs: 'rodilý mluvčí', en: 'native' },
     english: { cs: 'Angličtina', en: 'English' },
-    certificate: { cs: 'úroveň C2, Cambridge Certificate in Advanced English, známka A, 204 bodů (2021)', en: 'C2 level, Cambridge Certificate in Advanced English, grade A, score 204 (2021)' },
+    certificate: { cs: 'úroveň C2, Cambridge Certificate in Advanced English, známka\u00a0A, 204\u00a0bodů\u00a0(2021)', en: 'C2 level, Cambridge Certificate in Advanced English, grade\u00a0A, score\u00a0204\u00a0(2021)' },
   },
   lost: {
     title: { cs: 'Tady nic není', en: 'Nothing here' },
@@ -298,3 +300,15 @@ export const ui = {
   back: { cs: 'Všechny projekty', en: 'All projects' },
   next: { cs: 'Dál', en: 'Next' },
 };
+
+/** Looks of the CV; the first one is the default. The content is the same in all of them. */
+export const cvDesigns = [
+  { id: 'web', name: { cs: 'Jako web', en: 'Like this site' } },
+  { id: 'calm', name: { cs: 'Klidný', en: 'Calm' } },
+  { id: 'panel', name: { cs: 'S panelem', en: 'Side panel' } },
+] as const;
+export type CvDesign = (typeof cvDesigns)[number]['id'];
+
+/** The default design keeps the plain file name, so older links stay valid. */
+export const cvFile = (locale: keyof Text, design: CvDesign = cvDesigns[0].id) =>
+  `/media/lukas-petracek-cv-${design === cvDesigns[0].id ? '' : `${design}-`}${locale}.pdf`;

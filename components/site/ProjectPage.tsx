@@ -345,6 +345,8 @@ It was you.`}
   );
 }
 
+const matrikar = projects.find((p) => p.slug === 'matrikar')!;
+
 function Matrikar() {
   return (
     <>
@@ -400,7 +402,7 @@ function Matrikar() {
         code={{
           cs: `# instalace na macOS
 uv tool install \\
-  git+https://github.com/anarchangeldev/matrikar
+  git+${siteConfig.socials.github}/${matrikar.repo}
 rodokmen init ~/Rodokmen --name "Novákovi"
 
 # kdo by člověk z tohohle zápisu mohl být?
@@ -411,7 +413,7 @@ rodokmen identify vy-0042 os-0007 \\
   --propose --reason "sedí věk i dům"`,
           en: `# install on macOS
 uv tool install \\
-  git+https://github.com/anarchangeldev/matrikar
+  git+${siteConfig.socials.github}/${matrikar.repo}
 rodokmen init ~/Rodokmen --name "Novákovi"
 
 # who could the person in this record be?
@@ -434,7 +436,7 @@ rodokmen identify vy-0042 os-0007 \\
       />
       <Band tone="calm">
         <p>
-          <T cs="Matrikář vychází ze skillu „rodokmen“ od Jindřicha Šaršona (licence MIT). Díky za nápad i za velkou část návodů." en="Matrikář builds on the “rodokmen” skill by Jindřich Šaršon (MIT licence). Thanks for the idea and for much of the guides." />{' '}
+          <T cs={`${matrikar.name} vychází ze skillu „rodokmen“ od Jindřicha Šaršona (licence MIT). Díky za nápad i za velkou část návodů.`} en={`${matrikar.name} builds on the “rodokmen” skill by Jindřich Šaršon (MIT licence). Thanks for the idea and for much of the guides.`} />{' '}
           <a href="https://github.com/sarsonj/rodokmen-skill"><T cs="Původní projekt" en="Original project" /></a>
         </p>
       </Band>

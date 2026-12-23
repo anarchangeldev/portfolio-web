@@ -329,28 +329,118 @@ html.diving { scroll-behavior: auto; }
   .tiles li:last-child .wide-art { display: none; }
 }
 
-/* ─── Životopis: stránka i předloha pro PDF (scripts/cv.mjs) ─────────────── */
+/* ─── Životopis: stránka i předloha pro PDF (scripts/cv.mjs) ───────────────
+   Všechny vzhledy mají stejné HTML. --u je milimetr listu A4, na obrazovce zvětšený,
+   velikosti písma jsou v em, takže PDF a stránka vypadají stejně. */
 .cv-band { padding-top: 24px; }
-.cv-bar, .cv { max-width: 820px; margin: auto; }
-.cv { background: #fff; border-radius: 24px; padding: clamp(24px, 5vw, 56px); margin-top: 20px; font-size: 16px; line-height: 1.5; }
-.cv h1 { font-size: clamp(26px, 4vw, 34px); }
-.cv h2 { font-size: 17px; border-top: 3px solid var(--ink); padding-top: 10px; margin: 26px 0 12px; }
-.cv h3 { font: 600 16px/1.5 var(--font-text); }
-.cv-role { font-weight: 600; font-size: 18px; margin-top: 6px; }
-.cv-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
-.cv-lead { margin-top: 14px; }
-.cv-item { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 18px; }
-.cv-item + .cv-item { margin-top: 10px; }
+.cv-bar, .cv { max-width: 960px; margin: auto; }
+.cv-bar { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between; }
+.cv { --u: 4.571px; --serif: var(--font-serif), Georgia, serif; background: #fff; border-radius: 24px; overflow: hidden; margin-top: 20px; font-size: 16px; line-height: 1.5; }
+.cv p { text-wrap: pretty; }
+.cv h3 { font: 600 1.08em/1.45 var(--font-text); }
+.cv h3 a, .cv-links a { text-decoration: none; }
+.cv h3 a:hover, .cv-links a:hover { text-decoration: underline; }
+.cv-role { font-weight: 600; font-size: 1.28em; margin-top: calc(2 * var(--u)); }
 .cv-when, .cv-meta { color: var(--muted); }
-@media (max-width: 600px) { .cv-item { grid-template-columns: minmax(0, 1fr); } }
+.cv-meta { font-size: .9em; margin-top: calc(.8 * var(--u)); }
+.cv-pic { display: none; }
 
+/* Jako web */
+.cv.look-web > .cv-main > header { background: var(--sun); padding: calc(17 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u)); }
+.cv.look-web h1 { font-size: 2.7em; font-weight: 800; letter-spacing: -.03em; }
+.cv.look-web .cv-lead { font-weight: 500; font-size: 1.06em; margin-top: calc(4 * var(--u)); }
+.cv.look-web .cv-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; margin-top: calc(5 * var(--u)); font-weight: 600; font-size: .9em; }
+.cv.look-web h2 { font-size: 1.25em; margin: calc(9.5 * var(--u)) 0 calc(4.5 * var(--u)); }
+.cv.look-web .cv-main > section, .cv.look-web .cv-side { padding: 0 calc(16 * var(--u)); }
+.cv.look-web .cv-job { display: grid; grid-template-columns: calc(37 * var(--u)) minmax(0, 1fr); }
+.cv.look-web .cv-job + .cv-job { margin-top: calc(6 * var(--u)); }
+.cv.look-web .cv-job > * { grid-column: 2; }
+.cv.look-web .cv-job .cv-when { grid-column: 1; grid-row: 1; justify-self: start; align-self: start; background: var(--mint); color: var(--ink); font-weight: 600; font-size: .92em; border-radius: 99px; padding: calc(.7 * var(--u)) calc(2.8 * var(--u)); }
+.cv.look-web .cv-job + .cv-job .cv-when { background: var(--cyan); }
+.cv.look-web .cv-own { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(4.5 * var(--u)); }
+.cv.look-web .cv-own p { font-size: .92em; line-height: 1.4; }
+.cv.look-web .cv-pic { display: block; aspect-ratio: 8 / 5; align-self: start; border-radius: calc(3.5 * var(--u)); overflow: hidden; background: var(--bg); margin-bottom: calc(2 * var(--u)); }
+.cv.look-web .cv-pic svg { width: 100%; height: 100%; }
+.cv.look-web .cv-side { display: grid; grid-template-columns: 1.05fr 1fr 1.25fr; gap: calc(8 * var(--u)); padding-bottom: calc(12 * var(--u)); font-size: .94em; }
+.cv.look-web .cv-side h2 { font-size: 1.33em; }
+.cv.look-web .cv-line + .cv-line { margin-top: calc(1.5 * var(--u)); }
+
+/* Vzdělání stojí v úzkém sloupci, takže rok je obyčejný řádek a ne štítek. */
+.cv.look-web .cv-education .cv-job { display: block; }
+.cv.look-web .cv-education .cv-when { background: none; padding: 0; font-weight: inherit; font-size: inherit; }
+
+/* Klidný */
+.cv.look-calm { padding: calc(19 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u)); }
+.cv.look-calm header { display: flex; flex-direction: column; }
+.cv.look-calm h1, .cv.look-calm h2, .cv.look-calm .cv-role, .cv.look-calm .cv-lead { font-family: var(--serif); }
+.cv.look-calm h1 { font-size: 3.1em; font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+.cv.look-calm .cv-role { font-weight: 400; font-size: 1.4em; color: var(--muted); }
+.cv.look-calm .cv-lead { order: 1; font-size: 1.2em; margin-top: calc(6.5 * var(--u)); }
+.cv.look-calm .cv-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: calc(6 * var(--u)); padding: calc(2.6 * var(--u)) 0; border: solid var(--ink); border-width: 1.3px 0; font-size: .9em; font-weight: 500; }
+.cv.look-calm section { display: grid; grid-template-columns: calc(41 * var(--u)) minmax(0, 1fr); margin-top: calc(7.6 * var(--u)); }
+.cv.look-calm h2 { font-size: 1.2em; font-weight: 600; line-height: 1.35; }
+.cv.look-calm .cv-job { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(6 * var(--u)); }
+.cv.look-calm .cv-job > :not(h3, .cv-when) { grid-column: 1 / -1; }
+.cv.look-calm .cv-job + .cv-job { margin-top: calc(5 * var(--u)); }
+.cv.look-calm .cv-when { font-size: .94em; align-self: center; }
+.cv.look-calm .cv-item { display: grid; grid-template-columns: calc(25 * var(--u)) minmax(0, 1fr); }
+.cv.look-calm .cv-item > :not(h3) { grid-column: 2; margin-top: 0; }
+.cv.look-calm .cv-item + .cv-item { margin-top: calc(1.3 * var(--u)); }
+
+/* S panelem */
+.cv.look-panel { display: grid; grid-template-columns: calc(69 * var(--u)) minmax(0, 1fr); }
+.cv.look-panel .cv-main { grid-area: 1 / 2; padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(11 * var(--u)) calc(12 * var(--u)); font-size: 1.08em; line-height: 1.55; }
+.cv.look-panel .cv-side { grid-area: 1 / 1; display: flex; flex-direction: column; background: var(--night); color: var(--on-ink); padding: calc(16 * var(--u)) calc(7 * var(--u)) calc(11 * var(--u)) calc(12 * var(--u)); line-height: 1.55; }
+.cv.look-panel h1 { font-size: 1.95em; letter-spacing: -.02em; }
+.cv.look-panel .cv-lead { margin-top: calc(5 * var(--u)); }
+.cv.look-panel h2 { font-size: 1.07em; line-height: 1.3; margin: calc(10 * var(--u)) 0 calc(4.5 * var(--u)); }
+.cv.look-panel .cv-main h2::after { content: ''; display: block; width: calc(12 * var(--u)); height: calc(1.1 * var(--u)); border-radius: 9px; background: var(--sun); margin-top: calc(2 * var(--u)); }
+.cv.look-panel .cv-side h2 { color: var(--sun); font-size: 1em; margin-bottom: calc(4 * var(--u)); }
+.cv.look-panel .cv-side section:first-child h2 { margin-top: calc(1.5 * var(--u)); }
+.cv.look-panel .cv-education { order: 1; }
+.cv.look-panel .cv-links a, .cv.look-panel .cv-skills li { display: block; margin-bottom: calc(2 * var(--u)); }
+.cv.look-panel .cv-skills .comma { display: none; }
+.cv.look-panel .cv-job + .cv-job { margin-top: calc(6 * var(--u)); }
+.cv.look-panel .cv-main .cv-when { font-size: .91em; font-weight: 500; margin-bottom: calc(1.2 * var(--u)); }
+.cv.look-panel .cv-own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(5.5 * var(--u)) calc(7 * var(--u)); }
+.cv.look-panel .cv-own > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cv.look-panel .cv-side p { color: #d5d8e0; }
+.cv.look-panel .cv-line + .cv-line { margin-top: calc(3 * var(--u)); }
+
+.cv-skills li { display: inline; }
+.cv-links span { white-space: nowrap; }
+
+@media screen and (max-width: 760px) {
+  .cv { --u: 3.6px; }
+  .cv.look-web > .cv-main > header { padding: 32px 22px 24px; }
+  .cv.look-web .cv-main > section, .cv.look-web .cv-side { padding-inline: 22px; }
+  .cv.look-web .cv-side { padding-bottom: 32px; }
+  .cv.look-web h1, .cv.look-calm h1, .cv.look-panel h1 { font-size: 29px; }
+  .cv.look-web .cv-links, .cv.look-calm .cv-links { flex-direction: column; font-size: 1em; }
+  .cv-links a { min-height: 32px; overflow-wrap: anywhere; }
+  .cv.look-web .cv-job, .cv.look-web .cv-side, .cv.look-calm section, .cv.look-panel { grid-template-columns: minmax(0, 1fr); }
+  .cv.look-web .cv-job > *, .cv.look-web .cv-job .cv-when { grid-column: 1; }
+  .cv.look-web .cv-main .cv-when { margin-bottom: 8px; }
+  .cv.look-web .cv-own { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+  /* Lichý projekt na konci leží: obrázek vlevo, text vpravo. */
+  .cv.look-web .cv-own > :last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-content: start; }
+  .cv.look-web .cv-own > :last-child:nth-child(odd) .cv-pic { grid-row: 1 / 5; }
+  .cv.look-web .cv-side { gap: 0; font-size: 1em; }
+  .cv.look-calm { padding: 32px 22px; }
+  .cv.look-calm section { row-gap: 12px; }
+  .cv.look-calm .cv-job { grid-template-columns: minmax(0, 1fr); }
+  .cv.look-calm .cv-item { grid-template-columns: 92px minmax(0, 1fr); }
+  .cv.look-panel .cv-main, .cv.look-panel .cv-side { grid-area: auto; padding: 32px 22px; font-size: 1em; }
+  .cv.look-panel .cv-own { gap: 22px 16px; }
+  .cv.look-panel .cv-skills li, .cv.look-panel .cv-skills .comma { display: inline; }
+}
+
+/* Vlastní @page jen pro životopis, ostatní stránky se tisknou s okraji. */
+@page { size: A4; margin: 14mm 16mm; }
+@page cv { size: A4; margin: 0; }
 @media print {
-  @page { size: A4; margin: 14mm 16mm; }
   body { background: #fff; }
   .head, .foot, .cv-bar { display: none; }
   .cv-band { background: none; padding: 0; }
-  .cv { padding: 0; margin: 0; max-width: none; border-radius: 0; font-size: 10.5pt; }
-  .cv h1 { font-size: 21pt; } .cv h2 { font-size: 11.5pt; } .cv h3 { font-size: 10.5pt; } .cv-role { font-size: 12pt; }
-  .cv-item { grid-template-columns: 9.5em minmax(0, 1fr); }
-  .cv-item, .cv h2 { break-inside: avoid; }
+  .cv { page: cv; --u: 1mm; width: 210mm; max-width: none; min-height: 297mm; margin: 0; border-radius: 0; font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

@@ -1,5 +1,5 @@
 import { siteConfig } from '@/config/content';
-import { projects, ui, type Slug } from '@/config/site';
+import { cvFile, projects, ui, type Slug } from '@/config/site';
 import type { Locale } from '@/lib/locales';
 import { translations } from '@/lib/translations';
 import { span } from '@/components/site/span';
@@ -103,7 +103,7 @@ export function home(locale: Locale, solved: number[]): Dir {
       },
       'cv.pdf': {
         lines: [[{ text: cs ? 'PDF se v terminálu čte špatně. ' : 'A PDF doesn’t read well in a terminal. ' }, { text: 'open cv.pdf', run: 'open cv.pdf', color: 'link' }]],
-        href: ui.cv.file[locale],
+        href: cvFile(locale),
       },
     },
   };
