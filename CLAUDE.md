@@ -43,7 +43,7 @@ styles in `app/(site)/`. `/about` and `/projects` redirect to the sections of th
 content run `node scripts/cv.mjs` against a running server to regenerate the PDFs in `public/media/`.
 It has three designs (`cvDesigns` in `config/site.ts`, first = default, others at `/cv?design=<id>`) over one markup in
 `CvPage.tsx`; a design is only CSS, `--u` is one millimetre of the A4 sheet. `cvFile()` gives the PDF of a design and language.
-Matrikář may be renamed: change `name` and `repo` in `config/site.ts`, then rerun both scripts (`cv.mjs`, `og.mjs`).
+Avitus used to be Rodokmen and then Matrikář; `next.config.ts` redirects the old addresses.
 The share images (`app/(site)/opengraph-image.png`, `public/share/<slug>.png` per project) are drawn from the home page
 the same way: `node scripts/og.mjs`.
 Links to a project go through `components/site/ProjectLink.tsx`, which flies from the element marked `data-tile`

@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/locales';
 export type Text = Record<Locale, string>;
 export type Tone = 'sun' | 'pink' | 'cyan' | 'mint' | 'violet' | 'coral' | 'ink';
 
-export const slugs = ['tabule', 'jarvis', 'matrikar', 'tokward', 'sidequest', 'server', 'portfolio'] as const;
+export const slugs = ['tabule', 'jarvis', 'avitus', 'tokward', 'sidequest', 'server', 'portfolio'] as const;
 export type Slug = (typeof slugs)[number];
 
 export interface Project {
@@ -52,9 +52,8 @@ export const projects: Project[] = [
     says: { cs: 'Deployment complete, sir.', en: 'Deployment complete, sir.' },
   },
   {
-    slug: 'matrikar',
-    // The name and repo below are the only places to rename; just the first fun fact on its page explains the word itself.
-    name: 'Matrikář',
+    slug: 'avitus',
+    name: 'Avitus',
     stack: 'Python, Pydantic, SQLite, Astro',
     tone: 'mint',
     blurb: { cs: 'Hledá předky v matrikách. Každý musí mít svůj důkaz.', en: 'Finds ancestors in parish registers. Each one needs evidence.' },
@@ -63,7 +62,7 @@ export const projects: Project[] = [
       en: 'You tell the story, Claude searches old Czech parish registers. Every fact can be traced back to an entry in a book.',
     },
     says: { cs: 'Tohle čtení je nejisté. Dávám otazník.', en: 'Not sure about this reading. Marking it with a “?”.' },
-    repo: 'matrikar',
+    repo: 'avitus',
   },
   {
     slug: 'tokward',

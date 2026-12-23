@@ -11,7 +11,7 @@ import { useText } from './useText';
 
 const serif = Source_Serif_4({ subsets: ['latin', 'latin-ext'], variable: '--font-serif', display: 'swap', preload: false });
 
-const shown: Slug[] = ['sidequest', 'tabule', 'jarvis', 'tokward', 'matrikar'];
+const shown: Slug[] = ['sidequest', 'tabule', 'jarvis', 'tokward', 'avitus'];
 const own = shown.map((slug) => projects.find((p) => p.slug === slug)!);
 const skills = siteConfig.skills.flatMap((group) => group.items.map((item) => item.name));
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?|\/$/g, '');

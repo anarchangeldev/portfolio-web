@@ -384,10 +384,10 @@ export const commands: Record<string, Command> = {
     isHidden: true,
     run: ({ args, tx }) => args[0] === 'get' ? fail(tx({ cs: 'Hodnoty neukazuju. Ani tobě.', en: 'I never show values. Not even to you.' })) : says('tokward').run({ args, tx } as Call),
   },
-  ...Object.fromEntries((['tabule', 'matrikar', 'tokward', 'sidequest', 'server', 'portfolio'] as const).map((slug) => [slug, says(slug)])),
+  ...Object.fromEntries((['tabule', 'avitus', 'tokward', 'sidequest', 'server', 'portfolio'] as const).map((slug) => [slug, says(slug)])),
 };
 
-const aliases: Record<string, string> = { '?': 'help', man: 'help', ll: 'ls', dir: 'ls', less: 'cat', more: 'cat', vi: 'vim', nano: 'vim', emacs: 'vim', quit: 'exit', logout: 'exit', contact: 'mail', cls: 'clear', sq: 'sidequest', rodokmen: 'matrikar', reboot: 'rollback' };
+const aliases: Record<string, string> = { '?': 'help', man: 'help', ll: 'ls', dir: 'ls', less: 'cat', more: 'cat', vi: 'vim', nano: 'vim', emacs: 'vim', quit: 'exit', logout: 'exit', contact: 'mail', cls: 'clear', sq: 'sidequest', rodokmen: 'avitus', matrikar: 'avitus', reboot: 'rollback' };
 
 /* ─── Running ───────────────────────────────────────────────────────────── */
 

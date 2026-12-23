@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/about', destination: '/#about', permanent: false },
       { source: '/projects', destination: '/#projects', permanent: false },
-      { source: '/projects/rodokmen', destination: '/projects/matrikar', permanent: true },
+      { source: '/projects/:old(rodokmen|matrikar)', destination: '/projects/avitus', permanent: true },
       { source: '/terminal/:page(about|projects)', destination: '/terminal', permanent: false },
     ];
   },
