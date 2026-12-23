@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: 'projects — anarchangel',
   description: 'Projects and open-source work by Lukáš Petráček.',
-  alternates: { canonical: '/projects' },
+  alternates: { canonical: '/terminal/projects' },
 };
 
 export default async function ProjectsPage() {

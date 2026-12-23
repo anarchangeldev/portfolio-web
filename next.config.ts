@@ -11,8 +11,17 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Needed for app/global-not-found.tsx (two root layouts)
+  experimental: { globalNotFound: true },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
+  },
+  // Addresses of the old terminal site, now sections of the home page
+  async redirects() {
+    return [
+      { source: '/about', destination: '/#about', permanent: false },
+      { source: '/projects', destination: '/#projects', permanent: false },
+    ];
   },
   async rewrites() {
     return [

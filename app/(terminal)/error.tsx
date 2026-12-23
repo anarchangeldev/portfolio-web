@@ -41,7 +41,7 @@ export default function Error({
             [ retry ]
           </button>
           <Link
-            href="/"
+            href="/terminal"
             className="px-4 py-2 border border-[var(--border)] text-[var(--muted)] hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors text-xs"
           >
             [ cd ~/ ]

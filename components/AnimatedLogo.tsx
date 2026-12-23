@@ -32,7 +32,7 @@ export function AnimatedLogo({
   const hasAnimated = useRef(false);
 
   // Compute the path suffix to display (e.g. "/about", "/projects")
-  const targetSuffix = pathname === '/' ? '' : pathname;
+  const targetSuffix = pathname.replace('/terminal', '');
 
   // Decode animation on first load
   const animate = useCallback(() => {

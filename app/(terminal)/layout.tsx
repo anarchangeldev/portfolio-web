@@ -68,12 +68,14 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.anarchangel.cz'),
   title: 'anarchangel — Lukáš Petráček',
   description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
-  alternates: { canonical: '/' },
+  // An archive of the old site: the new one owns the search results
+  robots: { index: false },
+  alternates: { canonical: '/terminal' },
   openGraph: {
     title: 'anarchangel — Lukáš Petráček',
     description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
     type: 'website',
-    url: 'https://www.anarchangel.cz',
+    url: 'https://www.anarchangel.cz/terminal',
   },
 };
 
@@ -109,24 +111,6 @@ export default async function RootLayout({
               try{var f=localStorage.getItem('font');if(f)document.documentElement.setAttribute('data-font',f)}catch(e){}
               try{var l=localStorage.getItem('locale');if(l==='cs')document.documentElement.lang='cs'}catch(e){}
             `,
-          }}
-        />
-        {/* Structured data — Person schema for rich search snippets */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              name: 'Lukáš Petráček',
-              alternateName: 'anarchangel',
-              jobTitle: 'Backend Engineer',
-              url: 'https://www.anarchangel.cz',
-              sameAs: [
-                'https://github.com/anarchangeldev',
-                'https://linkedin.com/in/lukas-petracek-zen1th/',
-              ],
-            }).replace(/</g, '\\u003c'),
           }}
         />
         <ThemeProvider initialTheme={defaultTheme}>

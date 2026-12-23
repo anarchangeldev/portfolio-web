@@ -18,7 +18,7 @@ export default function NotFound() {
               <span className="text-[var(--primary)]">&gt;</span> Exit code: 1
             </p>
             <Link
-              href="/"
+              href="/terminal"
               className="inline-block px-4 py-2 border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--bg)] transition-colors text-xs"
             >
               [ cd ~/ ]

@@ -1,0 +1,52 @@
+/* ─── Tokeny nového návrhu ────────────────────────────────────────────────────
+   Jediné místo s barvami a písmy. Komponenty i ilustrace používají jen proměnné,
+   takže výměna palety = úprava (nebo přidání) jednoho bloku tady.
+   Pravidlo: text --ink musí být čitelný na všech barvách palety (≥ 4,5 : 1). */
+
+:root {
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-text: var(--font-figtree), system-ui, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* výrazné pásy */
+  --sun: #ffb938;
+  --pink: #f26bb5;
+  --cyan: #4fd6ea;
+  --mint: #5fe39a;
+  --violet: #b68cff;
+  --coral: #ff8f6b;
+
+  /* klidné plochy a text */
+  --ink: #0d1017;
+  --paper: #fff6e3;
+  --calm: #fffdf8;
+  --muted: #5c5f6b;
+  --rule: #e6dfd0;
+
+  /* tmavé plochy */
+  --night: #1b2231;
+  --night-rule: #2b3346;
+  --on-ink: #f3f1ea;
+  --on-ink-muted: #a9afbf;
+}
+
+/* Druhá paleta jen na ukázku, že výměna je opravdu jeden blok. */
+[data-palette='led'] {
+  --sun: #a9c8ff;
+  --pink: #ffa98f;
+  --cyan: #9fe3dc;
+  --mint: #d3ec8a;
+  --violet: #d6bdf5;
+  --coral: #ffd173;
+
+  --ink: #14203a;
+  --paper: #eef3fb;
+  --calm: #fbfcff;
+  --muted: #56607a;
+  --rule: #d9e0ee;
+
+  --night: #1f2d4d;
+  --night-rule: #33436a;
+  --on-ink: #f1f5ff;
+  --on-ink-muted: #aab6d3;
+}

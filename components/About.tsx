@@ -2,10 +2,11 @@
 import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
 import { siteConfig, commentPrefix } from '@/config/content';
+import { ui } from '@/config/site';
 import { useCommandTyping } from '@/lib/useCommandTyping';
 
 export function About() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { ref, displayed, done } = useCommandTyping('$ whoami');
 
   return (
@@ -33,7 +34,7 @@ export function About() {
             <div className="h-px bg-[var(--border)]" />
 
             <p className="text-[var(--text-body)] leading-relaxed">
-              {t.site.bio}
+              {ui.about.lead[locale]} {ui.about.more[locale]}
             </p>
 
             <div className="h-px bg-[var(--border)]" />

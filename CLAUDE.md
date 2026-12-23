@@ -39,7 +39,6 @@ siteConfig.name / nickname / location
 siteConfig.socials.github / linkedin
 siteConfig.languages[]        — { name, level }
 siteConfig.skills[]           — { category, items: [{ name, percent? }] }
-siteConfig.projects[]         — { name, description, tags, repoUrl?, liveUrl? }
 siteConfig.experience[]       — { name, logo, role, period?, stack[], description,
                                    descriptionKey?, url?, main? }
 ```
@@ -49,6 +48,13 @@ siteConfig.experience[]       — { name, logo, role, period?, stack[], descript
 - `animationConfig.commandTyping.charMs` — ms per character for section command typing
 
 `commentPrefix` (also `config/content.ts`) — the `//` prefix used before comment-style lines in the TUI aesthetic.
+
+**Main site (`/`):** texts and the project list live in `config/site.ts`, components in `components/site/`,
+styles in `app/(site)/`. The old terminal site (`app/(terminal)/`, served at `/terminal`) is an archive: it reads
+the same data (projects, about, experience) but gets no work of its own, so it must never hold the main site back.
+`/about` and `/projects` redirect to the sections of the home page. The CV is the page `/cv`; after changing its
+content run `node scripts/cv.mjs` against a running server to regenerate both PDFs in `public/media/`.
+Project pages go from a short lead and a demo down to `Deep`, the nerdy spec sheet at the bottom.
 
 ## Localization
 

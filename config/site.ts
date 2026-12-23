@@ -1,0 +1,233 @@
+// Content of the site. Shared facts (name, bio, experience, skills, socials)
+// still come from config/content.ts and lib/translations.ts — only new texts live here.
+import type { Locale } from '@/lib/locales';
+
+export type Text = Record<Locale, string>;
+export type Tone = 'sun' | 'pink' | 'cyan' | 'mint' | 'violet' | 'coral' | 'ink';
+
+export const repoUrl = 'https://github.com/anarchangeldev/portfolio-web';
+
+export const slugs = ['tabule', 'jarvis', 'rodokmen', 'tokward', 'sidequest', 'server', 'portfolio'] as const;
+export type Slug = (typeof slugs)[number];
+
+export interface Project {
+  slug: Slug;
+  name: string;
+  stack: string;
+  tone: Tone;
+  /** one line on the tile */
+  blurb: Text;
+  /** lead on the project page */
+  lead: Text;
+  /** what the project "says" in the hero */
+  says: Text;
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'tabule',
+    name: 'Tabule',
+    stack: 'Python, SQLite, JavaScript',
+    tone: 'sun',
+    blurb: {
+      cs: 'Přehled rozdělané práce, který se skládá z událostí.',
+      en: 'An overview of work in progress, built from events.',
+    },
+    lead: {
+      cs: 'Dělám na víc věcech najednou. Tabule mi řekne, která z nich čeká na mě.',
+      en: 'I work on several things at once. The board tells me which one needs me.',
+    },
+    says: { cs: 'Dvě věci čekají na rozhodnutí.', en: 'Two things need a decision.' },
+  },
+  {
+    slug: 'jarvis',
+    name: 'Jarvis',
+    stack: 'Python, MLX, Kokoro TTS',
+    tone: 'ink',
+    blurb: { cs: 'Hlas pro Clauda. Lokální AI model s vlastní povahou.', en: 'A voice for Claude. A local AI model with a character.' },
+    lead: {
+      cs: 'Claude dostal hlas. Lokální AI model, vlastní pravidla a povaha suchého komorníka.',
+      en: 'Claude got a voice. A local AI model, house rules and the manners of a dry butler.',
+    },
+    says: { cs: 'Deployment complete, sir.', en: 'Deployment complete, sir.' },
+  },
+  {
+    slug: 'rodokmen',
+    name: 'Rodokmen',
+    stack: 'Python, Pydantic, SQLite, Astro',
+    tone: 'mint',
+    blurb: { cs: 'Výzkumná databáze, kde má každý předek svůj důkaz.', en: 'A research database where every ancestor needs evidence.' },
+    lead: {
+      cs: 'Claude čte staré matriky. Každé tvrzení jde dohledat až k zápisu v knize.',
+      en: 'Claude reads old parish registers. Every claim can be traced back to an entry in a book.',
+    },
+    says: { cs: 'Tohle čtení je nejisté. Dávám otazník.', en: 'Not sure about this reading. Marking it with a “?”.' },
+  },
+  {
+    slug: 'tokward',
+    name: 'tokward',
+    stack: 'Python',
+    tone: 'violet',
+    blurb: { cs: 'Trezor na tokeny. AI je použije, ale neuvidí.', en: 'A vault for tokens. AI can use them but never sees them.' },
+    lead: {
+      cs: 'Hesla a tokeny na jednom místě. A ví, kde se který používá.',
+      en: 'Passwords and tokens in one place. And it knows where each one is used.',
+    },
+    says: { cs: 'Nový token neprošel. Starý platí dál.', en: 'The new token failed. The old one stays.' },
+  },
+  {
+    slug: 'sidequest',
+    name: 'Sidequest',
+    stack: 'TypeScript, Bun, SQLite',
+    tone: 'cyan',
+    blurb: { cs: 'Vlastní úkolníček na osobní projekty.', en: 'My own issue tracker for personal projects.' },
+    lead: {
+      cs: 'Úkolníček na všechno, co není práce. Claude v něm má účet jako kolega.',
+      en: 'A tracker for everything that isn’t work. Claude has an account in it, like a colleague.',
+    },
+    says: { cs: 'Další na řadě: zalít kytky.', en: 'Next up: water the plants.' },
+  },
+  {
+    slug: 'server',
+    name: 'Server',
+    stack: 'NixOS, systemd, nginx',
+    tone: 'pink',
+    blurb: { cs: 'Linuxový server, který se nenastavuje ručně.', en: 'A Linux server nobody configures by hand.' },
+    lead: {
+      cs: 'Celý server je popsaný v gitu. Podle toho popisu se postaví sám.',
+      en: 'The whole server is described in git. It builds itself from that description.',
+    },
+    says: { cs: 'Zpátky na minulé verzi. Nic se nestalo.', en: 'Back on the previous version. No harm done.' },
+  },
+  {
+    slug: 'portfolio',
+    name: 'Portfolio',
+    stack: 'TypeScript, Next.js, React',
+    tone: 'coral',
+    blurb: { cs: 'Tenhle web. Dřív terminál, dnes to, co vidíš.', en: 'This site. It used to be a terminal, now it’s this.' },
+    lead: {
+      cs: 'Začal jako terminál. Teď ukazuje hlavně to, co stavím.',
+      en: 'It started as a terminal. Now it shows what I build.',
+    },
+    says: { cs: 'Zkus zmáčknout ~', en: 'Try pressing ~' },
+  },
+];
+
+/** Texts of the site, grouped by where they appear. */
+export const ui = {
+  skip: { cs: 'Přeskočit na obsah', en: 'Skip to content' },
+  nav: {
+    projects: { cs: 'Projekty', en: 'Projects' },
+    experience: { cs: 'Zkušenosti', en: 'Experience' },
+    about: { cs: 'O mně', en: 'About' },
+    contact: { cs: 'Napiš mi', en: 'Get in touch' },
+    language: { cs: 'Jazyk', en: 'Language' },
+  },
+  hero: {
+    title: { cs: 'Ahoj, jsem Lukáš. Stavím si vlastní nástroje.', en: 'Hi, I’m Lukáš. I build my own tools.' },
+    lead: {
+      cs: 'Jsem backend vývojář, Javě se v práci věnuju od roku 2022. Přes den stavím systém pro vydavatele a média, vedle toho nástroje, které sám používám.',
+      en: 'I’m a backend developer, working with Java since 2022. By day I build a system for publishers and media, on the side the tools I use myself.',
+    },
+    before: { cs: 'dřív', en: 'previously' },
+    projects: { cs: 'Prohlédnout projekty', en: 'See the projects' },
+    contact: { cs: 'Napiš mi', en: 'Get in touch' },
+  },
+  projects: { cs: 'Co stavím', en: 'What I build' },
+  style: {
+    title: { cs: 'Claude píše jako já. Ne naopak.', en: 'Claude writes like me. Not the other way round.' },
+    lead: {
+      cs: 'Průvodce mým stylem Javy je destilát z tisícovky ručně psaných commitů, ještě z doby před Claudem. Claude podle něj píše i kontroluje kód.',
+      en: 'The guide to my Java style is distilled from around a thousand handwritten commits, all from before Claude. Claude writes and reviews code by it.',
+    },
+    more: { cs: 'Projít celý styl', en: 'See the whole style' },
+    generic: { cs: 'Obecný kód', en: 'Generic code' },
+    mine: { cs: 'Můj styl', en: 'My style' },
+    rules: {
+      generic: {
+        cs: ['Chyba je schovaná až na konci', 'Smyčka s podmínkou uvnitř', 'Když se nic nenajde, vrátí null'],
+        en: ['The error hides at the very end', 'A loop with a condition inside', 'Returns null when nothing is found'],
+      },
+      mine: {
+        cs: ['Kontrola vstupu první, na jednom řádku', 'Stream, jeden krok na řádek', 'Optional řekne, že výsledek může chybět'],
+        en: ['Input check first, on a single line', 'A stream, one step per line', 'Optional says the result may be missing'],
+      },
+    },
+    note: { cs: 'Ukázka je vymyšlená pro tenhle web.', en: 'The sample was made up for this site.' },
+  },
+  about: {
+    title: { cs: 'O mně', en: 'About' },
+    lead: {
+      cs: 'Mám rád logické hádanky a problémy všeho druhu. Je mi jedno, jestli je to hlavolam, chyba na produkci nebo faktura, která nesedí o korunu. Baví mě ta chvíle, kdy to do sebe zapadne.',
+      en: 'I love logic puzzles, riddles and problems of any kind. A brain teaser, a production bug or an invoice that’s off by a single crown, it’s all the same to me. I enjoy the moment it clicks.',
+    },
+    more: {
+      cs: 'Nejvíc mě baví backend, kde záleží na tom, aby data seděla: fakturace, objednávky, integrace. A když mě něco zdržuje, napíšu si na to nástroj. Proto je na téhle stránce tolik projektů.',
+      en: 'I enjoy backends where the data has to add up: billing, orders, integrations. And when something slows me down, I write a tool for it. That’s why there are so many projects on this page.',
+    },
+    facts: [
+      [{ cs: 'Java', en: 'Java' }, { cs: 'v práci od roku 2022, předtím 4 roky na škole', en: 'at work since 2022, 4 years at school before that' }],
+      [{ cs: 'Jazyky', en: 'Languages' }, { cs: 'Java, Kotlin, TypeScript, SQL', en: 'Java, Kotlin, TypeScript, SQL' }],
+      [{ cs: 'Backend', en: 'Backend' }, { cs: 'Spring Boot, REST API, MongoDB', en: 'Spring Boot, REST APIs, MongoDB' }],
+      [{ cs: 'Kolem', en: 'Around it' }, { cs: 'Vaadin, Docker, Kubernetes, Git', en: 'Vaadin, Docker, Kubernetes, Git' }],
+      [{ cs: 'Mluvím', en: 'I speak' }, { cs: 'česky a anglicky na úrovni C2 (certifikát Cambridge, známka A)', en: 'Czech, and English at C2 level (Cambridge certificate, grade A)' }],
+      [{ cs: 'Bydlím', en: 'Based in' }, { cs: 'v Česku', en: 'Czechia' }],
+    ] as [Text, Text][],
+  },
+  experience: { cs: 'Zkušenosti', en: 'Experience' },
+  now: { cs: 'dosud', en: 'present' },
+  cv: {
+    title: { cs: 'Životopis', en: 'CV' },
+    open: { cs: 'Zobrazit životopis', en: 'View my CV' },
+    download: { cs: 'Stáhnout PDF', en: 'Download PDF' },
+    file: { cs: '/media/lukas-petracek-cv-cs.pdf', en: '/media/lukas-petracek-cv-en.pdf' },
+    role: { cs: 'Backend vývojář, Java', en: 'Backend developer, Java' },
+    lead: {
+      cs: 'Javě se v práci věnuju od roku 2022. Mám rád logické hádanky a problémy všeho druhu, ať je to hlavolam, chyba na produkci nebo faktura, která nesedí o korunu. A když mě něco zdržuje, napíšu si na to vlastní nástroj.',
+      en: 'I have worked with Java since 2022. I love logic puzzles and problems of any kind, be it a brain teaser, a production bug or an invoice that’s off by a single crown. And when something slows me down, I write my own tool for it.',
+    },
+    own: { cs: 'Vlastní projekty', en: 'Own projects' },
+    skills: { cs: 'Technologie', en: 'Technologies' },
+    education: { cs: 'Vzdělání', en: 'Education' },
+    school: { cs: 'Střední škola, informační technologie', en: 'High school diploma, information technology' },
+    languages: { cs: 'Jazyky', en: 'Languages' },
+    czech: { cs: 'Čeština', en: 'Czech' },
+    native: { cs: 'rodilý mluvčí', en: 'native' },
+    english: { cs: 'Angličtina', en: 'English' },
+    certificate: { cs: 'úroveň C2, Cambridge Certificate in Advanced English, známka A, 204 bodů (2021)', en: 'C2 level, Cambridge Certificate in Advanced English, grade A, score 204 (2021)' },
+  },
+  lost: {
+    title: { cs: 'Tady nic není', en: 'Nothing here' },
+    lead: { cs: 'Stránka se přestěhovala, nebo nikdy neexistovala.', en: 'The page has moved, or it never existed.' },
+  },
+  graph: {
+    title: { cs: 'Na GitHubu', en: 'On GitHub' },
+    total: { cs: 'příspěvků za poslední rok', en: 'contributions in the last year' },
+    sketch: { cs: 'Nákres. Skutečný graf se načte, až bude mít server token pro GitHub.', en: 'A sketch. The real graph loads once the server has a GitHub token.' },
+    open: { cs: 'Otevřít profil', en: 'Open profile' },
+  },
+  contact: {
+    title: { cs: 'Napiš mi', en: 'Get in touch' },
+    lead: {
+      cs: 'Zaujal tě některý projekt, nebo chceš něco probrat? Ozvi se tady nebo na LinkedInu.',
+      en: 'Curious about a project, or want to talk something through? Write here or on LinkedIn.',
+    },
+    name: { cs: 'Jméno', en: 'Name' },
+    email: { cs: 'E-mail', en: 'Email' },
+    message: { cs: 'Zpráva', en: 'Message' },
+    submit: { cs: 'Odeslat zprávu', en: 'Send message' },
+    sending: { cs: 'Odesílám…', en: 'Sending…' },
+    sent: { cs: 'Zpráva odeslána. Díky!', en: 'Message sent. Thank you!' },
+    failed: { cs: 'Zprávu se nepodařilo odeslat. Zkus to znovu, nebo napiš na LinkedIn.', en: 'The message didn’t go through. Try again, or write on LinkedIn.' },
+    noId: { cs: 'Tady formulář ještě není zapojený, nic se neodeslalo.', en: 'The form isn’t connected here yet, nothing was sent.' },
+  },
+  foot: {
+    key: { cs: 'Zmáčkni', en: 'Press' },
+    keyFor: { cs: 'pro terminál', en: 'for the terminal' },
+    terminal: { cs: 'Otevřít terminál', en: 'Open the terminal' },
+    palette: { cs: 'Zkusit jinou paletu', en: 'Try another palette' },
+  },
+  home: { cs: 'Zpátky na úvod', en: 'Back to the start' },
+  back: { cs: 'Všechny projekty', en: 'All projects' },
+  next: { cs: 'Dál', en: 'Next' },
+};

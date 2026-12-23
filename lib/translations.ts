@@ -3,7 +3,6 @@ import type { Locale } from './locales';
 export type Translations = {
   site: {
     jobTitle: string;
-    bio: string;
   };
   nav: {
     home: string;
@@ -35,14 +34,6 @@ export type Translations = {
     };
     descriptions: Record<string, string>;
   };
-  projects: {
-    empty: {
-      // stored WITHOUT the // prefix — JSX renders // separately
-      noProjects: string;
-      addEntry: string;
-      hiddenInProd: string;
-    };
-  };
   testimonials: {
     quotes: Record<string, string>;
   };
@@ -69,7 +60,6 @@ export type Translations = {
 const en: Translations = {
   site: {
     jobTitle: 'Backend Engineer',
-    bio: 'Backend developer focused on building reliable, scalable systems. Passionate about clean architecture and well-crafted APIs. When not writing Java, I explore TypeScript on the side.',
   },
   nav: {
     home:       'home',
@@ -100,15 +90,8 @@ const en: Translations = {
       url:    'url',
     },
     descriptions: {
-      'deutsche-boerse': 'Migrated company infrastructure to GCP & created internal tools for managing development environments.',
-      's4m':             'Ongoing development of flagship product & customer communications.',
-    },
-  },
-  projects: {
-    empty: {
-      noProjects:   'no projects yet',
-      addEntry:     'add entries to config/content.ts to show them here',
-      hiddenInProd: 'this section is hidden in production',
+      'deutsche-boerse': 'I moved developers and their virtual machines from an old AWS setup to GCP, so that they worked only there. I also developed an internal dashboard for managing those machines, in Node.js and React.',
+      'codeyard':        'I develop an enterprise system for publishers and media: billing, advertising, orders and CRM. It is split into Spring Boot microservices on top of MongoDB, with a Vaadin UI. I work across the whole stack, from the data model to the screen, and deal with customers directly.',
     },
   },
   testimonials: {
@@ -137,7 +120,6 @@ const en: Translations = {
 const cs: Translations = {
   site: {
     jobTitle: 'Backend inženýr',
-    bio: 'Backend vývojář zaměřený na budování spolehlivých a škálovatelných systémů. Vášnivý zastánce čisté architektury a dobře navržených API. Když zrovna nepíšu Javu, prozkoumávám TypeScript.',
   },
   nav: {
     home:       'domů',
@@ -168,15 +150,8 @@ const cs: Translations = {
       url:    'odkaz',
     },
     descriptions: {
-      'deutsche-boerse': 'Migroval jsem infrastrukturu společnosti na GCP a vytvořil interní nástroje pro správu vývojových prostředí.',
-      's4m':             'Průběžný vývoj vlajkového produktu a komunikace se zákazníky.',
-    },
-  },
-  projects: {
-    empty: {
-      noProjects:   'zatím žádné projekty',
-      addEntry:     'přidej záznamy do config/content.ts',
-      hiddenInProd: 'tato sekce je v produkci skrytá',
+      'deutsche-boerse': 'Převedl jsem vývojáře a jejich virtuální stroje ze starého systému na AWS do GCP, takže pak pracovali už jen tam. K tomu jsem vyvíjel interní dashboard na správu těch strojů v Node.js a Reactu.',
+      'codeyard':        'Vyvíjím podnikový systém pro vydavatele a média: fakturaci, inzerci, objednávky a CRM. Je rozdělený na mikroslužby ve Spring Bootu nad MongoDB, rozhraní je ve Vaadinu. Dělám na celé cestě od datového modelu po obrazovku a řeším věci i přímo se zákazníky.',
     },
   },
   testimonials: {

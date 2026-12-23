@@ -1,59 +1,10 @@
 import { TerminalChrome } from './TerminalChrome';
-import { GraphCell, type ContributionLevel } from './GraphCell';
-import { siteConfig } from '@/config/content';
+import { GraphCell } from './GraphCell';
+import { fetchContributions } from '@/lib/github';
 
 export const revalidate = 86400; // re-fetch once per day
 
-type ContributionDay = {
-  contributionCount: number;
-  contributionLevel: ContributionLevel;
-  date: string;
-};
-
-type ContributionWeek = {
-  contributionDays: ContributionDay[];
-};
-
 const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-async function fetchContributions(): Promise<ContributionWeek[] | null> {
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) return null;
-
-  try {
-    const res = await fetch('https://api.github.com/graphql', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        query: `query {
-          user(login: "${siteConfig.githubUsername}") {
-            contributionsCollection {
-              contributionCalendar {
-                weeks {
-                  contributionDays {
-                    contributionCount
-                    contributionLevel
-                    date
-                  }
-                }
-              }
-            }
-          }
-        }`,
-      }),
-      next: { revalidate: 86400 },
-    });
-
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.data?.user?.contributionsCollection?.contributionCalendar?.weeks ?? null;
-  } catch {
-    return null;
-  }
-}
 
 export async function GitHubGraph() {
   const weeks = await fetchContributions();

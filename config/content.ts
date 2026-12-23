@@ -8,19 +8,12 @@ export interface SkillCategory {
   items: SkillItem[];
 }
 
-export interface Project {
-  name: string;
-  description: string;
-  tags: string[];
-  repoUrl?: string;
-  liveUrl?: string;
-}
-
 export interface Experience {
   name: string;
   logo: string;        // path to file in /public, e.g. '/logos/company.svg'
   role: string;
-  period?: string;      // e.g. '2022-06 → 2024-01'
+  from: string;         // 'YYYY-MM'
+  to?: string;          // 'YYYY-MM', omit for the current job
   stack: string[];
   description: string;         // English fallback shown when descriptionKey is not set
   descriptionKey?: string;     // key into t.experience.descriptions for translated text
@@ -69,15 +62,17 @@ export const siteConfig = {
   name: 'Lukáš Petráček',
   nickname: 'anarchangel',
   location: 'Czechia',
+  /** Shown in the CV only, the site itself uses the contact form */
+  email: 'petracek.protocol@gmail.com',
   githubUsername: 'anarchangeldev',
 
   /** Path to CV/resume PDF in /public. Leave empty to hide the download button. */
-  cvUrl: '',
+  cvUrl: '/media/lukas-petracek-cv-en.pdf',
 
   /** "Now" status — what you're currently up to. Leave text empty to hide. */
   now: {
-    text: 'Building my portfolio site with Next.js and a TUI aesthetic.',
-    updatedAt: '2026-04',
+    text: 'Redesigning this portfolio.',
+    updatedAt: '2026-12',
   },
 
   testimonials: [] as Testimonial[],
@@ -121,33 +116,26 @@ export const siteConfig = {
     },
   ] as SkillCategory[],
 
-  projects: [
-    {
-      name: 'portfolio-web',
-      description: 'This portfolio site — built with Next.js, TypeScript, Tailwind CSS v4, and a TUI/terminal aesthetic.',
-      tags: ['next.js', 'typescript', 'tailwind'],
-      repoUrl: 'https://github.com/anarchangeldev/portfolio-web',
-    },
-  ] as Project[],
-
   experience: [
     {
       name: "Deutsche Börse Group",
       logo: "/logos/DBGLogo.svg",
-      role: "Software Engineer",
-      stack: ["Java", "Spring Boot", "SQL", "React", "AWS", "GCP"],
-      description: "Migrated company infrastructure to GCP & created internal tools for managing development environments",
+      role: "Junior Developer",
+      from: "2022-09",
+      to: "2023-06",
+      stack: ["Java", "Spring Boot", "SQL", "Node.js", "React", "AWS", "GCP"],
+      description: "Moved developers and their virtual machines from AWS to GCP and developed an internal dashboard for managing them",
       descriptionKey: "deutsche-boerse",
       url: "https://www.deutsche-boerse.com/dbg-en/"
     },
     {
-      name: "Solutions For The Masses",
+      name: "CODEYARD s.r.o.",
       logo: "/logos/S4MLogo.png",
-      period: "ongoing",
+      from: "2024-03",
       role: "Java Developer",
-      stack: ["Java", "Vaadin", "MongoDB", "Kubernetes", "Groovy"],
-      description: "Ongoing development of flagship product & customer communications",
-      descriptionKey: "s4m",
+      stack: ["Java", "Spring Boot", "Vaadin", "MongoDB", "Kubernetes", "Groovy"],
+      description: "Enterprise system for publishers and media: billing, advertising, orders and CRM",
+      descriptionKey: "codeyard",
       url: "https://media-sol.com",
       main: true,
     }

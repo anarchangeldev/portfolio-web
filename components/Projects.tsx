@@ -1,12 +1,10 @@
 'use client';
-import { TerminalChrome } from './TerminalChrome';
 import { useLocale } from './LocaleProvider';
-import { siteConfig, commentPrefix } from '@/config/content';
+import { projects, repoUrl } from '@/config/site';
 import { useCommandTyping } from '@/lib/useCommandTyping';
 
 export function Projects() {
-  const { t } = useLocale();
-  const projects = siteConfig.projects;
+  const { locale } = useLocale();
   const { ref, displayed, done } = useCommandTyping('$ ls projects/');
 
   return (
@@ -20,23 +18,9 @@ export function Projects() {
               <>{displayed}<span className="cursor-blink">▌</span></>
             )}
           </p>
-          {done && (
-            <span className="px-2 py-0.5 text-xs border border-yellow-500/40 text-yellow-500/70">
-              dev only
-            </span>
-          )}
         </div>
 
         <div className={`transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
-        {projects.length === 0 ? (
-          <TerminalChrome title="projects/">
-            <div className="font-mono text-sm space-y-1 text-[var(--muted)]">
-              <p><span className="text-[var(--primary)]">{commentPrefix}</span> {t.projects.empty.noProjects}</p>
-              <p><span className="text-[var(--primary)]">{commentPrefix}</span> {t.projects.empty.addEntry}</p>
-              <p><span className="text-[var(--primary)]">{commentPrefix}</span> {t.projects.empty.hiddenInProd}</p>
-            </div>
-          </TerminalChrome>
-        ) : (
           <div className="grid gap-4 sm:grid-cols-2">
             {projects.map((project) => (
               <div
@@ -56,10 +40,10 @@ export function Projects() {
 
                 <div className="p-4 font-mono text-sm space-y-3">
                   <p className="text-[var(--text-body)] leading-relaxed text-xs">
-                    {project.description}
+                    {project.blurb[locale]}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
+                    {project.stack.split(', ').map((tag) => (
                       <span
                         key={tag}
                         className="px-2 py-0.5 text-xs border border-[var(--border)] text-[var(--muted)]"
@@ -69,9 +53,9 @@ export function Projects() {
                     ))}
                   </div>
                   <div className="flex gap-3 text-xs pt-1">
-                    {project.repoUrl && (
+                    {project.slug === 'portfolio' && (
                       <a
-                        href={project.repoUrl}
+                        href={repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
@@ -79,22 +63,17 @@ export function Projects() {
                         [ repo↗ ]
                       </a>
                     )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-                      >
-                        [ live↗ ]
-                      </a>
-                    )}
+                    <a
+                      href={`/projects/${project.slug}`}
+                      className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+                    >
+                      [ detail ]
+                    </a>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-        )}
         </div>
       </div>
     </section>

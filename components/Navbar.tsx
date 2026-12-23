@@ -16,8 +16,8 @@ type NavItem = {
 
 /** Top-level page links only — sections live within their pages */
 const NAV_ITEMS: NavItem[] = [
-  { href: '/about',    labelKey: 'about' },
-  { href: '/projects', labelKey: 'projects' },
+  { href: '/terminal/about',    labelKey: 'about' },
+  { href: '/terminal/projects', labelKey: 'projects' },
   { href: '#contact',  labelKey: 'contact' },
 ];
 
@@ -27,7 +27,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const isHome = pathname === '/';
+  const isHome = pathname === '/terminal';
 
   const navLinks = useMemo(
     () =>
@@ -87,7 +87,7 @@ export function Navbar() {
       <nav className="max-w-5xl mx-auto px-4 h-12 flex items-center justify-between gap-4">
         {/* Logo — shows path suffix when on subpages */}
         <Link
-          href="/"
+          href="/terminal"
           className="text-[var(--primary)] text-sm font-bold hover:opacity-80 transition-opacity flex-shrink-0"
         >
           <AnimatedLogo
@@ -102,7 +102,7 @@ export function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.labelKey}
-              href={link.href.startsWith('#') && isHome ? link.href : (link.href.startsWith('#') ? `/${link.href}` : link.href)}
+              href={link.href.startsWith('#') && isHome ? link.href : (link.href.startsWith('#') ? `/terminal${link.href}` : link.href)}
               onClick={(e) => handleClick(e, link.href)}
               className={`px-3 py-1 text-xs transition-colors ${
                 link.isActive
@@ -167,7 +167,7 @@ export function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.labelKey}
-              href={link.href.startsWith('#') && isHome ? link.href : (link.href.startsWith('#') ? `/${link.href}` : link.href)}
+              href={link.href.startsWith('#') && isHome ? link.href : (link.href.startsWith('#') ? `/terminal${link.href}` : link.href)}
               onClick={(e) => handleClick(e, link.href)}
               className={`block px-6 py-3 text-sm transition-colors font-mono border-b border-[var(--border)] last:border-0 ${
                 link.isActive

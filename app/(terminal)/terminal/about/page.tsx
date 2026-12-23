@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: 'about — anarchangel',
   description: 'Backend engineer from Czechia. Skills, experience, and background.',
-  alternates: { canonical: '/about' },
+  alternates: { canonical: '/terminal/about' },
 };
 
 export default async function AboutPage() {

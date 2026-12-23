@@ -195,9 +195,7 @@ export function Experience() {
               <div className="font-mono text-sm space-y-4">
                 <div className="space-y-1.5">
                   <InfoRow label={t.experience.labels.role}   value={selected.role} />
-                  {selected.period !== undefined && (
-                    <InfoRow label={t.experience.labels.period} value={selected.period} />
-                  )}
+                  <InfoRow label={t.experience.labels.period} value={`${selected.from} → ${selected.to ?? 'ongoing'}`} />
                   <InfoRow label={t.experience.labels.stack}  value={selected.stack.join(', ')} />
                   {selected.url !== undefined && (
                     <InfoRow label={t.experience.labels.url}
