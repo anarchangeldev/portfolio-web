@@ -19,6 +19,8 @@ export interface Project {
   lead: Text;
   /** what the project "says" in the hero */
   says: Text;
+  /** name of the public repository on GitHub */
+  repo?: string;
 }
 
 export const projects: Project[] = [
@@ -72,6 +74,7 @@ export const projects: Project[] = [
       en: 'Passwords and tokens in one place. And it knows where each one is used.',
     },
     says: { cs: 'Nový token neprošel. Starý platí dál.', en: 'The new token failed. The old one stays.' },
+    repo: 'tokward',
   },
   {
     slug: 'sidequest',
@@ -123,6 +126,7 @@ export const siteHistory: [when: Text, title: Text, text: Text][] = [
 /** Texts of the site, grouped by where they appear. */
 export const ui = {
   skip: { cs: 'Přeskočit na obsah', en: 'Skip to content' },
+  code: { cs: 'Kód na GitHubu', en: 'Code on GitHub' },
   nav: {
     projects: { cs: 'Projekty', en: 'Projects' },
     experience: { cs: 'Zkušenosti', en: 'Experience' },

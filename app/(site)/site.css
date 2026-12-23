@@ -103,6 +103,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .tiles p { margin-top: 5px; max-width: 34em; }
 .tiles .stack { color: var(--muted); font-size: 15px; }
 .top .stack { margin-top: 14px; font-weight: 600; }
+.top .code-link { margin-top: 20px; }
 
 /* ─── Klidná část ────────────────────────────────────────────────────────── */
 .calm { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px 80px; }

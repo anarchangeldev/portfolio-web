@@ -38,6 +38,7 @@ export function ProjectPage({ slug }: { slug: Slug }) {
                 <h1>{project.name}</h1>
                 <p className="lead">{tx(project.lead)}</p>
                 <p className="stack">{project.stack}</p>
+                {project.repo && <a className="btn code-link" href={`${siteConfig.socials.github}/${project.repo}`}><T {...ui.code} /></a>}
               </div>
               <div className="art" data-dive-target><Art slug={slug} /></div>
             </div>
@@ -243,14 +244,24 @@ function Tokward() {
       ]} />
       <Deep
         code={{
-          cs: `# token dostane jen tenhle jeden proces
+          cs: `# instalace na macOS
+uv tool install \\
+  git+https://github.com/anarchangeldev/tokward.git
+tok setup
+
+# token dostane jen tenhle jeden proces
 tok run github=GH_TOKEN -- gh pr list
 
 # kontrola odpovídá návratovým kódem
 0  platí
 1  neplatí      -> ozve se hned
 2  nejde ověřit -> ozve se po třech dnech`,
-          en: `# only this one process gets the token
+          en: `# install on macOS
+uv tool install \\
+  git+https://github.com/anarchangeldev/tokward.git
+tok setup
+
+# only this one process gets the token
 tok run github=GH_TOKEN -- gh pr list
 
 # a check answers with its exit code
@@ -265,6 +276,7 @@ tok run github=GH_TOKEN -- gh pr list
           [{ cs: 'Pluginy', en: 'Plugins' }, { cs: 'Cokoli spustitelného. Hodnota přijde na stdin, nikdy v argumentech.', en: 'Any executable. The value arrives on stdin, never in the arguments.' }],
           [{ cs: 'Přihlášení', en: 'Sign-in' }, { cs: 'Jednorázová služba na localhostu, na jeden web a šedesát sekund', en: 'A one-shot service on localhost, for one site and sixty seconds' }],
           [{ cs: 'Audit', en: 'Audit' }, { cs: 'JSON řádky v hashovém řetězu. Ukáže první, který nesedí.', en: 'JSON lines in a hash chain. It points at the first one that doesn’t match.' }],
+          [{ cs: 'Licence', en: 'Licence' }, { cs: 'Apache 2.0, zatím jen pro macOS', en: 'Apache 2.0, macOS only for now' }],
           [{ cs: 'Co se chystá', en: 'What’s next' }, { cs: 'Třídy přístupu: citlivější tokeny až po Touch ID', en: 'Access classes: sensitive tokens only after Touch ID' }],
         ]}
       />
@@ -543,7 +555,7 @@ function Portfolio() {
         <div className="row gap">
           {/* Different root layout, so a plain full-page link */}
           <a className="btn sun" href="/terminal"><T {...ui.foot.terminal} /></a>
-          <a className="link" href={`${siteConfig.socials.github}/portfolio-web`}><T cs="Kód na GitHubu" en="Code on GitHub" /></a>
+          <a className="link" href={`${siteConfig.socials.github}/portfolio-web`}><T {...ui.code} /></a>
         </div>
       </Band>
       <Facts

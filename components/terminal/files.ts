@@ -66,6 +66,7 @@ export function home(locale: Locale, solved: number[]): Dir {
               line(),
               line(p.stack, 'good'),
               [{ text: cs ? 'Celá stránka: ' : 'The whole page: ', color: 'dim' }, { text: `open ${p.slug}`, run: `open ${p.slug}`, color: 'link' }],
+              ...(p.repo ? [[{ text: `${ui.code[locale]}: `, color: 'dim' as const }, link(`${siteConfig.socials.github}/${p.repo}`)]] : []),
             ],
             href: `/projects/${p.slug}`,
           },
