@@ -4,13 +4,11 @@
 
 > **Maintenance note:** Keep this file up to date. When adding components, hooks, config keys, CSS patterns, or architectural decisions, add a brief note here so future sessions have accurate context. Not every detail — just things that aren't obvious from reading the code.
 
-> **Roadmap:** All planned features, the multi-page architecture plan, and the feature-flag inventory live in **`.claude/ROADMAP.md`**. Read it at the start of any session involving new features or structural changes. Update it whenever a planned item is completed or a new one is added.
+> **Roadmap:** What is still open lives in **`.claude/ROADMAP.md`**. Remove an item when it is done.
 
 > **Deployments:** Pushing to `devel` auto-deploys a Vercel preview. Pushing to `main` auto-deploys to production. NEVER run `vercel --prod`. You can run `vercel` for a manual preview deploy, but pushing to `devel` is usually enough. The user promotes devel → main for production.
 
 > **Config reuse:** Always import from existing config/lib files (`config/content.ts`, `lib/themes.ts`, `lib/translations.ts`, etc.) rather than duplicating values. If a value is needed somewhere new, export it from its canonical source — never copy-paste constants.
-
-> **Vercel flags & features:** Prefer Vercel feature flags for any toggleable or configurable behaviour — not just booleans, also string/number flags (e.g. default theme). Use `@vercel/speed-insights` for Web Vitals, `@vercel/analytics` for page views. Explore Edge Config for dynamic site settings. Always expose flags via the discovery endpoint for the Vercel Toolbar.
 
 > **Git workflow:** Always work on `devel` branch (never directly on `main` unless explicitly asked). Create feature branches off `devel` using `feature/` prefix (e.g. `feature/ui-redesign`, `feature/contrast-fixes`). Merge feature → devel. User promotes devel → main for production. When using parallel agents, create a shared topic branch they can all work from.
 
@@ -30,6 +28,8 @@ npm run lint     # ESLint
 ```
 
 Node.js 20+ required.
+
+The repository is meant to be public: no secrets, no customer or employer internals, no family data from Rodokmen.
 
 ## Content & config
 
@@ -60,35 +60,12 @@ English and Czech, client-side only. Site and terminal texts are `{ cs, en }` pa
 `useText()`; only job descriptions live in `lib/translations.ts`. `LocaleProvider` picks localStorage, then the CZ cookie
 from `proxy.ts`, then the browser language.
 
-## Feature flags
-
-Defined in `lib/flags.ts` using `flags/next` + `@flags-sdk/vercel`. Discovery endpoint: `app/api/vercel-flags/route.ts`, rewritten via `next.config.ts`.
-
-**Critical:** Never add a `decide()` function alongside `adapter: vercelAdapter()` — `decide` takes precedence and will bypass the adapter entirely, hardwiring the flag value.
-
-No flag affects a page any more: they all belonged to the old terminal, removed in December 2026. The definitions stay
-in `lib/flags.ts` for the dashboard until Lukáš decides.
-
-## Vercel platform features
-
-| Feature | Package | Status | Notes |
-|---|---|---|---|
-| Analytics (page views) | `@vercel/analytics` | ✅ Live | `<Analytics />` in layout |
-| Speed Insights (Web Vitals) | `@vercel/speed-insights` | ⬜ Planned | Add `<SpeedInsights />` in layout |
-| Feature Flags | `flags` + `@flags-sdk/vercel` | ✅ Live | Boolean + string flags; discovery at `/.well-known/vercel/flags` |
-| Toolbar | `@vercel/toolbar` | ⬜ Planned | Flag overrides in preview deployments |
-| Edge Config | `@vercel/edge-config` | ⬜ Planned | Dynamic site config without redeploying |
-| Geo headers | built-in | ⬜ Planned | `X-Vercel-IP-Country` for auto-locale detection |
-| Security headers | `next.config.ts` headers | ⬜ Planned | CSP, X-Frame-Options, HSTS |
-
-**Flag types:** The `flags` SDK supports `flag<boolean>()`, `flag<string>()`, `flag<number>()`. Use string flags for things like default theme, default locale. All controllable from the Vercel dashboard without redeploying.
-
 ## Environment
 
 `.env.local` (gitignored):
 ```
 NEXT_PUBLIC_FORMSPREE_ID=xeeppoqk
-FLAGS_SECRET=<random base64url — mirror in Vercel project settings>
+GITHUB_TOKEN=<read:user, for the contribution graph; optional>
 ```
 
 Use `NEXT_PUBLIC_` prefix for any client-side env var. Mirror in Vercel project settings for production.

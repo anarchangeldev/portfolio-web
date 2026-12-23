@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
+import { siteConfig } from '@/config/content';
 import { projects, ui, type Slug, type Text, siteHistory } from '@/config/site';
 import { Art } from './Art';
 import { land } from './dive';
@@ -542,6 +543,7 @@ function Portfolio() {
         <div className="row gap">
           {/* Different root layout, so a plain full-page link */}
           <a className="btn sun" href="/terminal"><T {...ui.foot.terminal} /></a>
+          <a className="link" href={`${siteConfig.socials.github}/portfolio-web`}><T cs="Kód na GitHubu" en="Code on GitHub" /></a>
         </div>
       </Band>
       <Facts
