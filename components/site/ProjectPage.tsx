@@ -1,9 +1,10 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { projects, ui, type Slug, type Text } from '@/config/site';
 import { Art } from './Art';
+import { land } from './dive';
 import { Band, Deep, Facts, H2, Steps, T } from './blocks';
 import { SiteHead } from './SiteHead';
 import { Flow, type FlowCase } from './demos/Flow';
@@ -22,6 +23,7 @@ export function ProjectPage({ slug }: { slug: Slug }) {
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   const Body = bodies[slug];
+  useEffect(land, [slug]);
 
   return (
     <>
@@ -36,7 +38,7 @@ export function ProjectPage({ slug }: { slug: Slug }) {
                 <p className="lead">{tx(project.lead)}</p>
                 <p className="stack">{project.stack}</p>
               </div>
-              <div className="art"><Art slug={slug} /></div>
+              <div className="art" data-dive-target><Art slug={slug} /></div>
             </div>
           </div>
         </section>

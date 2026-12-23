@@ -89,6 +89,9 @@ const art: Record<Slug, ReactNode> = {
   ),
 };
 
+/** Where the narrow picture starts inside the wide one; dive.ts lines the two up. */
+const iconX: Partial<Record<Slug, number>> = { tabule: 236, portfolio: -24 };
+
 /** Wide variants (640 × 200) for the two double tiles. */
 const wide: Partial<Record<Slug, ReactNode>> = {
   tabule: (
@@ -105,7 +108,7 @@ const wide: Partial<Record<Slug, ReactNode>> = {
           </g>
         );
       })}
-      <g transform="translate(236)">{art.tabule}</g>
+      <g transform={`translate(${iconX.tabule})`}>{art.tabule}</g>
       <g transform="translate(236)">
         <rect x="312" y="54" width="60" height="34" rx="7" fill="var(--calm)" transform="rotate(7 342 71)" />
         <rect x="316" y="112" width="60" height="34" rx="7" fill="var(--pink)" transform="rotate(-6 346 129)" />
@@ -114,7 +117,7 @@ const wide: Partial<Record<Slug, ReactNode>> = {
   ),
   portfolio: (
     <>
-      <g transform="translate(-24)">{art.portfolio}</g>
+      <g transform={`translate(${iconX.portfolio})`}>{art.portfolio}</g>
       <path d="M262 100h64m-20-18l20 18-20 18" stroke="var(--ink)" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="356" y="34" width="196" height="132" rx="14" fill="var(--sun)" />
       <circle cx="502" cy="86" r="28" fill="var(--pink)" />
@@ -131,6 +134,7 @@ export function Art({ slug, isWide, className }: { slug: Slug; isWide?: boolean;
       viewBox={isWide ? '0 0 640 200' : '0 0 320 200'}
       preserveAspectRatio={isWide ? 'xMidYMid meet' : 'xMidYMid slice'}
       className={className}
+      data-icon-x={isWide ? iconX[slug] : undefined}
       aria-hidden="true"
     >
       {isWide ? wide[slug] : art[slug]}

@@ -56,6 +56,8 @@ the same data (projects, about, experience) but gets no work of its own, so it m
 content run `node scripts/cv.mjs` against a running server to regenerate both PDFs in `public/media/`.
 The share images (`app/(site)/opengraph-image.png`, `public/share/<slug>.png` per project) are drawn from the home page
 the same way: `node scripts/og.mjs`.
+Links to a project go through `components/site/ProjectLink.tsx`, which flies from the element marked `data-tile`
+to the icon marked `data-dive-target` (`dive.ts`, native View Transitions; without support or with reduced motion it is a plain link).
 Project pages go from a short lead and a demo down to `Deep`, the nerdy spec sheet at the bottom.
 
 ## Localization

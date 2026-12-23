@@ -302,6 +302,12 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* Průlet dlaždicí do projektu; pohyb samotný počítá components/site/dive.ts */
+html.diving { scroll-behavior: auto; }
+.diving::view-transition-group(*), .diving::view-transition-old(*), .diving::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+.diving::view-transition-group(dive-icon) { overflow: clip; }
+.diving::view-transition-group(dive-icon), .diving::view-transition-new(root) { opacity: 0; }
+
 /* Široké dlaždice mají dvě verze ilustrace; ta poslední je na mobilu zpátky úzká. */
 .tiles .narrow-art { display: none; }
 @media (max-width: 800px) {

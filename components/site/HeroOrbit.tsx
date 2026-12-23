@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { siteConfig } from '@/config/content';
 import { projects, ui } from '@/config/site';
 import { Art } from './Art';
+import { ProjectLink } from './ProjectLink';
 import { useCalm, useText } from './useText';
 
 const STEP_MS = 3400;
@@ -54,17 +54,17 @@ export function HeroOrbit() {
           </svg>
           <Hub turn={active} />
           {spots.map((s, i) => (
-            <Link
+            <ProjectLink
               key={s.slug}
-              href={`/projects/${s.slug}`}
+              slug={s.slug}
               className={`moon${i === active ? ' on' : ''}`}
               style={{ left: `${s.x}%`, top: `${s.y}%` }}
               onMouseEnter={() => hold(i)}
               onFocus={() => hold(i)}
             >
-              <span className={`tile t-${s.tone}`} style={{ background: 'var(--bg)' }}><Art slug={s.slug} /></span>
+              <span data-tile className={`tile t-${s.tone}`} style={{ background: 'var(--bg)' }}><Art slug={s.slug} /></span>
               <span className="name">{s.name}</span>
-            </Link>
+            </ProjectLink>
           ))}
         </div>
       </div>
