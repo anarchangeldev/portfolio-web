@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
-import { projects, ui, type Slug, type Text } from '@/config/site';
+import { projects, ui, type Slug, type Text, siteHistory } from '@/config/site';
 import { Art } from './Art';
 import { land } from './dive';
 import { Band, Deep, Facts, H2, Steps, T } from './blocks';
@@ -524,13 +524,6 @@ function Server() {
   );
 }
 
-const history: [when: Text, title: Text, text: Text][] = [
-  [{ cs: '4. dubna 2026', en: '4 April 2026' }, { cs: 'První verze', en: 'First version' }, { cs: 'Jedna stránka v Next.js, hned česky i anglicky.', en: 'A single Next.js page, in Czech and English from day one.' }],
-  [{ cs: '5. dubna', en: '5 April' }, { cs: 'Terminál naplno', en: 'Full terminal' }, { cs: 'Nabíhání obrazovky, efekt staré televize a příkazy, které se píšou samy.', en: 'A boot sequence, an old-TV effect and commands that type themselves.' }],
-  [{ cs: '6. až 8. dubna', en: '6 to 8 April' }, { cs: 'Aby se dal číst', en: 'Making it readable' }, { cs: 'Světlá témata, lepší kontrast a vypnutí animací pro toho, kdo je nechce. Přibyly další stránky.', en: 'Light themes, better contrast and no animations for people who don’t want them. More pages, too.' }],
-  [{ cs: 'Prosinec 2026', en: 'December 2026' }, { cs: 'Nový vzhled', en: 'New look' }, { cs: 'Projekty dopředu, terminál pod klávesu.', en: 'Projects first, the terminal behind a key.' }],
-];
-
 function Portfolio() {
   const tx = useText();
   return (
@@ -538,7 +531,7 @@ function Portfolio() {
       <Band tone="calm">
         <H2 cs="Jak se měnil" en="How it changed" />
         <ol className="time">
-          {history.map(([when, title, text]) => (
+          {siteHistory.map(([when, title, text]) => (
             <li key={title.en}><span>{tx(when)}</span><div><h3>{tx(title)}</h3><p>{tx(text)}</p></div></li>
           ))}
         </ol>
@@ -555,7 +548,7 @@ function Portfolio() {
         title={{ cs: 'Rozhodnutí', en: 'Decisions' }}
         items={[
           [{ cs: 'Obsah před efektem', en: 'Content over effect' }, { cs: 'Terminál bavil, ale projekty v něm nebyly vidět. Teď jsou hned na začátku.', en: 'The terminal was fun, but it hid the projects. Now they come first.' }],
-          [{ cs: 'Terminál je archiv', en: 'The terminal is an archive' }, { cs: 'Bere stejná data jako nový web, ale vlastní vývoj už nemá. Jednou ho předělám.', en: 'It reads the same data as the new site, but gets no work of its own. One day I’ll redo it.' }],
+          [{ cs: 'Terminál je opravdový', en: 'The terminal is real' }, { cs: 'Ten první jen tak vypadal. Tenhle má soubory, roury i doplňování tabulátorem a bere stejná data jako zbytek webu.', en: 'The first one only looked like it. This one has files, pipes and tab completion, and reads the same data as the rest of the site.' }],
           [{ cs: 'Barvy na jednom místě', en: 'Colours in one place' }, { cs: 'Celá paleta je jeden blok proměnných. Zkus tlačítko v patičce.', en: 'The whole palette is one block of variables. Try the button in the footer.' }],
         ]}
       />

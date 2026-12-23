@@ -1,9 +1,10 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { ui } from '@/config/site';
+import { sendMessage, type SendResult } from '@/lib/contact';
 import { useText } from './useText';
 
-type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'noId';
+type Status = 'idle' | 'sending' | SendResult;
 
 export function ContactForm() {
   const tx = useText();
@@ -12,21 +13,10 @@ export function ContactForm() {
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const id = process.env.NEXT_PUBLIC_FORMSPREE_ID;
-    if (!id) return setStatus('noId');
-
     setStatus('sending');
-    try {
-      const res = await fetch(`https://formspree.io/f/${id}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      if (res.ok) form.reset();
-      setStatus(res.ok ? 'sent' : 'failed');
-    } catch {
-      setStatus('failed');
-    }
+    const result = await sendMessage(Object.fromEntries(new FormData(form)));
+    if (result === 'sent') form.reset();
+    setStatus(result);
   };
 
   return (

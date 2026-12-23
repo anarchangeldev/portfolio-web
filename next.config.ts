@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/about', destination: '/#about', permanent: false },
       { source: '/projects', destination: '/#projects', permanent: false },
+      { source: '/terminal/:path+', destination: '/terminal', permanent: false },
     ];
   },
   async rewrites() {

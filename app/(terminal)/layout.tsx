@@ -1,132 +1,42 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
-import { JetBrains_Mono, Fira_Code } from 'next/font/google';
-import './globals.css';
-import { themes } from '@/lib/themes';
-import { ThemeProvider } from '@/components/ThemeProvider';
-import { FontProvider } from '@/components/FontProvider';
-import { LocaleProvider } from '@/components/LocaleProvider';
-import { Navbar } from '@/components/Navbar';
-import { BootScreen } from '@/components/BootScreen';
-import { CRTOverlay } from '@/components/CRTOverlay';
-import { ScrollBar } from '@/components/ScrollBar';
-import { HashScroller } from '@/components/HashScroller';
+import { JetBrains_Mono, Unbounded } from 'next/font/google';
+import './terminal.css';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { VercelToolbar } from '@vercel/toolbar/next';
-import { defaultThemeFlag, defaultLocaleFlag } from '@/lib/flags';
+import { LocaleProvider } from '@/components/LocaleProvider';
+import { defaultTheme, themes } from '@/lib/themes';
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-});
+const jetbrains = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-jetbrains', display: 'swap' });
+const unbounded = Unbounded({ subsets: ['latin', 'latin-ext'], variable: '--font-unbounded', display: 'swap' });
 
-const firaCode = Fira_Code({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-firacode',
-  display: 'swap',
-});
-
-/** Generate theme CSS from the single source of truth in lib/themes.ts */
-function generateThemeCSS(): string {
-  const matrixTheme = themes.find((t) => t.id === 'matrix')!;
-  // :root block uses matrix as the ultimate fallback (before JS/flags run)
-  const rootBlock = `:root {
-  --bg:          ${matrixTheme.colors.bg};
-  --surface:     ${matrixTheme.colors.surface};
-  --primary:     ${matrixTheme.colors.primary};
-  --secondary:   ${matrixTheme.colors.secondary};
-  --accent:      ${matrixTheme.colors.accent};
-  --border:      ${matrixTheme.colors.border};
-  --muted:       ${matrixTheme.colors.muted};
-  --text-body:   ${matrixTheme.colors.textBody};
-  --crt-enabled: ${matrixTheme.crtEnabled ? 1 : 0};
-}`;
-
-  const themeBlocks = themes
-    .map((theme) => {
-      const { bg, surface, primary, secondary, accent, border, muted, textBody } = theme.colors;
-      return `[data-theme="${theme.id}"] {
-  --bg:          ${bg};
-  --surface:     ${surface};
-  --primary:     ${primary};
-  --secondary:   ${secondary};
-  --accent:      ${accent};
-  --border:      ${border};
-  --muted:       ${muted};
-  --text-body:   ${textBody};
-  --crt-enabled: ${theme.crtEnabled ? 1 : 0};
-}`;
-    })
-    .join('\n');
-
-  return `${rootBlock}\n${themeBlocks}`;
-}
+const description = 'A real shell with files, pipes and a vault behind three puzzles.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.anarchangel.cz'),
-  title: 'anarchangel — Lukáš Petráček',
-  description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
-  // An archive of the old site: the new one owns the search results
+  title: 'Terminal · Lukáš Petráček',
+  description,
+  // The same content as the site, which owns the search results
   robots: { index: false },
   alternates: { canonical: '/terminal' },
-  openGraph: {
-    title: 'anarchangel — Lukáš Petráček',
-    description: 'Backend engineer from Czechia. Java, TypeScript, and good systems.',
-    type: 'website',
-    url: 'https://www.anarchangel.cz/terminal',
-  },
+  openGraph: { title: 'Terminal · Lukáš Petráček', description, type: 'website', url: 'https://www.anarchangel.cz/terminal', siteName: 'anarchangel' },
 };
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const [defaultTheme, defaultLocale] = await Promise.all([
-    defaultThemeFlag(),
-    defaultLocaleFlag(),
-  ]);
+const themeCSS = themes.map(({ id, colors: c }) => `[data-theme="${id}"] {
+  --t-bg: ${c.bg}; --t-surface: ${c.surface}; --t-main: ${c.primary}; --t-good: ${c.secondary};
+  --t-link: ${c.accent}; --t-dim: ${c.muted}; --t-text: ${c.textBody};
+}`).join('\n');
 
+// Applies the saved theme before the first paint
+const restoreTheme = `try{var t=localStorage.getItem('theme');if(${JSON.stringify(themes.map((t) => t.id))}.includes(t))document.documentElement.dataset.theme=t}catch(e){}`;
+
+export default function TerminalLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang={defaultLocale === 'cs' ? 'cs' : 'en'}
-      data-theme={defaultTheme}
-      suppressHydrationWarning
-      className={`${jetbrainsMono.variable} ${firaCode.variable}`}
-    >
-      <head>
-        {/* Theme CSS — generated from lib/themes.ts so colors have a single source of truth */}
-        <style dangerouslySetInnerHTML={{ __html: generateThemeCSS() }} />
-      </head>
-      <body className="min-h-screen">
-        {/* Restore theme, font, and locale from localStorage before first paint — prevents flash */}
-        <Script
-          id="flash-prevention"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
-              try{var f=localStorage.getItem('font');if(f)document.documentElement.setAttribute('data-font',f)}catch(e){}
-              try{var l=localStorage.getItem('locale');if(l==='cs')document.documentElement.lang='cs'}catch(e){}
-            `,
-          }}
-        />
-        <ThemeProvider initialTheme={defaultTheme}>
-          <FontProvider>
-            <LocaleProvider initialLocale={defaultLocale}>
-              <HashScroller />
-              <BootScreen />
-              <Navbar />
-              <CRTOverlay />
-              <ScrollBar />
-              <div id="crt-content">
-                {children}
-              </div>
-            </LocaleProvider>
-          </FontProvider>
-        </ThemeProvider>
+    <html lang="en" data-theme={defaultTheme} suppressHydrationWarning className={`${jetbrains.variable} ${unbounded.variable}`}>
+      <body>
+        <style dangerouslySetInnerHTML={{ __html: themeCSS }} />
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
+        <LocaleProvider>{children}</LocaleProvider>
         <Analytics />
         <SpeedInsights />
         {process.env.VERCEL_ENV !== 'production' && <VercelToolbar />}

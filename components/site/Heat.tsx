@@ -1,8 +1,7 @@
 'use client';
 import { ui } from '@/config/site';
 import { siteConfig } from '@/config/content';
-import type { ContributionLevel } from '@/components/GraphCell';
-import type { ContributionWeek } from '@/lib/github';
+import type { ContributionLevel, ContributionWeek } from '@/lib/github';
 import { useLocale } from '@/components/LocaleProvider';
 import { useText } from './useText';
 

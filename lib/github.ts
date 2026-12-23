@@ -1,5 +1,6 @@
 import { siteConfig } from '@/config/content';
-import type { ContributionLevel } from '@/components/GraphCell';
+
+export type ContributionLevel = 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE';
 
 export type ContributionDay = {
   contributionCount: number;

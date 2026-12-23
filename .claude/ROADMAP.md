@@ -5,6 +5,13 @@
 
 ---
 
+## December 2026: new site and a real terminal ✅
+
+The site moved to `/`, and `/terminal` became an interactive shell (see `CLAUDE.md`). Everything below about the
+multi-page terminal, its boot screen, sections and flags is history.
+
+---
+
 ## Architecture: Multi-page with terminal filesystem metaphor
 
 ```

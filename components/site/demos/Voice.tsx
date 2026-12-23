@@ -5,7 +5,7 @@ import { useText } from '../useText';
 
 interface Clip { file: string; title: Text; text: string; peaks: number[] }
 
-const clips: Clip[] = [
+export const clips: Clip[] = [
   {
     file: 'privitani',
     title: { cs: 'Návrat od oběda', en: 'Back from lunch' },

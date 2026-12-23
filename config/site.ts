@@ -111,6 +111,15 @@ export const projects: Project[] = [
   },
 ];
 
+/** How this site changed: the portfolio page, and `git log` in the terminal */
+export const siteHistory: [when: Text, title: Text, text: Text][] = [
+  [{ cs: '4. dubna 2026', en: '4 April 2026' }, { cs: 'První verze', en: 'First version' }, { cs: 'Jedna stránka v Next.js, hned česky i anglicky.', en: 'A single Next.js page, in Czech and English from day one.' }],
+  [{ cs: '5. dubna', en: '5 April' }, { cs: 'Terminál naplno', en: 'Full terminal' }, { cs: 'Nabíhání obrazovky, efekt staré televize a příkazy, které se píšou samy.', en: 'A boot sequence, an old-TV effect and commands that type themselves.' }],
+  [{ cs: '6. až 8. dubna', en: '6 to 8 April' }, { cs: 'Aby se dal číst', en: 'Making it readable' }, { cs: 'Světlá témata, lepší kontrast a vypnutí animací pro toho, kdo je nechce. Přibyly další stránky.', en: 'Light themes, better contrast and no animations for people who don’t want them. More pages, too.' }],
+  [{ cs: 'Prosinec 2026', en: 'December 2026' }, { cs: 'Nový vzhled', en: 'New look' }, { cs: 'Projekty dopředu, terminál pod klávesu.', en: 'Projects first, the terminal behind a key.' }],
+  [{ cs: 'O pár dní později', en: 'A few days later' }, { cs: 'Terminál podruhé', en: 'The terminal, take two' }, { cs: 'Tentokrát opravdový, i s trezorem na tři hádanky.', en: 'A real one this time, with a vault behind three puzzles.' }],
+];
+
 /** Texts of the site, grouped by where they appear. */
 export const ui = {
   skip: { cs: 'Přeskočit na obsah', en: 'Skip to content' },

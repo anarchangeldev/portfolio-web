@@ -6,7 +6,7 @@ import { useText } from './useText';
 
 const TERMINAL = '/terminal';
 
-/** `~` opens the old terminal site. */
+/** `~` opens the terminal. */
 function useTerminalKey() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
