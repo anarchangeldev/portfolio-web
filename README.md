@@ -61,4 +61,4 @@ follows are in [`CLAUDE.md`](CLAUDE.md).
 
 ## Licence
 
-The code is [MIT](LICENSE). The texts, CV, drawings and voice clips are [not](LICENSE-CONTENT.md).
+All rights reserved. Read it, take ideas from it, and ask me before you reuse a part of it. See [LICENSE](LICENSE).
