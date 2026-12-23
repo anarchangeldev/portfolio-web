@@ -23,7 +23,7 @@ export function StylePage() {
         <Band tone="calm">
           <H2 cs="Osm pravidel" en="Eight rules" />
           <RuleBook />
-          <p className="note"><T cs="Výběr z průvodce, ukázky jsou vymyšlené pro tenhle web." en="A selection from the guide, the samples were made up for this site." /></p>
+          <p className="note"><T cs="Pravidla jsou z průvodce, ukázky jsou vymyšlené pro tenhle web." en="The rules come from the guide, the samples were made up for this site." /></p>
         </Band>
         <Band tone="dark">
           <H2 cs="Jak průvodce vznikl" en="How the guide came to be" />

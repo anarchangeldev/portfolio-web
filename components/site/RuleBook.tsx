@@ -7,8 +7,7 @@ import { useText } from './useText';
 interface Rule {
   name: Text;
   text: Text;
-  /** only where the guide itself gives a reason */
-  why?: Text;
+  why: Text;
   code: Versions;
 }
 
@@ -17,6 +16,7 @@ const rules: Rule[] = [
   {
     name: { cs: 'Kontroly na začátek', en: 'Checks come first' },
     text: { cs: 'Každá na jednom řádku, bez závorek a bez else. Pak prázdný řádek a práce.', en: 'One line each, no braces and no else. Then a blank line, then the work.' },
+    why: { cs: 'Co nemá projít, skončí hned. Zbytek metody už řeší jen to, co má dělat.', en: 'What shouldn’t pass ends right away. The rest of the method only deals with its job.' },
     code: {
       mine: `public Cup brew(Tea tea, int minutes) {
     if (tea == null) throw new IllegalArgumentException("No tea.");
@@ -40,6 +40,7 @@ const rules: Rule[] = [
   {
     name: { cs: 'Streamy místo smyček', en: 'Streams over loops' },
     text: { cs: 'Jeden krok na řádek.', en: 'One step per line.' },
+    why: { cs: 'Je vidět, co se s daty děje, krok po kroku. Ne jak se počítá index.', en: 'You see what happens to the data, step by step. Not how an index is counted.' },
     code: {
       mine: `return teas.stream()
         .filter(Tea::isInStock)
@@ -57,6 +58,7 @@ return names;`,
   {
     name: { cs: 'Třída se čte jako noviny', en: 'A class reads like a newspaper' },
     text: { cs: 'Nahoře to hlavní, pomocná metoda hned pod tím, kdo ji volá.', en: 'The main thing on top, each helper right below its caller.' },
+    why: { cs: 'Čteš shora a detaily otevřeš, až když je potřebuješ.', en: 'You read from the top and open the details only when you need them.' },
     code: {
       mine: `public Cup serve(Order order) {
     Tea tea = pick(order);
@@ -177,7 +179,7 @@ export function RuleBook() {
         <div className="say-rule" aria-live="polite">
           <h3>{tx(rule.name)}</h3>
           <p>{tx(rule.text)}</p>
-          {rule.why && <p><b>{tx(why)}:</b> {tx(rule.why)}</p>}
+          <p><b>{tx(why)}:</b> {tx(rule.why)}</p>
         </div>
         {/* a new deck for each rule, so it always starts with "my style" */}
         <CodeDeck key={picked} code={rule.code} />
