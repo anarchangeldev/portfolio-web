@@ -211,9 +211,11 @@ export function Terminal() {
   return (
     <div className={`term${show ? ` is-${show}` : ''}`} onClick={focus}>
       <header>
-        {/* Different root layout, so a plain full-page link */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        {/* Different root layout, so plain full-page links */}
+        {/* eslint-disable @next/next/no-html-link-for-pages */}
         <a className="brand" href="/">{siteConfig.nickname}</a>
+        <a className="back" href="/">← {tx({ cs: 'zpátky na web', en: 'back to site' })}</a>
+        {/* eslint-enable @next/next/no-html-link-for-pages */}
         <button type="button" onClick={() => type(`lang ${locale === 'cs' ? 'en' : 'cs'}`)} aria-label={tx(ui.nav.language)}>{locale === 'cs' ? 'EN' : 'CS'}</button>
       </header>
 

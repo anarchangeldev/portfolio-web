@@ -8,7 +8,7 @@ import { join } from 'node:path';
 export async function withChrome(work) {
   const binary = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const profile = mkdtempSync(join(tmpdir(), 'portfolio-'));
-  const chrome = spawn(binary, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const chrome = spawn(binary, ['--headless=new', '--mute-audio', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 
   const address = await new Promise((resolve) => {
     let output = '';

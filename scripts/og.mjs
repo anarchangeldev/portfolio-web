@@ -73,7 +73,7 @@ async function drawTerminal() {
     html { font-size: 25px; overflow: hidden; scrollbar-width: none; }
     .term header, .term main { max-width: none; padding-inline: 64px; }
     .term header { padding-block: 40px 10px; }
-    .term header button, .term nav, .term form, .art small { display: none; }
+    .term header button, .back, .term nav, .term form, .art small { display: none; }
     .brand { font-size: 32px; }
     .out .arts { max-width: none; gap: 20px; }
     .share { margin-top: 24px; }
