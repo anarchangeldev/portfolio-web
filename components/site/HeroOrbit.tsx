@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { siteConfig } from '@/config/content';
 import { projects, ui } from '@/config/site';
 import { Art } from './Art';
@@ -40,6 +41,11 @@ export function HeroOrbit() {
           <h1>{tx(ui.hero.title)}</h1>
           <p className="lead">{tx(ui.hero.lead)}</p>
           <p className="cred"><a href="#experience">{current.role}, {current.name}</a> <span>{tx(ui.hero.before)} {before}</span></p>
+          <p className="cred try">
+            <span>{tx(ui.hero.tryIt)}</span> {projects.filter((p) => p.repo).map((p, i) => (
+              <Fragment key={p.slug}>{i > 0 && <span>&nbsp;{tx(ui.hero.and)}&nbsp;</span>}<Link href={`/projects/${p.slug}`}>{p.name}</Link></Fragment>
+            ))}
+          </p>
           <div className="say">
             <p><b>{speaker.name}</b><span lang={speaker.slug === 'jarvis' ? 'en' : undefined}>{tx(speaker.says)}</span></p>
           </div>

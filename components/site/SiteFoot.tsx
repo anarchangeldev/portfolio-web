@@ -1,10 +1,12 @@
 'use client';
 import { useEffect } from 'react';
+import Link from 'next/link';
 import { ui } from '@/config/site';
 import { siteConfig } from '@/config/content';
 import { useText } from './useText';
 
 const TERMINAL = '/terminal';
+const YEAR = 2026;
 
 /** `~` opens the terminal. */
 function useTerminalKey() {
@@ -33,9 +35,20 @@ export function SiteFoot() {
 
   return (
     <footer className="band foot dark">
-      <div className="in">
-        <a className="link" href={siteConfig.socials.github}>GitHub</a>
-        <a className="link" href={siteConfig.socials.linkedin}>LinkedIn</a>
+      <div className="in foot-top">
+        <div>
+          <p className="brand">{siteConfig.name}</p>
+          <p>{tx(ui.foot.lead)}</p>
+          <p className="foot-dim">{tx(ui.foot.place)}</p>
+        </div>
+        <nav aria-label={tx(ui.foot.links)}>
+          <a className="link" href={siteConfig.socials.github}>GitHub</a>
+          <a className="link" href={siteConfig.socials.linkedin}>LinkedIn</a>
+          <Link className="link" href="/cv">{tx(ui.cv.title)}</Link>
+        </nav>
+      </div>
+      <div className="in foot-end">
+        <p className="foot-dim">© {YEAR} {siteConfig.name}. {tx(ui.foot.rights)}</p>
         <span className="end">{tx(ui.foot.key)}<kbd>~</kbd>{tx(ui.foot.keyFor)}</span>
         {/* Different root layout, so a plain full-page link */}
         <a className="quiet" href={TERMINAL}>{tx(ui.foot.terminal)}</a>

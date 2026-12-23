@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ui } from '@/config/site';
+import { projects, ui } from '@/config/site';
 import { siteConfig } from '@/config/content';
 import { useLocale } from '@/components/LocaleProvider';
 import type { ContributionWeek } from '@/lib/github';
@@ -32,7 +32,31 @@ export function Calm({ weeks, showGraph }: { weeks: ContributionWeek[] | null; s
                   <h3>{job.url ? <a href={job.url}>{job.name}</a> : job.name}</h3>
                   <p className="meta">{job.role}, {span(job, tx(ui.now))}</p>
                   <p>{(job.descriptionKey && t.experience.descriptions[job.descriptionKey]) || job.description}</p>
+                  {job.descriptionKey && ui.mine.jobs[job.descriptionKey] && (
+                    <p><strong>{tx(ui.mine.label)}:</strong> {tx(ui.mine.jobs[job.descriptionKey])}</p>
+                  )}
                   <p className="meta">{job.stack.join(', ')}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="calm" id="services">
+            <div>
+              <h2>{tx(ui.services.title)}</h2>
+              <a className="link" href="#contact">{tx(ui.services.contact)}</a>
+            </div>
+            <ul className="body jobs">
+              {ui.services.list.map((service) => (
+                <li key={service.name.en}>
+                  <h3>{tx(service.name)}</h3>
+                  <p>{tx(service.text)}</p>
+                  <p className="meta">
+                    {tx(service.with)}
+                    {service.proof?.map((slug, i) => (
+                      <span key={slug}>{i ? ', ' : ' '}<Link href={`/projects/${slug}`}>{projects.find((p) => p.slug === slug)!.name}</Link></span>
+                    ))}
+                  </p>
                 </li>
               ))}
             </ul>

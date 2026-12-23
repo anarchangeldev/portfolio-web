@@ -142,6 +142,8 @@ export const ui = {
       en: 'I’m a backend developer, working with Java since 2022. By day I build a system for publishers and media, on the side the tools I use myself.',
     },
     before: { cs: 'dřív', en: 'previously' },
+    tryIt: { cs: 'Vyzkoušej si', en: 'Try out' },
+    and: { cs: 'a', en: 'and' },
     projects: { cs: 'Prohlédnout projekty', en: 'See the projects' },
     contact: { cs: 'Napiš mi', en: 'Get in touch' },
   },
@@ -187,6 +189,48 @@ export const ui = {
     ] as [Text, Text][],
   },
   experience: { cs: 'Zkušenosti', en: 'Experience' },
+  mine: {
+    label: { cs: 'Moje role', en: 'My part' },
+    /** by `descriptionKey` of the job; a job without an entry shows no such line */
+    jobs: {
+      codeyard: {
+        cs: 'Nejvíc fakturace a inzerce, od elektronických faktur a záloh po sazbu inzerátů. K tomu objednávky, CRM a nástroj na nasazování služeb.',
+        en: 'Mostly billing and advertising, from e-invoices and advance payments to typesetting ads. Also orders, CRM and a tool for deploying services.',
+      },
+    } as Record<string, Text>,
+  },
+  services: {
+    title: { cs: 'S čím můžu pomoct', en: 'What I can help with' },
+    contact: { cs: 'Napiš mi, co řešíš', en: 'Tell me what you need' },
+    list: [
+      {
+        name: { cs: 'Backend v Javě', en: 'Java backends' },
+        text: {
+          cs: 'Systémy, kde musí data sedět na korunu: fakturace, objednávky a napojení na cizí služby.',
+          en: 'Systems where the data has to add up to the last crown: billing, orders and connections to other services.',
+        },
+        with: { cs: 'Spring Boot, REST API, MongoDB, SQL', en: 'Spring Boot, REST APIs, MongoDB, SQL' },
+      },
+      {
+        name: { cs: 'Nástroje na míru', en: 'Custom tools' },
+        text: {
+          cs: 'Když něco děláš pořád dokola ručně, dá se na to napsat nástroj. Přehledy, importy, automatizace.',
+          en: 'If you keep doing something by hand, there can be a tool for it. Overviews, imports, automation.',
+        },
+        with: { cs: 'Jako třeba', en: 'Such as' },
+        proof: ['tabule', 'sidequest'],
+      },
+      {
+        name: { cs: 'Claude ve vývoji', en: 'Claude in development' },
+        text: {
+          cs: 'Nastavím Claude Code, aby znal pravidla projektu, psal kód ve stylu týmu a neviděl hesla ani tokeny.',
+          en: 'I set up Claude Code so that it knows the project’s rules, writes in the team’s style and never sees passwords or tokens.',
+        },
+        with: { cs: 'Jako třeba', en: 'Such as' },
+        proof: ['tokward', 'jarvis'],
+      },
+    ] as { name: Text; text: Text; with: Text; proof?: Slug[] }[],
+  },
   now: { cs: 'dosud', en: 'present' },
   cv: {
     title: { cs: 'Životopis', en: 'CV' },
@@ -219,13 +263,20 @@ export const ui = {
     open: { cs: 'Otevřít profil', en: 'Open profile' },
   },
   contact: {
-    title: { cs: 'Napiš mi', en: 'Get in touch' },
+    title: { cs: 'Napiš mi, co řešíš', en: 'Tell me what you’re working on' },
     lead: {
       cs: 'Zaujal tě některý projekt, nebo chceš něco probrat? Ozvi se tady nebo na LinkedInu.',
       en: 'Curious about a project, or want to talk something through? Write here or on LinkedIn.',
     },
     name: { cs: 'Jméno', en: 'Name' },
     email: { cs: 'E-mail', en: 'Email' },
+    topic: { cs: 'O co jde?', en: 'What is it about?' },
+    topics: [
+      { cs: 'Práce', en: 'Work' },
+      { cs: 'Projekt', en: 'A project' },
+      { cs: 'Hádanka', en: 'A puzzle' },
+      { cs: 'Něco jiného', en: 'Something else' },
+    ] as Text[],
     message: { cs: 'Zpráva', en: 'Message' },
     submit: { cs: 'Odeslat zprávu', en: 'Send message' },
     sending: { cs: 'Odesílám…', en: 'Sending…' },
@@ -234,6 +285,10 @@ export const ui = {
     noId: { cs: 'Tady formulář ještě není zapojený, nic se neodeslalo.', en: 'The form isn’t connected here yet, nothing was sent.' },
   },
   foot: {
+    lead: { cs: 'Backend vývojář v Javě. Stavím si vlastní nástroje.', en: 'Backend developer in Java. I build my own tools.' },
+    links: { cs: 'Odkazy', en: 'Links' },
+    place: { cs: 'Praha, Česko', en: 'Prague, Czechia' },
+    rights: { cs: 'Všechna práva vyhrazena.', en: 'All rights reserved.' },
     key: { cs: 'Zmáčkni', en: 'Press' },
     keyFor: { cs: 'pro terminál', en: 'for the terminal' },
     terminal: { cs: 'Otevřít terminál', en: 'Open the terminal' },
