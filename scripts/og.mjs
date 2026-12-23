@@ -10,7 +10,7 @@ const origin = process.argv[2] ?? 'http://localhost:3000';
 /** Runs in the page: replaces it with the 1200 × 630 card of the site. */
 async function drawSite() {
   // Jarvis and the tree are the strongest pictures, so they get the middle of the card
-  const order = ['server', 'tabule', 'jarvis', 'rodokmen', 'tokward', 'sidequest', 'portfolio', 'server'];
+  const order = ['server', 'tabule', 'jarvis', 'matrikar', 'tokward', 'sidequest', 'portfolio', 'server'];
   const tile = (slug) => {
     const source = document.querySelector(`.moon[href$="/${slug}"] .tile`);
     const color = getComputedStyle(source).backgroundColor;
@@ -43,7 +43,7 @@ async function drawProject(slug) {
   const tile = document.querySelector(`.tiles a[href$="/${slug}"]`);
   const { backgroundColor, color } = getComputedStyle(tile.querySelector('.pic'));
   // the trunk of the tree has to reach the bottom edge
-  const top = slug === 'rodokmen' ? 165 : 125;
+  const top = slug === 'matrikar' ? 165 : 125;
   document.body.innerHTML = `
     <style>
       .card { position: fixed; inset: 0; width: 1200px; height: 630px; overflow: hidden; }

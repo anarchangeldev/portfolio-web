@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/locales';
 export type Text = Record<Locale, string>;
 export type Tone = 'sun' | 'pink' | 'cyan' | 'mint' | 'violet' | 'coral' | 'ink';
 
-export const slugs = ['tabule', 'jarvis', 'rodokmen', 'tokward', 'sidequest', 'server', 'portfolio'] as const;
+export const slugs = ['tabule', 'jarvis', 'matrikar', 'tokward', 'sidequest', 'server', 'portfolio'] as const;
 export type Slug = (typeof slugs)[number];
 
 export interface Project {
@@ -52,16 +52,17 @@ export const projects: Project[] = [
     says: { cs: 'Deployment complete, sir.', en: 'Deployment complete, sir.' },
   },
   {
-    slug: 'rodokmen',
-    name: 'Rodokmen',
+    slug: 'matrikar',
+    name: 'Matrikář',
     stack: 'Python, Pydantic, SQLite, Astro',
     tone: 'mint',
-    blurb: { cs: 'Výzkumná databáze, kde má každý předek svůj důkaz.', en: 'A research database where every ancestor needs evidence.' },
+    blurb: { cs: 'Hledá předky v matrikách. Každý musí mít svůj důkaz.', en: 'Finds ancestors in parish registers. Each one needs evidence.' },
     lead: {
-      cs: 'Claude čte staré matriky. Každé tvrzení jde dohledat až k zápisu v knize.',
-      en: 'Claude reads old parish registers. Every claim can be traced back to an entry in a book.',
+      cs: 'Ty vyprávíš, Claude hledá ve starých matrikách. Každý údaj jde dohledat až k zápisu v knize.',
+      en: 'You tell the story, Claude searches old Czech parish registers. Every fact can be traced back to an entry in a book.',
     },
     says: { cs: 'Tohle čtení je nejisté. Dávám otazník.', en: 'Not sure about this reading. Marking it with a “?”.' },
+    repo: 'matrikar',
   },
   {
     slug: 'tokward',

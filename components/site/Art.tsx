@@ -28,7 +28,7 @@ const art: Record<Slug, ReactNode> = {
       ))}
     </g>
   ),
-  rodokmen: (
+  matrikar: (
     <>
       <path d="M160 240V112M160 150C120 150 96 130 96 96M160 138c40 0 64-18 64-50M160 118V62" stroke="var(--ink)" strokeWidth="9" fill="none" strokeLinecap="round" />
       <g fill="var(--paper)" stroke="var(--ink)" strokeWidth="6">

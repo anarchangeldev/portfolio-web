@@ -345,13 +345,24 @@ It was you.`}
   );
 }
 
-function Rodokmen() {
+function Matrikar() {
   return (
     <>
       <Band tone="mint" tight>
         <H2 cs="Zkus pátrat" en="Try the search" />
         <Tree />
       </Band>
+      <Facts
+        title={{ cs: 'Zajímavosti', en: 'Fun facts' }}
+        items={[
+          [{ cs: 'Matrikář býval člověk', en: 'A matrikář used to be a person' }, { cs: 'Matrikář vedl matriky. Zapisoval narození, svatby a úmrtí.', en: 'The registrar who wrote down births, weddings and deaths.' }],
+          [{ cs: 'Umí přiznat, že neví', en: 'It can say “I don’t know”' }, { cs: 'Nejisté čtení má otazník. Dva různé roky narození nechá vedle sebe.', en: 'An uncertain reading gets a question mark. Two different birth years stay side by side.' }],
+          [{ cs: 'Pamatuje si i neúspěchy', en: 'It remembers the misses' }, { cs: 'Zapíše i to, kde nic nenašel. Stejnou knihu tak nečte dvakrát.', en: 'It notes where it found nothing, so it never reads the same book twice.' }],
+          [{ cs: 'Má vestavěnou brzdu', en: 'It has a built-in brake' }, { cs: 'Mezi dotazy na archiv čeká. Když ho archiv odmítne, sám se zastaví.', en: 'It waits between requests to an archive. When the archive refuses, it stops on its own.' }],
+          [{ cs: 'Návod zhubnul', en: 'The guide lost weight' }, { cs: 'Claude dřív dostával 26 kB pokynů, dnes 7. Zbytek převzaly příkazy.', en: 'Claude used to get 26 kB of instructions, now it gets 7. Commands took over the rest.' }],
+          [{ cs: 'Přes 6 tisíc testů', en: 'Over 6,000 tests' }, { cs: 'Chyba v rodokmenu se dědí. Lepší ji chytit hned.', en: 'A mistake in a family tree gets inherited. Better to catch it early.' }],
+        ]}
+      />
       <Band tone="dark">
         <H2 cs="Co říká kniha a co si myslíme my" en="What the book says and what we conclude" />
         <p className="lead"><T cs="Pramen a závěr jsou v modelu zvlášť. Když se úsudek ukáže jako špatný, zruší se jen on a přepis zůstane." en="The model keeps sources and conclusions apart. If a judgement turns out wrong, only the judgement goes and the transcript stays." /></p>
@@ -362,13 +373,25 @@ function Rodokmen() {
           [{ cs: 'Osoba', en: 'Person' }, { cs: 'Závěr složený z důkazů', en: 'A conclusion built from evidence' }],
         ]} />
       </Band>
+      <Band tone="mint">
+        <H2 cs="Co z toho vznikne" en="What comes out" />
+        <p className="lead"><T cs="Rodinný web jen pro příbuzné. Tihle Novákovi jsou vymyšlení." en="A family website, just for the relatives. These Nováks are made up." /></p>
+        <div className="shots">
+          <Shot className="b" file="matrikar-uvod" width={1360} height={850}
+            alt={{ cs: 'Úvod rodinného webu s řadou předků od roku 1850', en: 'Home page of a family website with a line of ancestors since 1850' }}
+            caption={{ cs: 'Kam až se došlo', en: 'How far back the search got' }} />
+          <Shot className="c" file="matrikar-reka" width={1360} height={850}
+            alt={{ cs: 'Rody jako barevné proudy na časové ose, svatby je spojují', en: 'Families as coloured streams on a timeline, joined by weddings' }}
+            caption={{ cs: 'Řeka času: rody tečou a svatby je spojují', en: 'River of time: families flow and weddings join them' }} />
+        </div>
+      </Band>
       <Facts
         title={{ cs: 'Pod kapotou', en: 'Under the hood' }}
         items={[
           [{ cs: 'Soubory jsou pravda', en: 'Files are the truth' }, { cs: 'Každá entita je jeden JSON v gitu. SQLite je jen index, dá se kdykoli smazat a postavit znovu.', en: 'Each entity is one JSON file in git. SQLite is only an index that can be deleted and rebuilt at any time.' }],
           [{ cs: 'Zápis celý, nebo vůbec', en: 'All or nothing writes' }, { cs: 'Zápis jde přes žurnál. Přerušený se dokončí při dalším spuštění, nebo po něm nezbude stopa.', en: 'Writes go through a journal. An interrupted one is finished on the next run, or leaves no trace.' }],
           [{ cs: 'Chyba se chytí hned', en: 'Errors are caught early' }, { cs: 'Přísné typy a pravidla nad celou databází odmítnou zápis, který by něco rozbil.', en: 'Strict types and rules over the whole database reject a write that would break something.' }],
-          [{ cs: 'Brzda na archivy', en: 'A brake for archives' }, { cs: 'Každý web má svůj limit, společný pro všechny procesy. Když archiv řekne dost, přestane se.', en: 'Each site has its own limit, shared by all processes. When an archive says stop, everything stops.' }],
+          [{ cs: 'Nic není zamčené', en: 'No lock-in' }, { cs: 'Čte i zapisuje GEDCOM, takže strom jde přenést do jiných programů.', en: 'It reads and writes GEDCOM, so the tree can move to other programs.' }],
           [{ cs: 'Datum není jen datum', en: 'A date is not just a date' }, { cs: '„Asi 1754“ i „před rokem 1781“ mají svůj typ a dají se řadit.', en: '“About 1754” and “before 1781” have a type of their own and can be sorted.' }],
           [{ cs: 'Soukromí hlídá sestavení', en: 'The build guards privacy' }, { cs: 'Když by se na web dostalo něco o žijícím, vydání nevznikne.', en: 'If something about a living person would get out, there is no release.' }],
         ]}
@@ -388,20 +411,20 @@ rodokmen persona candidates vy-0042
 rodokmen identify vy-0042 os-0007 \\
   --propose --reason "age and house match"`,
         }}
-        note={{ cs: 'Příkazy nové verze, čísla jsou vymyšlená.', en: 'Commands of the new version, the numbers are made up.' }}
+        note={{ cs: 'Příkaz se dál jmenuje rodokmen. Čísla jsou vymyšlená.', en: 'The command is still called rodokmen, Czech for family tree. The numbers are made up.' }}
         specs={[
           [{ cs: 'Rozhraní', en: 'Interface' }, { cs: 'Každý příkaz vrátí jeden řádek JSON. Uživatel je Claude, ne já.', en: 'Every command returns one line of JSON. The user is Claude, not me.' }],
           [{ cs: 'Návratové kódy', en: 'Exit codes' }, { cs: '2 je očekávaná chyba i s nápovědou, 3 porušená integrita', en: '2 is an expected error with a hint, 3 is broken integrity' }],
           [{ cs: 'Souběh', en: 'Concurrency' }, { cs: 'Víc sessions v různých worktree nikdy nedostane stejné ID', en: 'Several sessions in different worktrees never get the same ID' }],
           [{ cs: 'Cizí úprava', en: 'Edit conflicts' }, { cs: 'Změna řekne, co čeká. Když to mezitím někdo přepsal, nezapíše se nic.', en: 'An edit states what it expects. If someone changed it meanwhile, nothing is written.' }],
-          [{ cs: 'Prázdné hledání', en: 'Empty searches' }, { cs: 'Zapíše se i to, co se prošlo a nenašlo, ať to nikdo neprochází znovu', en: 'What was searched and not found is recorded too, so nobody does it twice' }],
+          [{ cs: 'Brzda', en: 'Brake' }, { cs: 'Každý archiv má svůj limit, společný pro všechny procesy', en: 'Each archive has its own limit, shared by all processes' }],
           [{ cs: 'Předci', en: 'Ancestors' }, { cs: 'Kekulého číslování: otec je dvojnásobek, matka o jednu víc', en: 'Kekulé numbering: the father is double, the mother one more' }],
-          [{ cs: 'Výměna dat', en: 'Exchange' }, { cs: 'Čte i zapisuje GEDCOM', en: 'Reads and writes GEDCOM' }],
+          [{ cs: 'Licence', en: 'Licence' }, { cs: 'PolyForm Noncommercial: zdarma, pokud na tom nevyděláváš', en: 'PolyForm Noncommercial: free as long as you don’t make money with it' }],
         ]}
       />
       <Band tone="calm">
         <p>
-          <T cs="Začalo to jako fork skillu „rodokmen“ od Jindřicha Šaršona (licence MIT). Nová verze s vlastním modelem je napsaná, data se na ni teprve přepnou." en="It began as a fork of the “rodokmen” skill by Jindřich Šaršon (MIT licence). The new version with its own model is written, the data is still to be switched over." />{' '}
+          <T cs="Matrikář vychází ze skillu „rodokmen“ od Jindřicha Šaršona (licence MIT). Díky za nápad i za velkou část návodů." en="Matrikář builds on the “rodokmen” skill by Jindřich Šaršon (MIT licence). Thanks for the idea and for much of the guides." />{' '}
           <a href="https://github.com/sarsonj/rodokmen-skill"><T cs="Původní projekt" en="Original project" /></a>
         </p>
       </Band>
@@ -588,7 +611,7 @@ function Portfolio() {
 const bodies: Record<Slug, () => ReactNode> = {
   tabule: Tabule,
   jarvis: Jarvis,
-  rodokmen: Rodokmen,
+  matrikar: Matrikar,
   tokward: Tokward,
   sidequest: Sidequest,
   server: Server,
