@@ -1,12 +1,13 @@
-// Draws the share image app/(site)/opengraph-image.png from the home page: its font, colours, title and illustrations.
+// Draws the share images from the home page: its font, colours, texts and illustrations.
+// The site gets app/(site)/opengraph-image.png, every project public/share/<slug>.png.
 // Usage: node scripts/og.mjs [http://localhost:3000]   (the server must be running)
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { withChrome } from './chrome.mjs';
 
 const origin = process.argv[2] ?? 'http://localhost:3000';
 
-/** Runs in the page: replaces it with the 1200 × 630 card. */
-async function draw() {
+/** Runs in the page: replaces it with the 1200 × 630 card of the site. */
+async function drawSite() {
   // Jarvis and the tree are the strongest pictures, so they get the middle of the card
   const order = ['server', 'tabule', 'jarvis', 'rodokmen', 'tokward', 'sidequest', 'portfolio', 'server'];
   const tile = (slug) => {
@@ -36,13 +37,51 @@ async function draw() {
   return title;
 }
 
+/** The same for one project: its colour, name, blurb and illustration. */
+async function drawProject(slug) {
+  const tile = document.querySelector(`.tiles a[href$="/${slug}"]`);
+  const { backgroundColor, color } = getComputedStyle(tile.querySelector('.pic'));
+  // the trunk of the tree has to reach the bottom edge
+  const top = slug === 'rodokmen' ? 165 : 125;
+  document.body.innerHTML = `
+    <style>
+      .card { position: fixed; inset: 0; width: 1200px; height: 630px; overflow: hidden; }
+      .card > * { position: absolute; left: 64px; margin: 0; }
+      .card-site { top: 58px; font: 700 32px var(--font-display); }
+      .card > .card-art { left: auto; right: -10px; width: 640px; height: 400px; overflow: visible; rotate: -6deg; }
+      .card-text { bottom: 60px; width: 510px; }
+      .card-name { margin: 0 0 22px -2px; font: 700 72px/1 var(--font-display); letter-spacing: -.03em; }
+      .card-blurb { margin: 0; font: 600 34px/1.3 var(--font-text); }
+    </style>
+    <div class="card" style="background:${backgroundColor};color:${color}">
+      <p class="card-site">anarchangel.cz</p>
+      <svg class="card-art" style="top:${top}px" viewBox="0 0 320 200">${tile.querySelector('svg').innerHTML}</svg>
+      <div class="card-text">
+        <p class="card-name">${tile.querySelector('h3').textContent}</p>
+        <p class="card-blurb">${tile.querySelector('p').textContent}</p>
+      </div>
+    </div>`;
+  await document.fonts.ready;
+  return slug;
+}
+
 await withChrome(async (openPage) => {
+  const shoot = async (expression, file) => {
+    const page = await openPage(origin, 'en');
+    await page('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+    const { result, exceptionDetails } = await page('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception.description);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    const { data } = await page('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(new URL(`../${file}`, import.meta.url), Buffer.from(data, 'base64'));
+    console.log(`${file}: ${result.value}`);
+  };
+
   const page = await openPage(origin, 'en');
-  await page('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
-  const { result, exceptionDetails } = await page('Runtime.evaluate', { expression: `(${draw})()`, awaitPromise: true, returnByValue: true });
-  if (exceptionDetails) throw new Error(exceptionDetails.exception.description);
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  const { data } = await page('Page.captureScreenshot', { format: 'png' });
-  writeFileSync(new URL('../app/(site)/opengraph-image.png', import.meta.url), Buffer.from(data, 'base64'));
-  console.log(`Share image done: ${result.value}`);
+  const { result } = await page('Runtime.evaluate', { expression: `[...document.querySelectorAll('.tiles a')].map((a) => a.pathname.split('/').pop())`, returnByValue: true });
+  mkdirSync(new URL('../public/share/', import.meta.url), { recursive: true });
+  await Promise.all([
+    shoot(`(${drawSite})()`, 'app/(site)/opengraph-image.png'),
+    ...result.value.map((slug) => shoot(`(${drawProject})('${slug}')`, `public/share/${slug}.png`)),
+  ]);
 });
