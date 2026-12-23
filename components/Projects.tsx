@@ -1,6 +1,6 @@
 'use client';
 import { useLocale } from './LocaleProvider';
-import { projects, repoUrl } from '@/config/site';
+import { projects } from '@/config/site';
 import { useCommandTyping } from '@/lib/useCommandTyping';
 
 export function Projects() {
@@ -53,16 +53,6 @@ export function Projects() {
                     ))}
                   </div>
                   <div className="flex gap-3 text-xs pt-1">
-                    {project.slug === 'portfolio' && (
-                      <a
-                        href={repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-                      >
-                        [ repo↗ ]
-                      </a>
-                    )}
                     <a
                       href={`/projects/${project.slug}`}
                       className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"

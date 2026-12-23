@@ -5,8 +5,6 @@ import type { Locale } from '@/lib/locales';
 export type Text = Record<Locale, string>;
 export type Tone = 'sun' | 'pink' | 'cyan' | 'mint' | 'violet' | 'coral' | 'ink';
 
-export const repoUrl = 'https://github.com/anarchangeldev/portfolio-web';
-
 export const slugs = ['tabule', 'jarvis', 'rodokmen', 'tokward', 'sidequest', 'server', 'portfolio'] as const;
 export type Slug = (typeof slugs)[number];
 

@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { projects, repoUrl, ui, type Slug, type Text } from '@/config/site';
+import { projects, ui, type Slug, type Text } from '@/config/site';
 import { Art } from './Art';
 import { Band, Deep, Facts, H2, Steps, T } from './blocks';
 import { SiteHead } from './SiteHead';
@@ -547,7 +547,6 @@ function Portfolio() {
         <div className="row gap">
           {/* Different root layout, so a plain full-page link */}
           <a className="btn sun" href="/terminal"><T {...ui.foot.terminal} /></a>
-          <a className="link" href={repoUrl}><T cs="Kód na GitHubu" en="Code on GitHub" /></a>
         </div>
       </Band>
       <Facts
