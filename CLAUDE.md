@@ -54,6 +54,7 @@ styles in `app/(site)/`. The old terminal site (`app/(terminal)/`, served at `/t
 the same data (projects, about, experience) but gets no work of its own, so it must never hold the main site back.
 `/about` and `/projects` redirect to the sections of the home page. The CV is the page `/cv`; after changing its
 content run `node scripts/cv.mjs` against a running server to regenerate both PDFs in `public/media/`.
+The share image `app/(site)/opengraph-image.png` is drawn from the home page the same way: `node scripts/og.mjs`.
 Project pages go from a short lead and a demo down to `Deep`, the nerdy spec sheet at the bottom.
 
 ## Localization
