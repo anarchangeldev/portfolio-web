@@ -398,13 +398,23 @@ function Matrikar() {
       />
       <Deep
         code={{
-          cs: `# kdo by člověk z tohohle zápisu mohl být?
+          cs: `# instalace na macOS
+uv tool install \\
+  git+https://github.com/anarchangeldev/matrikar
+rodokmen init ~/Rodokmen --name "Novákovi"
+
+# kdo by člověk z tohohle zápisu mohl být?
 rodokmen persona candidates vy-0042
 
 # rozhodnutí má vždycky důvod
 rodokmen identify vy-0042 os-0007 \\
   --propose --reason "sedí věk i dům"`,
-          en: `# who could the person in this record be?
+          en: `# install on macOS
+uv tool install \\
+  git+https://github.com/anarchangeldev/matrikar
+rodokmen init ~/Rodokmen --name "Novákovi"
+
+# who could the person in this record be?
 rodokmen persona candidates vy-0042
 
 # a decision always has a reason
