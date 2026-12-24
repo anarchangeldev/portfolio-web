@@ -12,7 +12,8 @@ export function ArticlePage({ article, next }: { article: Article; next: Article
   const tx = useText();
   const { locale } = useLocale();
   const tone = toneOf(article);
-  const project = projects.find((p) => p.slug === article.about);
+  // the workflow is not a project, its closest one is the board
+  const project = projects.find((p) => p.slug === (article.about === 'workflow' ? 'tabule' : article.about));
 
   return (
     <>

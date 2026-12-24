@@ -1,15 +1,28 @@
 'use client';
 import Link from 'next/link';
 import { useLocale } from '@/components/LocaleProvider';
-import type { ArticleHead, Block } from '@/config/articles';
+import type { ArticleHead, Block, Layer } from '@/config/articles';
 import { projects, type Tone } from '@/config/site';
 import { Art } from './Art';
 import { Lines } from './CodeDeck';
 
-export const toneOf = ({ about }: ArticleHead): Tone => projects.find((p) => p.slug === about)?.tone ?? 'cyan';
+export const toneOf = ({ about }: ArticleHead): Tone => about === 'workflow' ? 'pink' : projects.find((p) => p.slug === about)?.tone ?? 'cyan';
 
-/** The picture of the project; the Java style has none, so it gets its two cards of code. */
+/** One session in the middle, the others around it. */
+const sessions = [[42, 34, 'mint'], [178, 30, 'cyan'], [190, 104, 'sun'], [36, 112, 'on-ink'], [112, 134, 'mint']] as const;
+
+/** The picture of the project; the Java style and the workflow have none, so they get their own. */
 export function ArticleArt({ about }: Pick<ArticleHead, 'about'>) {
+  if (about === 'workflow') {
+    return (
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        {sessions.map(([x, y]) => <line key={x} x1="110" y1="72" x2={x} y2={y} stroke="var(--ink)" strokeWidth="5" />)}
+        {sessions.map(([x, y, fill]) => <circle key={x} cx={x} cy={y} r="14" fill={`var(--${fill})`} stroke="var(--ink)" strokeWidth="5" />)}
+        <circle cx="110" cy="72" r="28" fill="var(--ink)" />
+        <circle cx="110" cy="72" r="10" fill="var(--sun)" />
+      </svg>
+    );
+  }
   if (about !== 'style') return <Art slug={about} />;
 
   return (
@@ -41,12 +54,33 @@ function Inline({ text }: { text: string }) {
   });
 }
 
+const layerTones: Tone[] = ['mint', 'cyan', 'sun'];
+
+/** Who decides what: each layer gets only what the one above could not take. */
+function Layers({ layers }: { layers: Layer[] }) {
+  return (
+    <ol className="layers">
+      {layers.map(({ who, when, what }, i) => (
+        <li key={who} className={`t-${layerTones[i]}`}>
+          <strong>{who}</strong>
+          <span><b>{when}</b>{what}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function BlockView({ block }: { block: Block }) {
+  if (typeof block === 'string') return <p><Inline text={block} /></p>;
+  if ('layers' in block) return <Layers layers={block.layers} />;
+
+  return <pre className="code"><Lines code={block.code} /></pre>;
+}
+
 export function Prose({ blocks }: { blocks: Block[] }) {
   return (
     <div className="prose">
-      {blocks.map((block, i) => typeof block === 'string'
-        ? <p key={i}><Inline text={block} /></p>
-        : <pre key={i} className="code"><Lines code={block.code} /></pre>)}
+      {blocks.map((block, i) => <BlockView key={i} block={block} />)}
     </div>
   );
 }

@@ -1,13 +1,16 @@
 import type { Slug, Text } from './site';
 import type { Locale } from '@/lib/locales';
 
-/** A paragraph (with `code` and [links](/somewhere) inside) or a block of code. */
-export type Block = string | { code: string };
+/** Who decides, from the widest layer to the narrowest. */
+export interface Layer { who: string; when: string; what: string }
+
+/** A paragraph (with `code` and [links](/somewhere) inside), a block of code, or the picture of who decides what. */
+export type Block = string | { code: string } | { layers: Layer[] };
 
 export interface ArticleHead {
   slug: string;
   /** The project it is about: gives the page its colour, picture and the link at the end. */
-  about: Slug | 'style';
+  about: Slug | 'style' | 'workflow';
   /** Day of publishing, YYYY-MM-DD. */
   date: string;
   title: Text;
@@ -22,6 +25,66 @@ export interface Article extends ArticleHead {
 /** Every fact here has a source in a repository or in what Lukáš said. Samples of code are shortened or made up. */
 export const articles: Article[] = [
   {
+    slug: 'never-commit',
+    about: 'workflow',
+    date: '2026-12-24',
+    title: { cs: 'Nikdy necommituj, broski', en: 'Never commit, broski' },
+    lead: {
+      cs: 'Jak pracuju s víc Claudy najednou: co smí, co ne a proč jim nevěřím slovo hotovo.',
+      en: 'How I work with a bunch of Claudes at once: what they can do, what they can’t, and why I don’t trust the word “done”.',
+    },
+    body: {
+      cs: [
+        'Claude si o mně vede paměť a jedno pravidlo v ní je doslovná citace:',
+        { code: 'never commit broski, like NEVER EVER unless i specifically say so' },
+        'Co půjde do gitu, rozhoduju já. A stejně je postavený celý zbytek: dokud to jde vzít zpátky, má Claude volnou ruku. Jakmile ne, čeká na mě.',
+        'Obvykle jich běží víc vedle sebe. Jedna session je orchestrátor. Zakládá ostatní, píše jim zadání a hlídá, co je na čem. Sama na úkolech dělat nesmí, i kdyby to byla drobnost. Ostatní mají každá svoji práci, a když by si lezly do souborů, tak i vlastní worktree. Zadání vypadá zhruba takhle, tohle je vymyšlené:',
+        { code: 'Úkol     export do CSV padá na prázdném datu\nKde      ExportService a jeho testy\nHotovo   test, který to chytí, a zelená celá sada\nNesmíš   commit, push, zápis na produkci' },
+        'Zní to jako byrokracie, ale nová session neví vůbec nic. Co v zadání není, to si domyslí. A ještě jedna věc platí pro všechny: zpráva od jiné session je informace, ne můj souhlas. Jinak by si nasazení odkývali mezi sebou.',
+        'Kolik jich pustím, záleží na tom, jak moc u toho chci být. Když chci vidět každý krok, tak nejvýš dvě. Normálně tři nebo čtyři hlavní a vedle nich drobnosti. Nebo to řídí orchestrátor a ke mně jdou jen rozhodnutí.',
+        'Kdo co rozhoduje, jde docela jednoduše seřadit. Co se dá napsat jako pravidlo, to nemá dělat model. Ten je drahý, pomalý a jednou za čas to udělá jinak. Je to práce pro if.',
+        { layers: [
+          { who: 'Kód', when: 'Jde to napsat jako pravidlo', what: 'štítky, stavy, připomínky, kdo má zrovna VPN' },
+          { who: 'Claude', when: 'Chce to úsudek', what: 'analýza, plán, kód, review' },
+          { who: 'Já', when: 'Nejde to vzít zpátky', what: 'commit a push, zprávy zákazníkům, produkce' },
+        ] },
+        'Tu horní vrstvu dělá hlavně [tabule](/projects/tabule), můj nástroj, na který sessions píšou, na čem jsou a na co čekají.',
+        'Druhá věc, na které to stojí: nic důležitého nesmí zůstat jen v chatu. Když session dojde kontext, starší část se smrskne do shrnutí a detaily jsou fuč. Takže každá informace má svoje místo:',
+        { code: 'jak se to chová         kód\npast, co potká každého  CLAUDE.md\njak funguje jedna část  docs/\nco je z plánu hotové    deník plánu\nkde jsem skončil        tabule\nmoje zvyky              paměť' },
+        'Když si dvě místa odporují, pravdu má kód. A díky tomu jde orchestrátor kdykoli vyhodit a pustit nový. Načte si stav a jede dál. Co nikdo nezapsal, to je pryč.',
+        'Větší plán jde nejdřív před radu. Pár Claudů, každý kouká na něco jiného: architektura, testy, jeden jen vyhazuje zbytečnosti. Každý musí nejdřív říct, co je na plánu dobré, a k výtkám dodat důkaz z kódu. Pak se píše, test první, a ke každému hotovému kroku se zapíše, jak dopadly testy. Na konci to celé projde čerstvý Claude, který u ničeho z toho nebyl. A ten toho v praxi najde víc než rada. I na tenhle systém jsem si jednou pozval AI reviewera.',
+        'Stejně to není neprůstřelné. Orchestrátor mi jednou oznámil, že je všechno hotové. Byla to půlka plánu. Od „hotovo“ proto chci výstup testů a stav gitu, ne pocit. Jenže ten výstup pořád čte model, takže tohle je nejslabší místo celé věci.',
+        'No a pak jsou opravy. Když Claude něco zvorá, nemá smysl se s ním hádat, zítra o tom nebude vědět. Musí z toho být pravidlo. Jednou opsal číslo ze staré analýzy a ve skutečnosti bylo skoro třikrát menší. Od té doby má v paměti „vše si ověřuj“ i s tím, proč to tam je. Z postupu, který se opakuje, je skill. A co se fakt nesmí stát, to hlídá hook: když chce session sama přepsat štítek v Jiře, nepustí ji a napíše jí, co má zavolat místo toho.',
+        'Kapitola sama pro sebe je, jak má vypadat kód. To stojí asi na tisícovce mých commitů a je z toho [průvodce mým stylem](/style).',
+        'Pravidla taky umírají. Měl jsem hook, co zarovnával tabulky v Markdownu, protože ho čtu bez preview. Jenže zarovnával i soubory, které čte jen Claude, a tam se za každou mezeru platí v kontextu. Dneska je vypnutý.',
+      ],
+      en: [
+        'Claude keeps a memory about me, and one of the rules in there is a direct quote:',
+        { code: 'never commit broski, like NEVER EVER unless i specifically say so' },
+        'What goes into git is my call. The rest is built the same way: as long as it can be undone, Claude has a free hand. Once it can’t, it waits for me.',
+        'There’s usually a few of them running side by side. One session is the orchestrator. It starts the others, writes their briefs and keeps track of who’s on what. It isn’t allowed to do any of the actual tasks, not even a tiny one. The others get one job each, plus their own worktree if they’d be stepping on each other’s files. A brief looks something like this (made up):',
+        { code: 'Task      CSV export crashes on an empty date\nWhere     ExportService and its tests\nDone      a test that catches it, whole suite green\nHands off commit, push, writing to production' },
+        'It looks like paperwork, but a new session knows nothing. Whatever the brief leaves out, it makes up. And one thing goes for all of them: a message from another session is information, it’s not me saying yes. Otherwise they’d just approve each other’s deployments.',
+        'How many I run depends on how close I want to be. If I want to see every step, two at most. On a normal day it’s three or four main ones and some small stuff on the side. Or the orchestrator runs the show and only the decisions come to me.',
+        'Who decides what is easy enough to sort out. If you can write it down as a rule, a model shouldn’t be doing it. It’s expensive, it’s slow and every now and then it’ll do it differently. That’s a job for an if.',
+        { layers: [
+          { who: 'Code', when: 'You can write it as a rule', what: 'labels, states, reminders, who has the VPN right now' },
+          { who: 'Claude', when: 'It takes judgement', what: 'analysis, plans, code, reviews' },
+          { who: 'Me', when: 'There’s no undo', what: 'commit and push, messages to customers, production' },
+        ] },
+        'Most of that top layer is the [board](/projects/tabule), a tool of mine where sessions write down what they’re on and what they’re waiting for.',
+        'The other thing holding this together: nothing important gets to live only in a chat. When a session runs out of context, the older part gets squashed into a summary and the details are gone. So everything has a place:',
+        { code: 'how it behaves        the code\na trap for everybody  CLAUDE.md\nhow one part works    docs/\nhow far the plan is   the plan’s log\nwhere I left off      the board\nmy habits             memory' },
+        'If two of them disagree, the code is right. It also means I can fire the orchestrator any time and start a new one. It reads up on the state and carries on. Anything nobody wrote down is gone.',
+        'Bigger plans go in front of a council first. A few Claudes, each looking at something else: architecture, tests, and one whose whole job is throwing things out. Each has to start with what’s good about the plan and back up every complaint with evidence from the code. Then it gets built, tests first, and every finished step is logged with how the tests went. At the end a fresh Claude that wasn’t there for any of it goes through the whole thing. In practice that one finds more than the council does. I’ve had an AI reviewer look at this whole setup once, too.',
+        'It’s still not bulletproof. The orchestrator once told me everything was finished. It was half of the plan. So with “done” I want test output and the state of git, not a feeling. Except it’s still a model reading that output, which makes this the weakest spot of the whole thing.',
+        'Then there are corrections. When Claude messes up there’s no point arguing, it won’t remember tomorrow. It has to become a rule. Once it copied a number out of an old analysis and the real one was almost three times smaller. Now its memory says “verify everything”, along with the reason. A procedure that keeps coming back becomes a skill. And if something really must not happen, a hook watches for it: a session that tries to change a label in Jira by itself gets stopped and told what to call instead.',
+        'What the code should look like is a chapter of its own. It’s based on about a thousand of my commits and it turned into [the guide to my Java](/style).',
+        'Rules die as well. I had a hook that lined up Markdown tables, because I read them without a preview. It also lined up the files that only Claude reads, where every space costs context. It’s switched off now.',
+      ],
+    },
+  },
+  {
     slug: 'the-pop',
     about: 'jarvis',
     date: '2026-12-24',
@@ -33,7 +96,7 @@ export const articles: Article[] = [
     body: {
       cs: [
         'Mám doma Jarvise. Teda hlas, co mi říká, co Claude zrovna dodělal, a oslovuje mě „sir“. Jede přes Kokoro, malý model přímo u mě na Macu, protože za to nechci platit. Jenže skoro po každé větě to na konci luplo, a to pak kouzlo osobního komorníka trochu vyprchá.',
-        'Napsal jsem Claudovi, ať to vygeneruje do souboru a koukne na waveform. Úplně čistý. Ticho na začátku, ticho na konci, nikde nic. Super, takže to lupe a nemá co.',
+        'První podezřelý byla nahrávka. Waveform úplně čistý. Ticho na začátku, ticho na konci, nikde nic. Super, takže to lupe a nemá co.',
         'Tak přišel slepý test, jen místo vína reproduktory. Stejná věta čtyřikrát, pokaždé přehraná jinak:',
         { code: '1  jako vždycky: dohrát a hned zavřít výstup\n2  před zavřením ještě 0,4 s ticha\n3  převzorkovaná z 24 na 48 kHz\n4  systémovým přehrávačem ze souboru' },
         'První kolo bylo k ničemu, protože do vlastních vzorků kecal. Ve druhém držel pusu a lupla jednička. Jenom ona.',
@@ -48,7 +111,7 @@ export const articles: Article[] = [
       ],
       en: [
         'I have a Jarvis. It’s a voice that tells me what Claude has just finished and calls me “sir”. It runs on Kokoro, a small speech model, locally on my Mac, because I’m not paying a subscription for a butler. And nearly everything it said ended with a pop, which kind of ruins the Iron Man thing.',
-        'I told Claude to render a few sentences to a file and look at the waveform. Squeaky clean. Silence at both ends, nothing weird near the last word. Cool, so it pops for no reason.',
+        'The recording was the first suspect. Its waveform was squeaky clean. Silence at both ends, nothing weird near the last word. Cool, so it pops for no reason.',
         'So we did a blind tasting, but for speakers. One sentence, four ways of playing it:',
         { code: '1  the usual: play it, close the output right away\n2  the same, with 0.4 s of silence before closing\n3  resampled from 24 to 48 kHz\n4  from a file, with the system player' },
         'Round one was useless because Jarvis kept talking over his own samples. Round two, he shut up, and it was number one. Only number one.',
@@ -82,10 +145,9 @@ export const articles: Article[] = [
         'Pokaždé nový Python, znovu importy, znovu databáze. Odhadem 150 až 300 ms, několikrát za test, testů 731. Většinu času se teda netestovalo nic, jen se startoval Python.',
         'Klasika je pustit to paralelně. Pomohlo to, ale pomalé testy jsou pořád pomalé, jen jich čeká víc najednou. Jako přidat pokladny místo toho, aby se neplatilo v drobných. Takže se příkaz přestěhoval dovnitř. Test zavolá rovnou `main` a zpátky dostane totéž, co by dostal od procesu (zkráceno):',
         { code: 'def run(argv, *, env, stdin=None):\n    out, err = io.StringIO(), io.StringIO()\n    state = _snapshot()\n    ...\n    try:\n        _fresh()\n        with redirect_stdout(out), redirect_stderr(err):\n            code = board.main(argv)\n    finally:\n        _restore(state)\n    return CompletedProcess(argv, code, out.getvalue(), err.getvalue())' },
-        'Zadarmo to není, to jsou ty tři funkce s podtržítkem. Nový proces začíná s prázdnou hlavou a ty to bereš jako samozřejmost, dokud o to nepřijdeš. Pak musíš vědět, co všechno si který modul schoval do globálních proměnných, před příkazem to vysypat a po něm vrátit. I falešný stdin musí lhát, že není terminál.',
+        'Zadarmo to není, to jsou ty tři funkce s podtržítkem. Nový proces začíná s prázdnou hlavou a ty to bereš jako samozřejmost, dokud o to nepřijdeš. Pak musíš vědět, co všechno si který modul schoval do globálních proměnných, před příkazem to vysypat a po něm vrátit. I falešný stdin musí lhát, že není terminál. Testy, které opravdový proces potřebují, ho mají dál.',
         'Cestou vypadly ještě dvě perly. Testovací HTTP server se koukal, jestli už má skončit, jednou za půl sekundy, takže každé vypnutí stálo klidně půl sekundy života. A jeden test stál 10 sekund před zamčenou databází, jen aby si ověřil, že je zamčená. Teď mu to dojde za 100 ms.',
         'Z 241 sekund je 28, paralelně 8. Druhá sada, co testuje tabuli s mým pracovním nastavením, skončila na 34, protože doopravdy volá git. V jednom testu až 73krát. Sedmdesát tři xd',
-        'Testy, které opravdový proces potřebují, ho mají dál. Celé to přepsal Claude. Můj přínos je ta jedna zpráva nahoře.',
       ],
       en: [
         'I ran a script that was supposed to move the board into its own repo and it froze on step zero. “Core tests”, then nothing. I reported it to Claude like a responsible adult. It wasn’t frozen. The tests just always took almost three minutes and the script was hiding the output. Oh.',
@@ -96,10 +158,9 @@ export const articles: Article[] = [
         'Fresh interpreter, all the imports, open the database. Claude’s estimate was 150 to 300 ms a pop, several times per test, times 731 tests. We weren’t so much testing the board as testing whether Python still starts. It does.',
         'The lazy move is to run it all in parallel, so that came first. It helped, in the sense that more tests got to wait at the same time. The real fix was to stop leaving the process. The test calls `main` directly and gets back the same kind of object as before (shortened):',
         { code: 'def run(argv, *, env, stdin=None):\n    out, err = io.StringIO(), io.StringIO()\n    state = _snapshot()\n    ...\n    try:\n        _fresh()\n        with redirect_stdout(out), redirect_stderr(err):\n            code = board.main(argv)\n    finally:\n        _restore(state)\n    return CompletedProcess(argv, code, out.getvalue(), err.getvalue())' },
-        '`_snapshot`, `_fresh` and `_restore` are the bill. A new process starts with zero memories and you never appreciate that until it’s gone. Now it’s on you to know what every module has stashed in its globals, dump it before the command and put it back after. Even the fake stdin has to lie about not being a terminal.',
+        '`_snapshot`, `_fresh` and `_restore` are the bill. A new process starts with zero memories and you never appreciate that until it’s gone. Now it’s on you to know what every module has stashed in its globals, dump it before the command and put it back after. Even the fake stdin has to lie about not being a terminal. The tests that need a real process still get one.',
         'Two more gems turned up along the way. The test HTTP server only checked twice a second whether it was supposed to stop, so every shutdown could cost you half a second of your life. And one test stood in front of a locked database for 10 seconds to confirm that it was, in fact, locked. It now gets the hint in 100 ms.',
         'So 241 seconds became 28, or 8 in parallel. A second suite, which tests the board with my work setup, is stuck at 34 because it calls real git. Up to 73 times in one test. Seventy-three.',
-        'The tests that need a real process still get one. Claude did all the rewriting. My contribution is the message at the top.',
       ],
     },
   },
