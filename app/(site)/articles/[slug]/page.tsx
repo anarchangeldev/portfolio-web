@@ -27,5 +27,5 @@ export default async function Page({ params }: PageProps<'/articles/[slug]'>) {
   const { slug } = await params;
   const index = articles.findIndex((a) => a.slug === slug);
   const { slug: nextSlug, about, date, title, lead } = articles[(index + 1) % articles.length];
-  return <ArticlePage article={articles[index]} next={{ slug: nextSlug, about, date, title, lead }} />;
+  return <ArticlePage key={slug} article={articles[index]} next={{ slug: nextSlug, about, date, title, lead }} />;
 }

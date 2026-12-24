@@ -4,7 +4,9 @@ import { useLocale } from '@/components/LocaleProvider';
 import type { Article, ArticleHead } from '@/config/articles';
 import { projects, ui } from '@/config/site';
 import { Prose, toneOf, When } from './ArticleParts';
+import { useArticleStats } from './articleStats';
 import { Band } from './blocks';
+import { Reactions, Views } from './Reactions';
 import { SiteHead } from './SiteHead';
 import { useText } from './useText';
 
@@ -12,6 +14,7 @@ export function ArticlePage({ article, next }: { article: Article; next: Article
   const tx = useText();
   const { locale } = useLocale();
   const tone = toneOf(article);
+  const counters = useArticleStats(article.slug);
   // the workflow and the council are not projects, the closest one is the board
   const project = projects.find((p) => p.slug === (['workflow', 'council'].includes(article.about) ? 'tabule' : article.about));
 
@@ -25,10 +28,13 @@ export function ArticlePage({ article, next }: { article: Article; next: Article
               <Link className="link" href="/articles">{tx(ui.articles.all)}</Link>
               <h1 style={{ marginTop: 14 }}>{tx(article.title)}</h1>
               <p className="lead">{tx(article.lead)}</p>
-              <p className="when"><When date={article.date} /></p>
+              <p className="when"><When date={article.date} /><Views count={counters.stats?.views} /></p>
             </div>
           </header>
-          <Band tone="calm"><Prose blocks={article.body[locale]} /></Band>
+          <Band tone="calm">
+            <Prose blocks={article.body[locale]} />
+            <Reactions {...counters} />
+          </Band>
         </article>
         <nav className={`band next t-${toneOf(next)}`}>
           <div className="in">

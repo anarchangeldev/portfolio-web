@@ -25,6 +25,7 @@ Two root layouts: the site (`app/(site)/`) and the terminal (`app/(terminal)/`, 
 npm run dev      # dev server at localhost:3000
 npm run build    # production build (requires Node 20+)
 npm run lint     # ESLint
+npm test         # counters of articles (Node 22.18+)
 ```
 
 Node.js 20+ required.
@@ -52,6 +53,11 @@ to the icon marked `data-dive-target` (`dive.ts`, native View Transitions; witho
 are written separately, not translated. Every fact in them needs a source (repository, history, Lukáš); never invent his experiences or opinions.
 
 Project pages go from a short lead and a demo down to `Deep`, the nerdy spec sheet at the bottom.
+
+Views and reactions: `lib/articleStats.ts` (store and both handlers of `/api/articles`, tests in `tests/`), read in the browser by
+`components/site/articleStats.ts`, so the pages stay static. Without a store the counters stay hidden. Production and previews share
+one Redis under different key prefixes. A production build uses memory only with `ARTICLE_STATS=memory`. Slugs and the ids in
+`reactions` (`config/site.ts`) are names of counters: renaming one starts it from zero.
 
 **Terminal (`/terminal`):** a real little shell in `components/terminal/`. `shell.ts` is pure logic (parsing with pipes and `&&`,
 commands, completion; `execute(text, state)` returns lines plus an effect), `files.ts` builds the file system from the same

@@ -192,6 +192,16 @@ button, input, textarea { font: inherit; color: inherit; }
 .posts p { margin-top: 8px; max-width: 36em; }
 .when { color: var(--muted); }
 .band:not(.t-calm) > .in > .when { color: inherit; margin-top: 18px; font-weight: 600; }
+.views::before { content: '·'; margin-inline: .5em; }
+.reactions { max-width: 720px; margin: 44px auto 0; }
+.reactions.waiting { visibility: hidden; }
+.reactions h2 { font-size: 19px; }
+.reactions ul { display: grid; grid-template-columns: repeat(6, minmax(0, 88px)); gap: 10px; margin-top: 14px; }
+.reactions button { width: 100%; height: 52px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0; border: 2px solid var(--rule); border-radius: 14px; background: var(--paper); cursor: pointer; font-size: 22px; line-height: 1; transition: border-color .2s; }
+.reactions button:hover { border-color: var(--ink); }
+.reactions button[aria-pressed='true'] { background: var(--sun); border-color: var(--ink); }
+.reactions b { font-size: 16px; }
+.reactions [role='status'] { min-height: 1.55em; margin-top: 10px; }
 .prose { max-width: 720px; margin: auto; font-size: 18px; line-height: 1.65; }
 .prose > * + * { margin-top: 20px; }
 .prose p { text-wrap: pretty; }
@@ -344,6 +354,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .head nav { gap: 8px; }
   .head nav a[href$='#about'] { display: none; } /* pět položek se vedle sebe nevejde, sekce je na úvodní stránce */
   .posts a { grid-template-columns: 1fr; gap: 14px; }
+  .reactions ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .layers li { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
   .brief div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .places { padding-inline: 18px; } .places div { gap: 12px; }

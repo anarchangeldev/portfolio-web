@@ -124,6 +124,19 @@ export const siteHistory: [when: Text, title: Text, text: Text][] = [
   [{ cs: 'O pár dní později', en: 'A few days later' }, { cs: 'Terminál podruhé', en: 'The terminal, take two' }, { cs: 'Tentokrát opravdový, i s trezorem na tři hádanky.', en: 'A real one this time, with a vault behind three puzzles.' }],
 ];
 
+/**
+ * Under every article, always in this order. Only pictures: no letters, digits, flags or anything that looks like them,
+ * so nobody can spell a word. The ids are the names of the counters, so they must not change.
+ */
+export const reactions: { id: string; emoji: string; label: Text }[] = [
+  { id: 'fire', emoji: '🔥', label: { cs: 'Oheň', en: 'Fire' } },
+  { id: 'laugh', emoji: '😂', label: { cs: 'Smích', en: 'Laughing' } },
+  { id: 'brain', emoji: '🧠', label: { cs: 'Mozek', en: 'Brain' } },
+  { id: 'handshake', emoji: '🤝', label: { cs: 'Podání ruky', en: 'Handshake' } },
+  { id: 'eggplant', emoji: '🍆', label: { cs: 'Lilek', en: 'Eggplant' } },
+  { id: 'peach', emoji: '🍑', label: { cs: 'Broskev', en: 'Peach' } },
+];
+
 /** Texts of the site, grouped by where they appear. */
 export const ui = {
   skip: { cs: 'Přeskočit na obsah', en: 'Skip to content' },
@@ -142,6 +155,8 @@ export const ui = {
     next: { cs: 'Další článek', en: 'Next article' },
     project: { cs: 'O projektu', en: 'About the project' },
     style: { cs: 'Můj styl v Javě', en: 'How I write Java' },
+    reactions: { cs: 'Jak to sedlo?', en: 'How was it?' },
+    notSaved: { cs: 'Neuložilo se to. Zkus to za chvíli.', en: 'That didn’t save. Try again in a bit.' },
   },
   hero: {
     title: { cs: 'Ahoj, jsem Lukáš. Stavím si vlastní nástroje.', en: 'Hi, I’m Lukáš. I build my own tools.' },

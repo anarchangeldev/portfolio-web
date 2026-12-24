@@ -36,6 +36,11 @@ Open [localhost:3000](http://localhost:3000). Two optional variables go to `.env
 - `NEXT_PUBLIC_FORMSPREE_ID`: where the contact form sends messages
 - `GITHUB_TOKEN`: with the `read:user` scope, for the contribution graph
 
+Views and reactions of articles are kept in memory during development. The deployed site keeps them in Redis
+behind the REST interface that Upstash uses, hosted anywhere: `KV_REST_API_URL` is its address and `KV_REST_API_TOKEN`
+its token. Without them the counters stay hidden.
+`npm test` checks that part and needs Node.js 22.18 or newer.
+
 ## Where things are
 
 ```
