@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { articles } from '@/config/articles';
 import { slugs } from '@/config/site';
 
-const paths = ['', '/style', '/cv', ...slugs.map((slug) => `/projects/${slug}`)];
+const paths = ['', '/style', '/cv', '/articles', ...slugs.map((slug) => `/projects/${slug}`), ...articles.map((a) => `/articles/${a.slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({

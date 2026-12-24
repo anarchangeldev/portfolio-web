@@ -44,6 +44,7 @@ export function SiteFoot() {
         <nav aria-label={tx(ui.foot.links)}>
           <a className="link" href={siteConfig.socials.github}>GitHub</a>
           <a className="link" href={siteConfig.socials.linkedin}>LinkedIn</a>
+          <Link className="link" href="/articles">{tx(ui.nav.articles)}</Link>
           <Link className="link" href="/cv">{tx(ui.cv.title)}</Link>
         </nav>
       </div>

@@ -132,8 +132,16 @@ export const ui = {
     projects: { cs: 'Projekty', en: 'Projects' },
     experience: { cs: 'Zkušenosti', en: 'Experience' },
     about: { cs: 'O mně', en: 'About' },
+    articles: { cs: 'Články', en: 'Articles' },
     contact: { cs: 'Napiš mi', en: 'Get in touch' },
     language: { cs: 'Jazyk', en: 'Language' },
+  },
+  articles: {
+    lead: { cs: 'Krátké zápisky z vlastních projektů. Co se rozbilo, proč, a co s tím.', en: 'Short notes from my own projects. What broke, why, and what came of it.' },
+    all: { cs: 'Všechny články', en: 'All articles' },
+    next: { cs: 'Další článek', en: 'Next article' },
+    project: { cs: 'O projektu', en: 'About the project' },
+    style: { cs: 'Můj styl v Javě', en: 'How I write Java' },
   },
   hero: {
     title: { cs: 'Ahoj, jsem Lukáš. Stavím si vlastní nástroje.', en: 'Hi, I’m Lukáš. I build my own tools.' },

@@ -8,7 +8,7 @@ export type Version = keyof Versions;
 const versions = ['mine', 'generic'] as const;
 
 /** Long lines wrap with a hanging indent, so nothing is cut off on a phone. */
-function Lines({ code }: { code: string }) {
+export function Lines({ code }: { code: string }) {
   return code.split('\n').map((line, i) => (
     <span key={i} className="ln" style={{ '--i': line.length - line.trimStart().length } as React.CSSProperties}>{line.trimStart() || ' '}</span>
   ));

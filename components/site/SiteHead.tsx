@@ -19,6 +19,7 @@ export function SiteHead({ tone }: { tone: Tone }) {
           <Link href="/#projects">{tx(ui.nav.projects)}</Link>
           <Link href="/#experience">{tx(ui.nav.experience)}</Link>
           <Link href="/#about">{tx(ui.nav.about)}</Link>
+          <Link href="/articles">{tx(ui.nav.articles)}</Link>
           <Link className="btn" href="/#contact">{tx(ui.nav.contact)}</Link>
         </nav>
         <div className="lang" role="group" aria-label={tx(ui.nav.language)}>

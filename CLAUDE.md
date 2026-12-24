@@ -48,6 +48,9 @@ The share images (`app/(site)/opengraph-image.png`, `public/share/<slug>.png` pe
 the same way: `node scripts/og.mjs`.
 Links to a project go through `components/site/ProjectLink.tsx`, which flies from the element marked `data-tile`
 to the icon marked `data-dive-target` (`dive.ts`, native View Transitions; without support or with reduced motion it is a plain link).
+**Articles (`/articles`)** are data in `config/articles.ts`: paragraphs with `code` and [links](), or blocks of code. Czech and English
+are written separately, not translated. Every fact in them needs a source (repository, history, Lukáš); never invent his experiences or opinions.
+
 Project pages go from a short lead and a demo down to `Deep`, the nerdy spec sheet at the bottom.
 
 **Terminal (`/terminal`):** a real little shell in `components/terminal/`. `shell.ts` is pure logic (parsing with pipes and `&&`,

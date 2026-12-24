@@ -182,6 +182,23 @@ button, input, textarea { font: inherit; color: inherit; }
 .topics input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .form [role='alert'], .form [role='status'] { font-weight: 600; }
 
+/* ─── Články ─────────────────────────────────────────────────────────────── */
+.posts { display: grid; gap: 40px; }
+.posts a { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: center; text-decoration: none; border-radius: 20px; }
+.posts .pic { display: block; height: 150px; border-radius: 20px; overflow: hidden; background: var(--bg); transition: translate .2s, box-shadow .2s; }
+.posts .pic svg { width: 100%; height: 100%; }
+.posts a:hover .pic, .posts a:focus-visible .pic { translate: 0 -4px; box-shadow: 0 8px 0 var(--ink); }
+.posts h2 { font-size: clamp(20px, 2vw, 26px); }
+.posts p { margin-top: 8px; max-width: 36em; }
+.when { color: var(--muted); }
+.band:not(.t-calm) > .in > .when { color: inherit; margin-top: 18px; font-weight: 600; }
+.prose { max-width: 720px; margin: auto; font-size: 18px; line-height: 1.65; }
+.prose > * + * { margin-top: 20px; }
+.prose p { text-wrap: pretty; }
+.prose .code { margin-block: 26px; }
+.prose p code { font: .88em var(--font-code); background: var(--paper); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere; }
+.prose a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
 /* ─── Podstránka projektu ────────────────────────────────────────────────── */
 .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px 56px; align-items: center; margin-top: 10px; }
 .top .art { border-radius: 20px; overflow: hidden; }
@@ -304,12 +321,11 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .head .in { gap: 0 16px; }
   .head nav { order: 3; width: 100%; justify-content: space-between; }
   .head nav { gap: 8px; }
+  .head nav a[href$='#about'] { display: none; } /* pět položek se vedle sebe nevejde, sekce je na úvodní stránce */
+  .posts a { grid-template-columns: 1fr; gap: 14px; }
   .head nav a { font-size: 16px; white-space: nowrap; }
   .head nav .btn { padding: 8px 13px; }
   .num { gap: 14px; } .num span { font-size: 14px; line-height: 1.3; display: block; }
-}
-@media (max-width: 360px) {
-  .head nav a[href$='#about'] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

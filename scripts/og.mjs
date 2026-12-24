@@ -1,6 +1,6 @@
 // Draws the share images from the home page: its font, colours, texts and illustrations.
 // The site gets app/(site)/opengraph-image.png, every project public/share/<slug>.png,
-// the terminal app/(terminal)/terminal/opengraph-image.png.
+// every article public/share/article-<slug>.png, the terminal app/(terminal)/terminal/opengraph-image.png.
 // Usage: node scripts/og.mjs [http://localhost:3000]   (the server must be running)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { withChrome } from './chrome.mjs';
@@ -66,6 +66,28 @@ async function drawProject(slug) {
   return slug;
 }
 
+/** One article: the colour and picture from the list, with its title. */
+async function drawArticle(slug) {
+  const post = document.querySelector(`.posts a[href$="/${slug}"]`);
+  const { backgroundColor, color } = getComputedStyle(post.querySelector('.pic'));
+  const svg = post.querySelector('svg');
+  document.body.innerHTML = `
+    <style>
+      .card { position: fixed; inset: 0; width: 1200px; height: 630px; overflow: hidden; }
+      .card > * { position: absolute; left: 64px; margin: 0; }
+      .card-site { top: 58px; font: 700 32px var(--font-display); }
+      .card > .card-art { left: auto; right: 0; top: 150px; width: 520px; height: 325px; overflow: visible; rotate: -6deg; }
+      .card-title { bottom: 60px; width: 590px; font: 700 60px/1.12 var(--font-display); letter-spacing: -.03em; }
+    </style>
+    <div class="card" style="background:${backgroundColor};color:${color}">
+      <p class="card-site">anarchangel.cz</p>
+      <svg class="card-art" viewBox="${svg.getAttribute('viewBox')}">${svg.innerHTML}</svg>
+      <p class="card-title">${post.querySelector('h2').textContent}</p>
+    </div>`;
+  await document.fonts.ready;
+  return slug;
+}
+
 /** The terminal as it is, only larger and with a command waiting. */
 async function drawTerminal() {
   const style = document.createElement('style');
@@ -96,12 +118,17 @@ await withChrome(async (openPage) => {
     console.log(`${file}: ${result.value}`);
   };
 
-  const page = await openPage(origin, 'en');
-  const { result } = await page('Runtime.evaluate', { expression: `[...document.querySelectorAll('.tiles a')].map((a) => a.pathname.split('/').pop())`, returnByValue: true });
+  const slugsOf = async (links, path = '') => {
+    const page = await openPage(origin + path, 'en');
+    const { result } = await page('Runtime.evaluate', { expression: `[...document.querySelectorAll('${links}')].map((a) => a.pathname.split('/').pop())`, returnByValue: true });
+    return result.value;
+  };
+  const [projects, articles] = await Promise.all([slugsOf('.tiles a'), slugsOf('.posts a', '/articles')]);
   mkdirSync(new URL('../public/share/', import.meta.url), { recursive: true });
   await Promise.all([
     shoot(`(${drawSite})()`, 'app/(site)/opengraph-image.png'),
     shoot(`(${drawTerminal})()`, 'app/(terminal)/terminal/opengraph-image.png', '/terminal'),
-    ...result.value.map((slug) => shoot(`(${drawProject})('${slug}')`, `public/share/${slug}.png`)),
+    ...projects.map((slug) => shoot(`(${drawProject})('${slug}')`, `public/share/${slug}.png`)),
+    ...articles.map((slug) => shoot(`(${drawArticle})('${slug}')`, `public/share/article-${slug}.png`, '/articles')),
   ]);
 });
