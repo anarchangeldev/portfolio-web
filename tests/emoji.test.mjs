@@ -13,7 +13,7 @@ const none = (found) => assert.deepEqual(found, []);
 
 test('is big, has the wanted ones, and every id and name once', () => {
   assert.ok(items.length > 1200, String(items.length));
-  for (const emoji of ['🍆', '🍑', '🔥', '😂', '❤', '👍', '🧠', '🆗', '💯']) assert.ok(all.includes(emoji), emoji);
+  for (const emoji of ['🍆', '🍑', '🔥', '😂', '❤', '👍', '🧠', '🆗', '💯', '👌', '🙅', '🙆']) assert.ok(all.includes(emoji), emoji);
   assert.equal(new Set(items.map(([emoji]) => emojiId(emoji))).size, items.length);
   for (const locale of [1, 2]) assert.equal(new Set(items.map((item) => item[locale])).size, items.length);
   none(items.filter(([, cs, en]) => !cs || !en));
@@ -33,13 +33,13 @@ test('has no letters, digits, flags, clocks, arrows, skin tones or signs', () =>
 });
 
 test('has none of the known look-alikes', () => {
-  const banned = '🅰🅱🆎🅾🅿🆑🆒🆓🆔🆕🆖🆘🆙🆚🈁🈂⭕❌❎➕➖➗✖🟰❗❓❕❔‼⁉ℹ™©®Ⓜ💲💱〽♾🔤🔡🔠🔢🔣🔞🏧🚾🚻📛🔰⛎♈♉♊♋♌♍♎♏♐♑♒♓☮✝☪🕉☸✡☯☦♀♂⚧⚕♻⚜🔱🏁🚩🎌🏴🏳⛳⌚⏰⏱⏲🕰⌛⏳🥇🥈🥉🎱🎰🃏🀄📅📆🗓🛑🚏🏪🏦🏨🏥🧭⌨📰🪧👌💤😴💵💴💶💷💰🤑🤬';
+  const banned = '🅰🅱🆎🅾🅿🆑🆒🆓🆔🆕🆖🆘🆙🆚🈁🈂⭕❌❎➕➖➗✖🟰❗❓❕❔‼⁉ℹ™©®Ⓜ💲💱〽♾🔤🔡🔠🔢🔣🔞🏧🚾🚻📛🔰⛎♈♉♊♋♌♍♎♏♐♑♒♓☮✝☪🕉☸✡☯☦♀♂⚧⚕♻⚜🔱🏁🚩🎌🏴🏳⛳⌚⏰⏱⏲🕰⌛⏳🥇🥈🥉🎱🎰🃏🀄📅📆🗓🛑🚏🏪🏦🏨🏥🧭⌨📰🪧💤😴💵💴💶💷💰🤑🤬';
   none([...banned].filter((emoji) => all.some((item) => item.split('\u200D')[0] === emoji)));
 });
 
 test('has no name that speaks of letters or signs', () => {
   const words = /\b(letters?|buttons?|signs?|flags?|clock|o’clock|watch|arrow|keycap|digit|number|numbers|symbol|mark|input|squared?|circled?|medium|latin|japanese “|ok|zzz|dollar|yen|euro|pound|currency|heavy|facing right|skin tone|plus|minus|multiply|bus stop|taxi|family|calendar|newspaper)\b/i;
   // only the words are there, not the thing
-  const allowed = ['🆗', '💌', '💘', '💋', '🤘', '🔉', '📫', '📪', '📬', '📭', '🏹'];
+  const allowed = ['🆗', '💌', '💘', '💋', '🤘', '🔉', '📫', '📪', '📬', '📭', '🏹', '👌', '🙆', '🙆‍♂️', '🙆‍♀️'];
   none(items.filter(([emoji, , en]) => words.test(en) && !allowed.includes(emoji)).map(([emoji, , en]) => `${emoji} ${en}`));
 });

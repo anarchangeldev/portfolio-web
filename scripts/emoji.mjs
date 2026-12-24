@@ -22,7 +22,7 @@ const groups = {
 // Symbols are out as a whole; hearts belong to smileys. So is everything that shows the time.
 const bannedSubgroups = ['time', 'keycap', 'alphanum', 'arrow'];
 const banned = new Set([
-  '💤', '😴', '🤬', '🤑', '❣', '💢', '👌', '🙅', '🙆', // inscriptions, punctuation, signs, and hands saying OK or X
+  '💤', '😴', '🤬', '🤑', '❣', '💢', // inscriptions, punctuation, signs
   '🧭', '🏥', '🏦', '🏨', '🏩', '🏪', '🏫', '🏣', '🏧', '🚏', '🛑', '🚕', '🚖', '🚑', '🚓', '🚔', // written on buildings, signs and cars
   '🎱', '🎰', '🃏', '🀄', '🥇', '🥈', '🥉', '🎫', '🎟', '♠', '♥', '♦', '♣', '⛳', // digits, letters, suits, a flag
   '⌨', '📀', '📼', '📟', '📰', '🗞', '📅', '📆', '🗓', '📇', '📧', '📤', '📥', '📩', '📲', '🛗', '🪪', '🪦', '🪧', '🧧', '⛑', // letters, digits, arrows, crosses
