@@ -6,12 +6,15 @@ import { projects, type Tone } from '@/config/site';
 import { Art } from './Art';
 import { Lines } from './CodeDeck';
 
-export const toneOf = ({ about }: ArticleHead): Tone => about === 'workflow' ? 'pink' : projects.find((p) => p.slug === about)?.tone ?? 'cyan';
+export const toneOf = ({ about }: ArticleHead): Tone => about === 'workflow' ? 'pink' : about === 'council' ? 'violet' : projects.find((p) => p.slug === about)?.tone ?? 'cyan';
 
 /** One session in the middle, the others around it. */
 const sessions = [[42, 34, 'mint'], [178, 30, 'cyan'], [190, 104, 'sun'], [36, 112, 'on-ink'], [112, 134, 'mint']] as const;
 
-/** The picture of the project; the Java style and the workflow have none, so they get their own. */
+/** Six chairs around the plan. */
+const seats = [[62, 32, 'sun'], [110, 20, 'mint'], [158, 32, 'cyan'], [62, 120, 'coral'], [110, 132, 'on-ink'], [158, 120, 'pink']] as const;
+
+/** The picture of the project; the Java style, the workflow and the council have none, so they get their own. */
 export function ArticleArt({ about }: Pick<ArticleHead, 'about'>) {
   if (about === 'workflow') {
     return (
@@ -20,6 +23,16 @@ export function ArticleArt({ about }: Pick<ArticleHead, 'about'>) {
         {sessions.map(([x, y, fill]) => <circle key={x} cx={x} cy={y} r="14" fill={`var(--${fill})`} stroke="var(--ink)" strokeWidth="5" />)}
         <circle cx="110" cy="72" r="28" fill="var(--ink)" />
         <circle cx="110" cy="72" r="10" fill="var(--sun)" />
+      </svg>
+    );
+  }
+  if (about === 'council') {
+    return (
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        {seats.map(([x, y, fill]) => <circle key={`${x} ${y}`} cx={x} cy={y} r="15" fill={`var(--${fill})`} stroke="var(--ink)" strokeWidth="5" />)}
+        <ellipse cx="110" cy="76" rx="58" ry="32" fill="var(--ink)" />
+        <rect x="94" y="62" width="32" height="28" rx="4" fill="var(--on-ink)" />
+        {[69, 76, 83].map((y) => <rect key={y} x="100" y={y - 1.5} width={y === 83 ? 12 : 20} height="3" rx="1.5" fill="var(--ink)" />)}
       </svg>
     );
   }
@@ -56,7 +69,7 @@ function Inline({ text }: { text: string }) {
 
 const layerTones: Tone[] = ['mint', 'cyan', 'sun'];
 
-/** Who decides what: each layer gets only what the one above could not take. */
+/** Who decides what. */
 function Layers({ layers }: { layers: Layer[] }) {
   return (
     <ol className="layers">
@@ -74,7 +87,36 @@ function BlockView({ block }: { block: Block }) {
   if (typeof block === 'string') return <p><Inline text={block} /></p>;
   if ('layers' in block) return <Layers layers={block.layers} />;
 
-  return <pre className="code"><Lines code={block.code} /></pre>;
+  if ('facts' in block) {
+    return (
+      <dl className="brief">
+        {block.facts.map(([label, text]) => <div key={label}><dt>{label}</dt><dd><Inline text={text} /></dd></div>)}
+      </dl>
+    );
+  }
+  if ('places' in block) {
+    return (
+      <dl className="places">
+        {block.places.map(([what, where]) => <div key={what}><dt>{what}</dt><dd>{where}</dd></div>)}
+      </dl>
+    );
+  }
+  if ('steps' in block) return <ol className="steps">{block.steps.map((text) => <li key={text}>{text}</li>)}</ol>;
+  if ('talk' in block) {
+    return (
+      <ol className="talk">
+        {block.talk.map(([who, text]) => <li key={text} className={who === block.talk[0][0] ? undefined : 'other'}><b>{who}</b>{text}</li>)}
+      </ol>
+    );
+  }
+
+  // both versions are in the page, the width of the screen picks one
+  return (
+    <>
+      <pre className={`code${block.narrow ? ' wide' : ''}`}><Lines code={block.code} /></pre>
+      {block.narrow && <pre className="code narrow"><Lines code={block.narrow} /></pre>}
+    </>
+  );
 }
 
 export function Prose({ blocks }: { blocks: Block[] }) {

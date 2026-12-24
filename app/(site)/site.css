@@ -200,10 +200,25 @@ button, input, textarea { font: inherit; color: inherit; }
 .prose a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .prose .layers { list-style: none; padding: 0; margin-block: 30px; display: grid; gap: 10px; }
 .layers li { background: var(--bg); border-radius: 16px; padding: 16px 20px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 16px; line-height: 1.45; }
-.layers li:nth-child(2) { margin-inline: 6%; }
-.layers li:nth-child(3) { margin-inline: 12%; }
 .layers strong { font: 700 20px/1.35 var(--font-display); }
 .layers b { display: block; }
+.prose .code.narrow { display: none; }
+.prose :is(.brief, .places, .steps, .talk) { margin-block: 30px; line-height: 1.45; }
+.brief, .places { background: var(--paper); border-radius: 18px; padding: 6px 22px; }
+.brief div, .places div { padding: 13px 0; }
+.brief div + div, .places div + div { border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.brief div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; }
+.brief dt { font-weight: 700; }
+.brief code { font: .9em var(--font-code); overflow-wrap: anywhere; }
+.places div { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.places dd { flex: none; background: var(--night); color: var(--on-ink); border-radius: 9px; padding: 5px 11px; font: 600 15px/1.3 var(--font-code); }
+.steps { list-style: none; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: center; }
+.steps li::before { content: counter(step); display: grid; place-items: center; height: 38px; border-radius: 50%; background: var(--night); color: var(--sun); font: 700 18px/1 var(--font-display); }
+.talk { list-style: none; padding: 0; display: grid; gap: 10px; }
+.talk li { justify-self: start; max-width: 82%; background: var(--cyan); color: var(--ink); border-radius: 18px 18px 18px 4px; padding: 12px 18px; }
+.talk .other { justify-self: end; background: var(--sun); border-radius: 18px 18px 4px 18px; }
+.talk b { display: block; font: 600 14px/1.6 var(--font-code); }
 
 /* ─── Podstránka projektu ────────────────────────────────────────────────── */
 .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px 56px; align-items: center; margin-top: 10px; }
@@ -330,8 +345,14 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .head nav a[href$='#about'] { display: none; } /* pět položek se vedle sebe nevejde, sekce je na úvodní stránce */
   .posts a { grid-template-columns: 1fr; gap: 14px; }
   .layers li { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
-  .layers li:nth-child(2) { margin-inline: 3%; }
-  .layers li:nth-child(3) { margin-inline: 6%; }
+  .brief div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .places { padding-inline: 18px; } .places div { gap: 12px; }
+  .talk li { max-width: 92%; }
+  /* 44 znaků na řádek se vejde i s písmem SF Mono, které je z nich nejširší */
+  .prose .code { margin-inline: -12px; padding: 14px 12px; border-radius: 14px; font-size: min(14px, calc((100vw - 38px) / 27.4)); }
+  .prose .ln { white-space: pre; text-indent: 0; padding-left: calc(var(--i) * .5ch); }
+  .prose .code.wide { display: none; }
+  .prose .code.narrow { display: block; }
   .head nav a { font-size: 16px; white-space: nowrap; }
   .head nav .btn { padding: 8px 13px; }
   .num { gap: 14px; } .num span { font-size: 14px; line-height: 1.3; display: block; }
