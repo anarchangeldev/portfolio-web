@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ArticleHead } from '@/config/articles';
 import { ui } from '@/config/site';
 import { ArticleArt, toneOf, When } from './ArticleParts';
-import { useAllStats } from './articleStats';
+import { useAllViews } from './articleStats';
 import { Band } from './blocks';
 import { Views } from './Reactions';
 import { SiteHead } from './SiteHead';
@@ -11,7 +11,7 @@ import { useText } from './useText';
 
 export function ArticleList({ articles }: { articles: ArticleHead[] }) {
   const tx = useText();
-  const stats = useAllStats();
+  const views = useAllViews();
 
   return (
     <>
@@ -33,7 +33,7 @@ export function ArticleList({ articles }: { articles: ArticleHead[] }) {
                   <div>
                     <h2>{tx(article.title)}</h2>
                     <p>{tx(article.lead)}</p>
-                    <p className="when"><When date={article.date} /><Views count={stats?.[article.slug]?.views} /></p>
+                    <p className="when"><When date={article.date} /><Views count={views?.[article.slug]} /></p>
                   </div>
                 </Link>
               </li>

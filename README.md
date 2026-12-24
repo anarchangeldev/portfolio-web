@@ -39,7 +39,10 @@ Open [localhost:3000](http://localhost:3000). Two optional variables go to `.env
 Views and reactions of articles are kept in memory during development. The deployed site keeps them in Redis
 behind the REST interface that Upstash uses, hosted anywhere: `KV_REST_API_URL` is its address and `KV_REST_API_TOKEN`
 its token. Without them the counters stay hidden.
-`npm test` checks that part and needs Node.js 22.18 or newer.
+`npm test` checks that part and needs Node.js 22.18 or newer; the scripts for Redis are tested only where `lua` is installed.
+
+The emoji and their names in `config/emoji.json` come from [Unicode](https://www.unicode.org) under
+[its licence](config/emoji.LICENSE.txt); `node scripts/emoji.mjs` makes the file again.
 
 ## Where things are
 

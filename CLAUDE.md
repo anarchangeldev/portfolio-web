@@ -25,7 +25,7 @@ Two root layouts: the site (`app/(site)/`) and the terminal (`app/(terminal)/`, 
 npm run dev      # dev server at localhost:3000
 npm run build    # production build (requires Node 20+)
 npm run lint     # ESLint
-npm test         # counters of articles (Node 22.18+)
+npm test         # counters of articles and the emoji (Node 22.18+)
 ```
 
 Node.js 20+ required.
@@ -56,8 +56,10 @@ Project pages go from a short lead and a demo down to `Deep`, the nerdy spec she
 
 Views and reactions: `lib/articleStats.ts` (store and both handlers of `/api/articles`, tests in `tests/`), read in the browser by
 `components/site/articleStats.ts`, so the pages stay static. Without a store the counters stay hidden. Production and previews share
-one Redis under different key prefixes. A production build uses memory only with `ARTICLE_STATS=memory`. Slugs and the ids in
-`reactions` (`config/site.ts`) are names of counters: renaming one starts it from zero.
+one Redis under different key prefixes. A production build uses memory only with `ARTICLE_STATS=memory`. Limits (kinds per article,
+reactions per visitor) are checked inside Lua scripts, so two writes at once can't pass them. Slugs are names of counters.
+Reactions come from `config/emoji.json`, made by `node scripts/emoji.mjs` from Unicode data and loaded only when `EmojiPicker` opens.
+Nothing that could spell a word may get in (letters, digits, signs, flags, clocks, arrows; only 🆗 and 💯 are allowed by name); `tests/emoji.test.mjs` watches that.
 
 **Terminal (`/terminal`):** a real little shell in `components/terminal/`. `shell.ts` is pure logic (parsing with pipes and `&&`,
 commands, completion; `execute(text, state)` returns lines plus an effect), `files.ts` builds the file system from the same

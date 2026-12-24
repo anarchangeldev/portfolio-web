@@ -124,17 +124,15 @@ export const siteHistory: [when: Text, title: Text, text: Text][] = [
   [{ cs: 'O pár dní později', en: 'A few days later' }, { cs: 'Terminál podruhé', en: 'The terminal, take two' }, { cs: 'Tentokrát opravdový, i s trezorem na tři hádanky.', en: 'A real one this time, with a vault behind three puzzles.' }],
 ];
 
-/**
- * Under every article, always in this order. Only pictures: no letters, digits, flags or anything that looks like them,
- * so nobody can spell a word. The ids are the names of the counters, so they must not change.
- */
-export const reactions: { id: string; emoji: string; label: Text }[] = [
-  { id: 'fire', emoji: '🔥', label: { cs: 'Oheň', en: 'Fire' } },
-  { id: 'laugh', emoji: '😂', label: { cs: 'Smích', en: 'Laughing' } },
-  { id: 'brain', emoji: '🧠', label: { cs: 'Mozek', en: 'Brain' } },
-  { id: 'handshake', emoji: '🤝', label: { cs: 'Podání ruky', en: 'Handshake' } },
-  { id: 'eggplant', emoji: '🍆', label: { cs: 'Lilek', en: 'Eggplant' } },
-  { id: 'peach', emoji: '🍑', label: { cs: 'Broskev', en: 'Peach' } },
+/** Categories of config/emoji.json, in the same order. */
+export const emojiCategories: { id: string; emoji: string; label: Text }[] = [
+  { id: 'smileys', emoji: '😀', label: { cs: 'Smajlíci a srdce', en: 'Smileys and hearts' } },
+  { id: 'people', emoji: '👋', label: { cs: 'Lidé a ruce', en: 'People and hands' } },
+  { id: 'nature', emoji: '🐻', label: { cs: 'Zvířata a příroda', en: 'Animals and nature' } },
+  { id: 'food', emoji: '🍔', label: { cs: 'Jídlo a pití', en: 'Food and drink' } },
+  { id: 'travel', emoji: '🚀', label: { cs: 'Cesty a místa', en: 'Travel and places' } },
+  { id: 'activities', emoji: '⚽', label: { cs: 'Zábava a sport', en: 'Fun and sport' } },
+  { id: 'objects', emoji: '💡', label: { cs: 'Věci', en: 'Things' } },
 ];
 
 /** Texts of the site, grouped by where they appear. */
@@ -155,8 +153,18 @@ export const ui = {
     next: { cs: 'Další článek', en: 'Next article' },
     project: { cs: 'O projektu', en: 'About the project' },
     style: { cs: 'Můj styl v Javě', en: 'How I write Java' },
-    reactions: { cs: 'Jak to sedlo?', en: 'How was it?' },
+    reactions: { cs: 'Reakce', en: 'Reactions' },
+    react: { cs: 'Přidat reakci', en: 'Add a reaction' },
     notSaved: { cs: 'Neuložilo se to. Zkus to za chvíli.', en: 'That didn’t save. Try again in a bit.' },
+    full: { cs: 'Další druh už se sem nevejde. Přidej se k některé z těch, co tu jsou.', en: 'No room for another kind. Join one that’s already here.' },
+    enough: { cs: 'Víc reakcí ti sem už nevezmu.', en: 'That’s all the reactions I’ll take from you here.' },
+    search: { cs: 'Hledat emoji', en: 'Search emoji' },
+    found: { cs: 'Nalezeno', en: 'Found' },
+    notFound: { cs: 'Tohle tu není.', en: 'Nothing like that here.' },
+    recent: { cs: 'Nedávné', en: 'Recent' },
+    categories: { cs: 'Kategorie', en: 'Categories' },
+    notLoaded: { cs: 'Emoji se nenačetly. Zkus to znovu.', en: 'The emoji didn’t load. Try again.' },
+    close: { cs: 'Zavřít', en: 'Close' },
   },
   hero: {
     title: { cs: 'Ahoj, jsem Lukáš. Stavím si vlastní nástroje.', en: 'Hi, I’m Lukáš. I build my own tools.' },
