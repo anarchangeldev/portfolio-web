@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/content';
-import { projects, slugs, type Slug } from '@/config/site';
+import { isDraft, projects, slugs, type Slug } from '@/config/site';
 import { ProjectPage } from '@/components/site/ProjectPage';
 import { fetchReleases, type Releases } from '@/lib/releases';
 
@@ -13,8 +13,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/projects/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug)!;
-  const description = project.lead.en;
   const url = `/projects/${slug}`;
+  if (isDraft(project)) return { title: project.name, alternates: { canonical: url }, robots: { index: false } };
+  const description = project.lead.en;
   // drawn by scripts/og.mjs
   const image = { url: `/share/${slug}.png`, width: 1200, height: 630, alt: `${project.name}. ${project.blurb.en}` };
   return {

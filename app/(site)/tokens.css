@@ -16,6 +16,19 @@
   --violet: #b68cff;
   --coral: #ff8f6b;
 
+  /* HashHeater má vlastní barvy ze své ikony, v každé paletě stejné */
+  --heat: #120d0b;
+  --heat-lit: #4a1f0c;
+  --ash: #f4e9e1;
+  --ash-muted: #b3a195;
+  --ember: #ff7a2f;
+  --glow: #ffb347;
+  --fire: #ff5a1f;
+  --fire-deep: #c2300a;
+  --spark: #fff6d5;
+  --spark-deep: #ffd36b;
+  --tape: #ffcc1f;
+
   /* klidné plochy a text */
   --ink: #0d1017;
   --paper: #fff6e3;

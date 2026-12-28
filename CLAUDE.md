@@ -42,7 +42,10 @@ All user-facing data lives in **`config/content.ts`**. Do not hardcode content i
 `lib/translations.ts`). Skills have no percentages on purpose: Lukáš finds them meaningless.
 
 **Main site (`/`):** texts and the project list live in `config/site.ts`, components in `components/site/`,
-styles in `app/(site)/`. `/about` and `/projects` redirect to the sections of the home page. The CV is the page `/cv`; after changing its
+styles in `app/(site)/`. `/about` redirects to the section of the home page.
+`/projects` lists everything by `categories`, including `listed` entries without a page (dl). Its looks share one markup and differ only in CSS
+under `html[data-projects]`, restored before paint by a script in the layout (`lib/projectViews.ts`).
+Texts Lukáš hasn't approved yet live only in `config/drafts.ts`; a project there is a draft (`isDraft`): noindex, no sitemap, no share image. The CV is the page `/cv`; after changing its
 content run `node scripts/cv.mjs` against a running server to regenerate the PDFs in `public/media/`.
 It has three designs (`cvDesigns` in `config/site.ts`, first = default, others at `/cv?design=<id>`) over one markup in
 `CvPage.tsx`; a design is only CSS, `--u` is one millimetre of the A4 sheet. `cvFile()` gives the PDF of a design and language.

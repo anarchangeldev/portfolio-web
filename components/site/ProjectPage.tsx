@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
 import { siteConfig } from '@/config/content';
 import { projects, ui, type Slug, type Text, siteHistory } from '@/config/site';
+import { hashheaterSections } from '@/config/drafts';
 import type { Releases } from '@/lib/releases';
 import { Art } from './Art';
 import { land } from './dive';
@@ -19,6 +20,7 @@ import { Tree } from './demos/Tree';
 import { Voice } from './demos/Voice';
 import { Years } from './demos/Years';
 import { News } from './News';
+import { Tapes } from './Tapes';
 import { useText } from './useText';
 
 export function ProjectPage({ slug, releases }: { slug: Slug; releases: Releases }) {
@@ -33,9 +35,10 @@ export function ProjectPage({ slug, releases }: { slug: Slug; releases: Releases
     <>
       <SiteHead tone={project.tone} />
       <main id="obsah">
+        {project.isUnderConstruction && <Tapes />}
         <section className={`band t-${project.tone}`} style={{ paddingTop: 12 }}>
           <div className="in">
-            <Link className="link" href="/#projects">{tx(ui.back)}</Link>
+            <Link className="link" href="/projects">{tx(ui.back)}</Link>
             <div className="top">
               <div>
                 <h1>{project.name}</h1>
@@ -50,7 +53,7 @@ export function ProjectPage({ slug, releases }: { slug: Slug; releases: Releases
         <Body releases={releases} />
         <nav className={`band next t-${next.tone}`}>
           <div className="in">
-            <Link className="link" href="/#projects">{tx(ui.back)}</Link>
+            <Link className="link" href="/projects">{tx(ui.back)}</Link>
             <Link className="link" href="/#contact">{tx(ui.contact.title)}</Link>
             <Link className="link" href={`/projects/${next.slug}`}>{tx(ui.next)}: {next.name}</Link>
           </div>
@@ -739,12 +742,27 @@ function Portfolio({ releases }: { releases: Releases }) {
   );
 }
 
+function HashHeater({ releases }: { releases: Releases }) {
+  const tx = useText();
+  return (
+    <>
+      <Band tone="heat">
+        <div className="cols short">
+          {hashheaterSections.map(([title, text]) => <div key={title.en}><h2>{tx(title)}</h2><p>{tx(text)}</p></div>)}
+        </div>
+      </Band>
+      <News tone="heat" releases={releases} />
+    </>
+  );
+}
+
 const bodies: Record<Slug, (props: { releases: Releases }) => ReactNode> = {
   tabule: Tabule,
   jarvis: Jarvis,
   avitus: Avitus,
   tokward: Tokward,
   sidequest: Sidequest,
+  hashheater: HashHeater,
   server: Server,
   portfolio: Portfolio,
 };

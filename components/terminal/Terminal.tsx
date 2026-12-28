@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from 'react';
 import { siteConfig } from '@/config/content';
-import { ui, projects, type Text } from '@/config/site';
+import { ui, projects, type Text, type Tone } from '@/config/site';
 import { sendMessage } from '@/lib/contact';
 import { defaultTheme, themes, type ThemeName } from '@/lib/themes';
 import { useLocale } from '@/components/LocaleProvider';
@@ -273,13 +273,16 @@ function Output({ lines, onRun }: { lines: Line[]; onRun: (command: string) => v
   );
 }
 
+/** Dark tones would get lost on the dark screen, so they take a lighter neighbour. */
+const onDark: Partial<Record<Tone, string>> = { ink: 'night', heat: 'heat-lit' };
+
 function Piece({ span, onRun }: { span: Span; onRun: (command: string) => void }) {
   const { text, color, run, href, art } = span;
   if (art) {
     const project = projects.find((p) => p.slug === art)!;
     return (
       <button type="button" className="art" onClick={() => onRun(run!)} aria-label={project.name}>
-        <span style={{ background: `var(--${project.tone === 'ink' ? 'night' : project.tone})` }}><Art slug={art} /></span>
+        <span style={{ background: `var(--${onDark[project.tone] ?? project.tone})` }}><Art slug={art} /></span>
         {text && <small>{text}</small>}
       </button>
     );

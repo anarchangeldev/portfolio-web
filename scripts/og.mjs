@@ -9,10 +9,10 @@ const origin = process.argv[2] ?? 'http://localhost:3000';
 
 /** Runs in the page: replaces it with the 1200 × 630 card of the site. */
 async function drawSite() {
-  // Jarvis and the tree are the strongest pictures, so they get the middle of the card
-  const order = ['server', 'tabule', 'jarvis', 'avitus', 'tokward', 'sidequest', 'portfolio', 'server'];
+  // eight places, one for each project; Jarvis and the tree are the strongest pictures, so they get the middle of the card
+  const order = ['server', 'tabule', 'jarvis', 'avitus', 'tokward', 'sidequest', 'portfolio', 'hashheater'];
   const tile = (slug) => {
-    const source = document.querySelector(`.moon[href$="/${slug}"] .tile`);
+    const source = document.querySelector(`.moon[href$="/${slug}"] .tile`) ?? document.querySelector(`.tiles a[href$="/${slug}"] .pic`);
     const color = getComputedStyle(source).backgroundColor;
     return `<div class="card-tile" style="background:${color}">${source.innerHTML}</div>`;
   };
@@ -123,7 +123,8 @@ await withChrome(async (openPage) => {
     const { result } = await page('Runtime.evaluate', { expression: `[...document.querySelectorAll('${links}')].map((a) => a.pathname.split('/').pop())`, returnByValue: true });
     return result.value;
   };
-  const [projects, articles] = await Promise.all([slugsOf('.tiles a'), slugsOf('.posts a', '/articles')]);
+  // a project whose texts still wait for approval has no share image yet
+  const [projects, articles] = await Promise.all([slugsOf('.tiles a:not([data-draft])'), slugsOf('.posts a', '/articles')]);
   mkdirSync(new URL('../public/share/', import.meta.url), { recursive: true });
   await Promise.all([
     shoot(`(${drawSite})()`, 'app/(site)/opengraph-image.png'),

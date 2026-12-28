@@ -1,10 +1,37 @@
-import type { ReactNode } from 'react';
-import type { Slug } from '@/config/site';
+import { useId, type ReactNode } from 'react';
+import type { Listed, Slug } from '@/config/site';
 
 const WAVE = [18, 40, 72, 110, 64, 132, 88, 150, 96, 126, 58, 104, 70, 36, 20];
 
+/** Icon of HashHeater without its background. The page shows it more than once, so the gradients need their own ids. */
+function Flame() {
+  const id = useId();
+  const gradient = (name: string, from: string, to: string) => (
+    <linearGradient id={id + name} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stopColor={`var(--${from})`} />
+      <stop offset="1" stopColor={`var(--${to})`} />
+    </linearGradient>
+  );
+  return (
+    <g transform="translate(72 8) scale(.172)">
+      <defs>
+        {gradient('outer', 'fire', 'fire-deep')}
+        {gradient('mid', 'glow', 'ember')}
+        {gradient('core', 'spark', 'spark-deep')}
+      </defs>
+      <path fill={`url(#${id}outer)`} d="M512 140c40 120 190 200 230 360 36 146-60 330-230 330S246 646 282 500c22-90 90-140 110-220 50 60 60 120 50 170 70-70 90-190 70-310z" />
+      <path fill={`url(#${id}mid)`} d="M512 380c30 80 130 130 150 240 20 104-48 196-150 196s-170-92-150-196c14-70 66-100 80-150 30 40 36 80 30 112 46-50 60-130 40-202z" />
+      <path fill={`url(#${id}core)`} d="M512 580c20 50 80 80 86 140 6 56-36 96-86 96s-92-40-86-96c6-50 40-70 50-100 16 22 20 44 18 62 26-30 30-70 18-102z" />
+      <g fill="var(--glow)" opacity=".9">
+        <rect x="352" y="860" width="320" height="22" rx="11" />
+        <rect x="392" y="896" width="240" height="18" rx="9" opacity=".6" />
+      </g>
+    </g>
+  );
+}
+
 /** Illustrations on a 320 × 200 canvas; the background comes from the parent's tone. */
-const art: Record<Slug, ReactNode> = {
+const art: Record<Listed['id'], ReactNode> = {
   tabule: (
     <>
       <rect x="20" y="14" width="280" height="172" rx="20" fill="var(--ink)" />
@@ -63,6 +90,7 @@ const art: Record<Slug, ReactNode> = {
       <rect x="140" y="60" width="54" height="30" rx="6" fill="var(--sun)" transform="rotate(-8 167 75)" />
     </>
   ),
+  hashheater: <Flame />,
   server: (
     <>
       <g fill="var(--ink)">
@@ -87,12 +115,20 @@ const art: Record<Slug, ReactNode> = {
       <rect x="84" y="136" width="78" height="9" rx="4.5" fill="var(--on-ink-muted)" />
     </>
   ),
+  dl: (
+    <>
+      <rect x="52" y="30" width="216" height="140" rx="18" fill="var(--ink)" />
+      <path d="M160 50v46m-20-18l20 20 20-20" stroke="var(--sun)" strokeWidth="10" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="76" y="126" width="168" height="18" rx="9" fill="var(--night-rule)" />
+      <rect x="76" y="126" width="112" height="18" rx="9" fill="var(--mint)" />
+    </>
+  ),
 };
 
 /** Where the narrow picture starts inside the wide one; dive.ts lines the two up. */
-const iconX: Partial<Record<Slug, number>> = { tabule: 236, portfolio: -24 };
+const iconX: Partial<Record<Slug, number>> = { tabule: 236 };
 
-/** Wide variants (640 × 200) for the two double tiles. */
+/** Wide variants (640 × 200) for the double tile. */
 const wide: Partial<Record<Slug, ReactNode>> = {
   tabule: (
     <>
@@ -115,29 +151,19 @@ const wide: Partial<Record<Slug, ReactNode>> = {
       </g>
     </>
   ),
-  portfolio: (
-    <>
-      <g transform={`translate(${iconX.portfolio})`}>{art.portfolio}</g>
-      <path d="M262 100h64m-20-18l20 18-20 18" stroke="var(--ink)" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="356" y="34" width="196" height="132" rx="14" fill="var(--sun)" />
-      <circle cx="502" cy="86" r="28" fill="var(--pink)" />
-      <rect x="376" y="62" width="82" height="16" rx="8" fill="var(--ink)" />
-      <rect x="376" y="88" width="58" height="16" rx="8" fill="var(--ink)" />
-      <rect x="376" y="126" width="156" height="22" rx="8" fill="var(--cyan)" />
-    </>
-  ),
 };
 
-export function Art({ slug, isWide, className }: { slug: Slug; isWide?: boolean; className?: string }) {
+export function Art({ slug, isWide, className }: { slug: Listed['id']; isWide?: boolean; className?: string }) {
   return (
     <svg
       viewBox={isWide ? '0 0 640 200' : '0 0 320 200'}
-      preserveAspectRatio={isWide ? 'xMidYMid meet' : 'xMidYMid slice'}
+      // a low tile may cut the trunk of the tree, never its top
+      preserveAspectRatio={isWide ? 'xMidYMid meet' : slug === 'avitus' ? 'xMidYMin slice' : 'xMidYMid slice'}
       className={className}
-      data-icon-x={isWide ? iconX[slug] : undefined}
+      data-icon-x={isWide ? iconX[slug as Slug] : undefined}
       aria-hidden="true"
     >
-      {isWide ? wide[slug] : art[slug]}
+      {isWide ? wide[slug as Slug] : art[slug]}
     </svg>
   );
 }

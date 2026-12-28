@@ -12,6 +12,7 @@ const sources: Partial<Record<Slug, Source>> = {
   avitus: { repo: 'avitus' },
   tokward: { repo: 'tokward' },
   sidequest: { repo: 'sidequest', isPrivate: true },
+  hashheater: { repo: 'hashheater' },
   portfolio: { repo: 'portfolio-web' },
 };
 

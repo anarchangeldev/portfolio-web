@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { siteConfig } from '@/config/content';
-import { projects, ui } from '@/config/site';
+import { orbit, projects, ui } from '@/config/site';
 import { Art } from './Art';
 import { ProjectLink } from './ProjectLink';
 import { useCalm, useText } from './useText';
@@ -10,8 +10,9 @@ import { useCalm, useText } from './useText';
 const STEP_MS = 3400;
 const current = siteConfig.experience.find((job) => job.main)!;
 const before = siteConfig.experience.filter((job) => !job.main).map((job) => job.name).join(', ');
-const spots = projects.map((p, i) => {
-  const angle = -Math.PI / 2 + (i * 2 * Math.PI) / projects.length;
+const spots = orbit.map((slug, i) => {
+  const p = projects.find((project) => project.slug === slug)!;
+  const angle = -Math.PI / 2 + (i * 2 * Math.PI) / orbit.length;
   // rounded so the server and the browser print the same numbers
   const at = (v: number) => Math.round(v * 100) / 100;
   return { ...p, x: at(50 + 39 * Math.cos(angle)), y: at(50 + 39 * Math.sin(angle)) };
@@ -42,12 +43,12 @@ export function HeroOrbit() {
           <p className="lead">{tx(ui.hero.lead)}</p>
           <p className="cred"><a href="#experience">{current.role}, {current.name}</a> <span>{tx(ui.hero.before)} {before}</span></p>
           <p className="cred try">
-            <span>{tx(ui.hero.tryIt)}</span> {projects.filter((p) => p.repo).map((p, i) => (
+            <span>{tx(ui.hero.tryIt)}</span> {projects.filter((p) => p.repo && !p.isUnderConstruction).map((p, i) => (
               <Fragment key={p.slug}>{i > 0 && <span>&nbsp;{tx(ui.hero.and)}&nbsp;</span>}<Link href={`/projects/${p.slug}`}>{p.name}</Link></Fragment>
             ))}
           </p>
           <div className="say">
-            <p><b>{speaker.name}</b><span lang={speaker.slug === 'jarvis' ? 'en' : undefined}>{tx(speaker.says)}</span></p>
+            <p><b>{speaker.name}</b><span>{tx(speaker.says)}</span></p>
           </div>
           <div className="row">
             <a className="btn" href="#projects">{tx(ui.hero.projects)}</a>

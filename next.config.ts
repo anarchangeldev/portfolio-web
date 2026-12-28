@@ -16,11 +16,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
   },
-  // Addresses of the old terminal site, now sections of the home page
+  // Addresses of the old terminal site, now elsewhere
   async redirects() {
     return [
       { source: '/about', destination: '/#about', permanent: false },
-      { source: '/projects', destination: '/#projects', permanent: false },
       { source: '/projects/:old(rodokmen|matrikar)', destination: '/projects/avitus', permanent: true },
       { source: '/terminal/:page(about|projects)', destination: '/terminal', permanent: false },
     ];

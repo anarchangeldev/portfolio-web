@@ -1,11 +1,14 @@
 // Content of the site. Shared facts (name, bio, experience, skills, socials)
 // still come from config/content.ts and lib/translations.ts — only new texts live here.
 import type { Locale } from '@/lib/locales';
+import type { ProjectView } from '@/lib/projectViews';
+import { drafts } from './drafts';
 
 export type Text = Record<Locale, string>;
-export type Tone = 'sun' | 'pink' | 'cyan' | 'mint' | 'violet' | 'coral' | 'ink';
+export type Tone = 'sun' | 'pink' | 'cyan' | 'mint' | 'violet' | 'coral' | 'ink' | 'heat';
 
-export const slugs = ['tabule', 'jarvis', 'avitus', 'tokward', 'sidequest', 'server', 'portfolio'] as const;
+/** The order of the home page, the terminal and the links to the next project. */
+export const slugs = ['tabule', 'avitus', 'tokward', 'sidequest', 'hashheater', 'server', 'portfolio', 'jarvis'] as const;
 export type Slug = (typeof slugs)[number];
 
 export interface Project {
@@ -21,6 +24,8 @@ export interface Project {
   says: Text;
   /** name of the public repository on GitHub */
   repo?: string;
+  /** gets a label, and tapes across its page */
+  isUnderConstruction?: true;
 }
 
 export const projects: Project[] = [
@@ -38,18 +43,6 @@ export const projects: Project[] = [
       en: 'I work on several things at once. The board tells me which one needs me.',
     },
     says: { cs: 'Dvě věci čekají na rozhodnutí.', en: 'Two things need a decision.' },
-  },
-  {
-    slug: 'jarvis',
-    name: 'Jarvis',
-    stack: 'Python, MLX, Kokoro TTS',
-    tone: 'ink',
-    blurb: { cs: 'Hlas pro Clauda. Lokální AI model s vlastní povahou.', en: 'A voice for Claude. A local AI model with a character.' },
-    lead: {
-      cs: 'Claude dostal hlas. Lokální AI model, vlastní pravidla a povaha suchého komorníka.',
-      en: 'Claude got a voice. A local AI model, house rules and the manners of a dry butler.',
-    },
-    says: { cs: 'Deployment complete, sir.', en: 'Deployment complete, sir.' },
   },
   {
     slug: 'avitus',
@@ -90,6 +83,15 @@ export const projects: Project[] = [
     says: { cs: 'Další na řadě: zalít kytky.', en: 'Next up: water the plants.' },
   },
   {
+    slug: 'hashheater',
+    name: 'HashHeater',
+    stack: 'Rust, Tauri, Svelte',
+    tone: 'heat',
+    ...drafts.hashheater,
+    repo: 'hashheater',
+    isUnderConstruction: true,
+  },
+  {
     slug: 'server',
     name: 'Server',
     stack: 'NixOS, systemd, nginx',
@@ -113,6 +115,46 @@ export const projects: Project[] = [
     },
     says: { cs: 'Zkus zmáčknout ~', en: 'Try pressing ~' },
   },
+  {
+    slug: 'jarvis',
+    name: 'Jarvis',
+    stack: 'Python, MLX, Kokoro TTS',
+    tone: 'ink',
+    blurb: { cs: 'Hlas pro Clauda. Lokální AI model s vlastní povahou.', en: 'A voice for Claude. A local AI model with a character.' },
+    lead: {
+      cs: 'Claude dostal hlas. Lokální AI model, vlastní pravidla a povaha suchého komorníka.',
+      en: 'Claude got a voice. A local AI model, house rules and the manners of a dry butler.',
+    },
+    says: { cs: 'Deployment complete, sir.', en: 'Deployment complete, sir.' },
+  },
+];
+
+/** Its texts still wait for approval, so search engines must not see the page. */
+export const isDraft = ({ slug }: Pick<Project, 'slug'>) => slug in drafts;
+
+/** Who circles the orchestrator at the top of the home page. */
+export const orbit: Slug[] = ['tabule', 'hashheater', 'avitus', 'tokward', 'sidequest', 'server', 'portfolio'];
+
+/** An entry in the list of all projects. Without a page of its own it has `href` and leads straight out. */
+export type Listed = Pick<Project, 'name' | 'stack' | 'tone' | 'blurb' | 'isUnderConstruction'> & ({ id: Slug; href?: undefined } | { id: 'dl'; href: string });
+
+export const listed: Listed[] = [
+  ...projects.map((p) => ({ ...p, id: p.slug, href: undefined })),
+  {
+    id: 'dl',
+    name: 'dl',
+    stack: 'Rust',
+    tone: 'mint',
+    ...drafts.dl,
+    href: 'https://github.com/anarchangeldev/cc-progress-widget',
+  },
+];
+
+/** Groups on the page with all projects; each project belongs to exactly one. */
+export const categories: { name: Text; tone: Tone; ids: Listed['id'][] }[] = [
+  { name: { cs: 'Aplikace a nástroje', en: 'Apps and tools' }, tone: 'coral', ids: ['avitus', 'tokward', 'sidequest', 'hashheater'] },
+  { name: { cs: 'Claude Code', en: 'Claude Code' }, tone: 'violet', ids: ['tabule', 'jarvis', 'dl'] },
+  { name: { cs: 'Web a server', en: 'Web and server' }, tone: 'cyan', ids: ['portfolio', 'server'] },
 ];
 
 /** How this site changed: the portfolio page, and `git log` in the terminal */
@@ -179,6 +221,17 @@ export const ui = {
     contact: { cs: 'Napiš mi', en: 'Get in touch' },
   },
   projects: { cs: 'Co stavím', en: 'What I build' },
+  /** the page with all projects */
+  all: {
+    lead: { cs: 'Věci, které stavím. Některé používám každý den, jiné se teprve rodí.', en: 'The things I build. Some I use every day, others are only just taking shape.' },
+    view: { cs: 'Zobrazení', en: 'View' },
+    views: { bands: { cs: 'Barevné pásy', en: 'Colour bands' }, list: { cs: 'Seznam', en: 'List' } } satisfies Record<ProjectView, Text>,
+  },
+  wip: { cs: 'Ve výstavbě', en: 'Under construction' },
+  tapes: {
+    note: { cs: 'Tahle stránka je ve výstavbě.', en: 'This page is under construction.' },
+    peel: [{ cs: 'Odlepit první pásku', en: 'Peel off the first tape' }, { cs: 'Odlepit druhou pásku', en: 'Peel off the second tape' }] as Text[],
+  },
   news: {
     title: { cs: 'Co je nového', en: 'What’s new' },
     more: { cs: 'Zobrazit víc', en: 'Show more' },

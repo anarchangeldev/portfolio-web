@@ -66,11 +66,13 @@ function iconIn(tile: Element): Box {
   const svg = [...tile.querySelectorAll('svg')].find((s) => s.getBoundingClientRect().width > 0)!;
   const box = svg.getBoundingClientRect();
   const { width: viewWidth, height: viewHeight } = svg.viewBox.baseVal;
-  const fit = svg.preserveAspectRatio.baseVal.meetOrSlice === SVGPreserveAspectRatio.SVG_MEETORSLICE_SLICE ? Math.max : Math.min;
+  const { align, meetOrSlice } = svg.preserveAspectRatio.baseVal;
+  const fit = meetOrSlice === SVGPreserveAspectRatio.SVG_MEETORSLICE_SLICE ? Math.max : Math.min;
+  const isAtTop = align === SVGPreserveAspectRatio.SVG_PRESERVEASPECTRATIO_XMIDYMIN;
   const scale = fit(box.width / viewWidth, box.height / viewHeight);
   return {
     x: box.x + (box.width - viewWidth * scale) / 2 + Number(svg.dataset.iconX ?? 0) * scale,
-    y: box.y + (box.height - viewHeight * scale) / 2,
+    y: box.y + (isAtTop ? 0 : (box.height - viewHeight * scale) / 2),
     width: ICON_WIDTH * scale,
     height: ICON_HEIGHT * scale,
   };

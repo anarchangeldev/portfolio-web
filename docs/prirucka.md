@@ -40,9 +40,15 @@ Než se sáhne na kód, Lukáš si odpoví. Claude si odpovědi nevymýšlí.
    - `says`: co projekt „řekne“ na úvodu a v terminálu, klidně vtip
    - `stack`: technologie oddělené čárkou a mezerou, terminál z nich skládá příkaz `skills`
 
+   Zařaď ho i do jedné skupiny v `categories`, jinak nebude na `/projects`. Rozdělaný projekt dostane
+   `isUnderConstruction`: štítek „Ve výstavbě“ a pásky přes stránku.
+   Texty, které Lukáš ještě neschválil, patří do `config/drafts.ts`. Dokud tam projekt je, jeho stránka je `noindex`,
+   chybí v mapě webu a nemá sdílecí obrázek. Na ostrý web s nimi nechoď. Po schválení je přesuň do `config/site.ts`.
+
    Slug je adresa stránky. Když se později změní, patří do `next.config.ts` přesměrování.
 2. **Odkaz na kód.** `repo` vyplň, jen když je repozitář veřejný. Tím se projekt objeví i na úvodu ve „Vyzkoušej si“.
-3. **Barva** `tone` tamtéž. Barev je sedm a všechny už někdo má. Osmý projekt si buď jednu půjčí, nebo přibude nová
+3. **Barva** `tone` tamtéž. Základních barev je sedm a všechny už někdo má, HashHeater má osmou vlastní (`heat`).
+   Další projekt si buď jednu půjčí, nebo přibude nová
    v `app/(site)/tokens.css`, v obou paletách a s čitelným tmavým textem.
    Kartičky ve `Flow`, `Steps` a `Plans` jsou bílá, růžová, tyrkysová a zelená. Na stejně barevném pásu kartička
    zmizí, takže u projektu v těchhle barvách dej pod kartičky pás `dark`.
@@ -51,13 +57,13 @@ Než se sáhne na kód, Lukáš si odpoví. Claude si odpovědi nevymýšlí.
    přejmenuj ji a zapiš do `bodies`. Co patří do které sekce, je v komentářích šablony.
 6. **Ukázka.** Často stačí hotový `Flow` (čtyři kroky, víc případů). Vlastní patří do `components/site/demos/`.
    Musí fungovat na klik i z klávesnice a dávat smysl bez animací.
-7. **Dlaždice na úvodu.** Mřížka má na počítači tři sloupce a na mobilu dva. Dvojité dlaždice jsou v `wide`
-   v `Art.tsx`. Po přidání projektu se podívej, jestli v ní nezůstala díra, a případně jednu dlaždici rozšiř nebo zúž.
-   Osm projektů vyjde na počítači, když bude dvojitá jen Tabule. Poslední dlaždice se na mobilu nikdy neroztahuje.
+7. **Dlaždice na úvodu.** Mřížka má na počítači tři sloupce a na mobilu dva. Dvojitá je jen Tabule (`wide` v `Art.tsx`),
+   na mobilu je i ona jednoduchá. Osm projektů tak vyjde bez díry v obou. Po přidání dalšího se podívej, jestli nějaká
+   nezůstala. V kroužku nahoře na úvodu je sedm projektů, seznam je `orbit` v `config/site.ts`.
 8. **Terminál.** Složka s projektem vznikne sama. Příkaz se jménem projektu přidej do seznamu na konci `commands`
    v `components/terminal/shell.ts`.
-9. **Sdílecí obrázky.** V `scripts/og.mjs` přidej slug do `order` (karta celého webu). Míst je osm a `server` je tam
-   dvakrát jen jako výplň, nový projekt tedy nahradí jeden z nich. Pak se spuštěným webem pusť `node scripts/og.mjs`.
+9. **Sdílecí obrázky.** V `scripts/og.mjs` přidej slug do `order` (karta celého webu). Míst je osm a všechna
+   jsou obsazená, devátý projekt tedy potřebuje větší mřížku. Pak se spuštěným webem pusť `node scripts/og.mjs`.
    Překreslí všechny, takže ty, kterých se změna netýká, vrať přes `git checkout`.
    Nový obrázek si vždycky otevři: skript občas vyfotí úvod místo projektu a neohlásí to. Pak ho pusť znovu.
 10. **Životopis.** Jestli tam projekt patří, rozhoduje Lukáš. Seznam je `shown` v `components/site/CvPage.tsx`, pak
@@ -76,6 +82,7 @@ Než se sáhne na kód, Lukáš si odpoví. Claude si odpovědi nevymýšlí.
 
 - **`/`** je pro každého, kdo přijde poprvé: náboráře, kolegu i zvědavce. Má poznat, co Lukáš staví, a otevřít projekt,
   nebo napsat.
+- **`/projects`** je pro toho, kdo chce vidět všechno, i věci bez vlastní stránky. Vybrat si a otevřít.
 - **`/projects/<slug>`** je pro toho, koho projekt zaujal. Má si něco vyzkoušet, dočíst se podrobnosti a jít na další
   projekt, případně na kód.
 - **`/services`** je pro toho, kdo dělá něco pořád dokola ručně a chce na to nástroj. Má poznat, jestli mu Lukáš může
@@ -84,15 +91,15 @@ Než se sáhne na kód, Lukáš si odpoví. Claude si odpovědi nevymýšlí.
 - **`/style`** je pro vývojáře, které zajímá, jak se Claude naučil psát jako Lukáš. Proklikat osm pravidel.
 - **`/cv`** je pro náboráře. Přečíst, nebo stáhnout PDF.
 - **`/terminal`** je pro hravé. Prozkoumat, otevřít trezor, napsat.
-- **`/about`** a **`/projects`** jen přesměrují na sekce úvodu, aby fungovaly staré odkazy.
+- **`/about`** jen přesměruje na sekci úvodu, aby fungoval starý odkaz.
 
 
 ## 3. Úvod
 
 Skládá ho `app/(site)/page.tsx`. Sekce shora:
 
-1. **Představení**: kdo to je, co dělá, projekty kolem dokola. Každý projekt chvíli „mluví“.
-2. **Co stavím**: dlaždice projektů.
+1. **Představení**: kdo to je, co dělá, sedm projektů kolem dokola (Jarvis tu není). Každý projekt chvíli „mluví“.
+2. **Co stavím**: dlaždice projektů a tlačítko na `/projects`. Číslo v něm se počítá z dat.
 3. **O mně**, na vlastním barevném pásu.
 4. **Zkušenosti** a odkaz na životopis.
 5. **S čím můžu pomoct**: krátká verze nabídky, tři oblasti po jednom řádku a odkaz na `/services`.
@@ -106,8 +113,9 @@ Proč takhle:
 - „O mně“ je hned pod projekty a má vlastní barvu, aby dole nezapadlo.
 - Zbytek stránky je schválně klidný, bez barevných pásů. Barvu vrátí až kontakt na konci.
 - Proč jdou klidné sekce za sebou právě takhle, důvod neznáme.
-- Proč mají projekty právě tohle pořadí, důvod neznáme.
-- Menu jde ve stejném pořadí jako stránka: Projekty, O mně, Zkušenosti, Články, Napiš mi. Na mobilu v něm „O mně“ chybí,
+- Pořadí projektů schválil Lukáš 28. 12. 2026 podle náčrtu. Proč je právě takové, důvod neznáme.
+- Menu jde ve stejném pořadí jako stránka: Projekty, O mně, Zkušenosti, Články, Napiš mi. Projekty vedou na `/projects`,
+  na dlaždice na úvodu vede tlačítko „Prohlédnout projekty“. Na mobilu v něm „O mně“ chybí,
   protože se pět položek vedle sebe nevejde. Sekce na stránce je.
 
 
@@ -168,6 +176,14 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
 - Jiné: plány mají navíc Hotovo a Teď, protože projekt je rozdělaný. Repozitář je soukromý,
   tak na něj nic neodkazuje. Texty releasů jsou na webu veřejné i tak.
 
+### HashHeater
+
+- Pořadí: Přímotop, který umí počítat, Co už umí, Co přijde (vedle sebe), Co je nového. Texty čekají na schválení
+  (`config/drafts.ts`). „Co přijde“ je plán, musí zůstat v budoucím čase.
+- Ukázka: žádná, místo ní je vtip s páskami. Dvě pásky přiletí a přelepí obrazovku do X, kliknutím se odlepí.
+- Jiné: má vlastní tmavé barvy podle své ikony. Pásky nikdy nesmí překážet: odkazy pod nimi fungují, z klávesnice jdou
+  odlepit taky a bez animací tam prostě jsou. Z Lukášovy skutečné aplikace sem nepatří nic: hodnoty, názvy počítačů ani snímky.
+
 ### Server
 
 - Pořadí: Rozbij ho. Klidně., Jedno nasazení, Služba dostane jen to, co potřebuje, Proč NixOS, Až na dno.
@@ -184,6 +200,11 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
 
 ## 5. Ostatní stránky
 
+- **Všechny projekty** (`/projects`) skládá `components/site/ProjectsPage.tsx` ze skupin `categories` v `config/site.ts`.
+  - Má dvě zobrazení, barevné pásy (výchozí) a seznam. HTML je stejné, liší se jen CSS. Volba zůstane v prohlížeči.
+  - Projekt bez vlastní stránky (dnes jen dl) je v `listed` a vede rovnou na GitHub. V terminálu ani v životopisu není.
+  - Další zobrazení: položka v `lib/projectViews.ts`, popisek v `ui.all.views` a pravidla v `site.css`.
+  - Z GitHubu se tu nic nenačítá, seznam je psaný ručně.
 - **Služby** (`/services`) skládá `components/site/ServicesPage.tsx`, texty jsou v `ui.services` v `config/site.ts`.
   Vede na ně krátká verze na úvodu a patička, v horním menu nejsou.
   - Pořadí: Děláš něco pořád dokola ručně?, Třeba tohle, S čím můžu pomoct (dole část pro vývojáře), Jak to probíhá,

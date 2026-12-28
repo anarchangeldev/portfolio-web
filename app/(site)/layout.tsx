@@ -7,6 +7,7 @@ import { VercelToolbar } from '@vercel/toolbar/next';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { SiteFoot } from '@/components/site/SiteFoot';
 import { siteConfig } from '@/config/content';
+import { restoreView } from '@/lib/projectViews';
 
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], variable: '--font-figtree', display: 'swap' });
 const unbounded = Unbounded({ subsets: ['latin', 'latin-ext'], variable: '--font-unbounded', display: 'swap' });
@@ -35,6 +36,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning className={`${figtree.variable} ${unbounded.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: restoreView }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
         <LocaleProvider>
           {children}

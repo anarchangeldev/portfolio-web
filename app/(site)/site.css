@@ -34,6 +34,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .t-mint { --bg: var(--mint); } .t-violet { --bg: var(--violet); } .t-coral { --bg: var(--coral); }
 .t-paper { --bg: var(--paper); } .t-calm { --bg: var(--calm); }
 .t-ink { --bg: var(--ink); color: var(--on-ink); }
+.t-heat { --bg: var(--heat); --muted: var(--ash-muted); --rule: var(--heat-lit); color: var(--ash); }
 .lead { font-size: clamp(18px, 1.6vw, 20px); margin-top: 18px; max-width: 27em; text-wrap: pretty; }
 .note { font-size: 14px; margin-top: 24px; color: var(--muted); }
 .dark .note, .t-ink .note { color: var(--on-ink-muted); }
@@ -46,6 +47,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .btn.light { background: var(--calm); color: var(--ink); }
 .btn.sun { background: var(--sun); color: var(--ink); }
 .head.t-ink .btn { background: var(--on-ink); color: var(--ink); }
+.t-heat .btn { background: var(--ember); color: var(--heat); }
+.head.t-heat .btn { background: var(--ash); }
+.t-heat .news b { color: inherit; }
+.t-heat .line-btn { background: none; color: inherit; box-shadow: inset 0 0 0 2px; }
 .btn:disabled { opacity: .5; cursor: default; }
 .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
@@ -58,7 +63,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .head nav { display: flex; gap: 22px; }
 .head nav a { font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .head nav .btn { padding: 8px 18px; min-height: 44px; border-radius: 12px; }
-.head nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.head nav a:hover, .head nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .lang { display: flex; margin-right: -12px; }
 .lang button { min-width: 44px; min-height: 44px; border: 0; background: none; font-weight: 600; cursor: pointer; border-radius: 12px; }
 .lang button[aria-pressed='true'] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
@@ -102,13 +107,53 @@ button, input, textarea { font: inherit; color: inherit; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; margin-top: 36px; }
 .tiles li.wide { grid-column: span 2; }
 .tiles a { text-decoration: none; display: block; border-radius: 20px; }
-.tiles .pic { display: block; border-radius: 20px; overflow: hidden; margin-bottom: 16px; height: clamp(200px, 19vw, 250px); background: var(--bg); transition: translate .2s, box-shadow .2s; }
+.tiles .pic { display: block; border-radius: 20px; overflow: hidden; margin-bottom: 16px; height: clamp(150px, 14.25vw, 188px); background: var(--bg); transition: translate .2s, box-shadow .2s; }
 .tiles .pic svg { width: 100%; height: 100%; }
 .tiles a:hover .pic, .tiles a:focus-visible .pic { translate: 0 -6px; box-shadow: 0 8px 0 var(--ink); }
+.tiles .title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.wip { background: var(--sun); color: var(--ink); border-radius: 9px; padding: 2px 10px; font-weight: 600; font-size: 14px; white-space: nowrap; margin-block: -3px; }
 .tiles p { margin-top: 5px; max-width: 34em; }
 .tiles .stack { color: var(--muted); font-size: 15px; }
 .top .stack { margin-top: 14px; font-weight: 600; }
 .top .code-link { margin-top: 20px; }
+
+/* ─── Všechny projekty ───────────────────────────────────────────────────────
+   Jedno HTML, zobrazení je jen CSS podle html[data-projects] (lib/projectViews.ts).
+   Bez atributu platí výchozí pásy. */
+.all > .band:first-child { padding-block: clamp(28px, 3vw, 48px) 34px; }
+.all > .band:first-child .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; }
+.switch { display: flex; gap: 4px; padding: 4px; border: 2px solid var(--ink); border-radius: 16px; }
+.switch button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 11px; background: none; font-weight: 600; cursor: pointer; }
+.switch button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+html:not([data-projects='list']) .switch [value='bands'], [data-projects='list'] .switch [value='list'] { background: var(--ink); color: var(--on-ink); }
+.group { padding-block: clamp(32px, 3.6vw, 46px); }
+.group h2 { font-size: clamp(24px, 2.6vw, 34px); }
+.group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.group li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.group a { display: grid; grid-template-columns: 132px minmax(0, 1fr); height: 100%; min-height: 124px; border-radius: 20px; overflow: hidden; background: var(--calm); color: var(--ink); text-decoration: none; transition: translate .2s, box-shadow .2s; }
+.group a:hover, .group a:focus-visible { translate: 0 -4px; box-shadow: 0 7px 0 var(--ink); }
+.group .pic { display: block; position: relative; overflow: hidden; background: var(--bg); }
+.group .pic svg { position: absolute; width: 100%; height: 100%; }
+.group .txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-content: center; padding: 16px 18px 16px 20px; }
+.group p { grid-column: 1 / -1; margin-top: 3px; line-height: 1.45; }
+.group .stack, .group .go { color: var(--muted); font-size: 15px; }
+.group .go { font-weight: 600; white-space: nowrap; }
+.group .wip, .group .go { align-self: center; }
+
+[data-projects='list'] .group { --bg: var(--paper); padding-block: 0; }
+[data-projects='list'] .group .in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 20px 48px; padding-block: 34px; border-top: 2px solid var(--ink); }
+[data-projects='list'] .group:last-child { padding-bottom: 40px; }
+[data-projects='list'] .group h2 { font-size: clamp(21px, 2vw, 25px); }
+[data-projects='list'] .group ul { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+[data-projects='list'] .group li { padding-block: 14px; border-top: 1px solid var(--rule); }
+[data-projects='list'] .group li:first-child { padding-top: 0; border: 0; }
+[data-projects='list'] .group a { grid-template-columns: 104px minmax(0, 1fr); gap: 22px; align-items: center; min-height: 0; overflow: visible; background: none; }
+[data-projects='list'] .group a:is(:hover, :focus-visible) { translate: 0; box-shadow: none; }
+[data-projects='list'] .group a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+[data-projects='list'] .group .pic { height: 70px; border-radius: 16px; }
+[data-projects='list'] .group .txt { padding: 0; }
+[data-projects='list'] .group p { grid-column: 1; }
+[data-projects='list'] .group :is(.go, .wip) { grid-area: 1 / 2 / 4; }
 
 /* ─── Klidná část ────────────────────────────────────────────────────────── */
 .calm { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px 80px; }
@@ -284,8 +329,38 @@ button, input, textarea { font: inherit; color: inherit; }
 .top .art svg { width: 100%; }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .cols p { margin-top: 8px; }
+.cols.short h2 { font-size: clamp(20px, 2vw, 25px); }
 .checks { list-style: disc; padding-left: 1.1em; margin-top: 12px; display: grid; gap: 8px; }
 .measure { max-width: 44em; }
+/* HashHeater: záře za plamenem a místo pro pásky */
+.t-heat:has(> .in > .top) { background-image: radial-gradient(circle at 74% 40%, var(--heat-lit), var(--heat) 58%); min-height: min(720px, 84svh); }
+.t-heat:has(> .in > .top) .top { margin-top: clamp(16px, 5vh, 60px); }
+/* Pásky přes obrazovku. Myš ani prst nechytají, klikání řeší components/site/Tapes.tsx.
+   Úhel se řídí tvarem okna, aby i na telefonu vyšlo X. */
+.tapes { position: fixed; inset: 0; z-index: 30; overflow: clip; pointer-events: none; }
+.tape {
+  --angle: clamp(27deg, atan2(100vh, 100vw) * .8, 52deg); --side: -1; --stripes: repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--tape) 14px 28px);
+  position: absolute; left: 50%; top: 50%; width: 170vmax; height: clamp(56px, 6vw, 78px); margin: calc(clamp(56px, 6vw, 78px) / -2) 0 0 -85vmax; padding: 0;
+  display: flex; align-items: center; justify-content: center; border: 0; overflow: hidden; pointer-events: none; rotate: var(--angle);
+  background: var(--stripes) 0 0 / 100% 20% no-repeat, var(--stripes) 0 100% / 100% 20% no-repeat, var(--tape); color: var(--ink);
+  font: 800 clamp(19px, 2.1vw, 27px)/1 var(--font-display); letter-spacing: .03em; white-space: nowrap; box-shadow: 0 12px 26px rgb(0 0 0 / .5);
+  animation: stick .75s .5s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.tape:nth-child(2) { --side: 1; --angle: clamp(-52deg, atan2(100vh, 100vw) * -.8, -27deg); animation-delay: .85s; }
+.tape.falling { animation: peel .95s cubic-bezier(.5, 0, .9, .6) forwards; }
+.tape:focus-visible { outline: 4px solid var(--calm); outline-offset: -4px; }
+.solid .tape.stuck { pointer-events: auto; }
+.on-tape, .on-tape * { cursor: pointer; }
+.diving .tape { animation-play-state: paused; }
+.head:has(.skip:focus) { z-index: 40; }
+@keyframes stick {
+  from { transform: translateX(calc(var(--side) * 110%)); }
+  70% { transform: translateX(0) scale(1.06); }
+}
+@keyframes peel {
+  22% { translate: 0 -14px; rotate: calc(var(--angle) - var(--side) * 4deg); }
+  to { translate: 0 calc(100vh + 60vw); rotate: calc(var(--angle) - var(--side) * 14deg); }
+}
 /* Služby */
 .problems li { font-size: 20px; line-height: 1.4; font-weight: 600; padding-top: 16px; border-top: 3px solid var(--ink); }
 .cols .proof, .developers .proof { color: var(--muted); font-size: 16px; }
@@ -329,7 +404,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .quotes blockquote { margin: 8px 0 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
 .next .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 .next { padding-block: 24px; }
-.next.t-ink { border-bottom: 2px solid var(--night-rule); }
+.next.t-ink, .next.t-heat { border-bottom: 2px solid var(--night-rule); }
 .code { overflow-x: auto; background: var(--night); color: var(--on-ink); border-radius: 18px; padding: 22px; font: 15px/1.65 var(--font-code); }
 .code b { color: var(--sun); font-weight: 400; } .code i { color: var(--mint); font-style: normal; }
 
@@ -403,9 +478,9 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .top .art { max-width: 440px; }
   .orbit { max-width: 460px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
-  .tiles .pic { height: 34vw; }
-  .tiles li.wide .pic { height: 48vw; }
-  .tiles li.wide:last-child { grid-column: span 1; } .tiles li.wide:last-child .pic { height: 34vw; }
+  .tiles .pic { height: 25.5vw; }
+  .tiles li.wide { grid-column: auto; } /* osm dlaždic vyjde do dvou sloupců bez díry */
+  .group ul, [data-projects='list'] .group .in { grid-template-columns: minmax(0, 1fr); }
   .tiles p { font-size: 16px; line-height: 1.4; }
   h3 { font-size: 17px; }
   .shots .b, .shots .c { grid-column: span 12; }
@@ -436,6 +511,16 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .head nav { order: 3; width: 100%; justify-content: space-between; }
   .head nav { gap: 8px; }
   .head nav a[href$='#about'] { display: none; } /* pět položek se vedle sebe nevejde, sekce je na úvodní stránce */
+  .group a { grid-template-columns: 96px minmax(0, 1fr); }
+  .group .txt { padding: 14px 14px 14px 16px; }
+  /* karta je tu vyšší než obrázek široký; bez tohohle by se kresba ořízla ze stran */
+  .group .pic svg { height: 108px; inset: 0; margin-block: auto; }
+  .group .pic svg[preserveAspectRatio^='xMidYMin'] { margin-bottom: 0; } /* kmen stromu dosáhne dolů */
+  [data-projects='list'] .group a { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: start; }
+  [data-projects='list'] .group .pic { height: 60px; }
+  [data-projects='list'] .group .pic svg { height: 100%; }
+  [data-projects='list'] .group p { grid-column: 1 / -1; }
+  .group :is(.go, .wip), [data-projects='list'] .group :is(.go, .wip) { grid-area: auto; order: 1; justify-self: start; margin-block: 8px 0; }
   .posts a { grid-template-columns: 1fr; gap: 14px; }
   .layers li { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
   .brief div { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -462,11 +547,11 @@ html.diving { scroll-behavior: auto; }
 .diving::view-transition-group(dive-icon) { overflow: clip; }
 .diving::view-transition-group(dive-icon), .diving::view-transition-new(root) { opacity: 0; }
 
-/* Široké dlaždice mají dvě verze ilustrace; ta poslední je na mobilu zpátky úzká. */
+/* Široká dlaždice má dvě verze ilustrace, na mobilu je zpátky úzká. */
 .tiles .narrow-art { display: none; }
 @media (max-width: 800px) {
-  .tiles li:last-child .narrow-art { display: block; }
-  .tiles li:last-child .wide-art { display: none; }
+  .tiles .narrow-art { display: block; }
+  .tiles .wide-art { display: none; }
 }
 
 /* ─── Životopis: stránka i předloha pro PDF (scripts/cv.mjs) ───────────────
@@ -580,7 +665,7 @@ html.diving { scroll-behavior: auto; }
 @page cv { size: A4; margin: 0; }
 @media print {
   body { background: #fff; }
-  .head, .foot, .cv-bar { display: none; }
+  .head, .foot, .cv-bar, .tapes { display: none; }
   .cv-band { background: none; padding: 0; }
   .cv { page: cv; --u: 1mm; width: 210mm; max-width: none; min-height: 297mm; margin: 0; border-radius: 0; font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
