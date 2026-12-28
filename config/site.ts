@@ -58,8 +58,8 @@ export const projects: Project[] = [
     tone: 'mint',
     blurb: { cs: 'Hledá předky v matrikách. Každý musí mít svůj důkaz.', en: 'Finds ancestors in parish registers. Each one needs evidence.' },
     lead: {
-      cs: 'Ty vyprávíš, Claude hledá ve starých matrikách. Každý údaj jde dohledat až k zápisu v knize.',
-      en: 'You tell the story, Claude searches old Czech parish registers. Every fact can be traced back to an entry in a book.',
+      cs: 'Ty vyprávíš, Claude hledá ve starých matrikách. U každého údaje je vidět, odkud je a jak moc se mu dá věřit.',
+      en: 'You tell the story, Claude searches old Czech parish registers. Every fact shows where it came from and how far you can trust it.',
     },
     says: { cs: 'Tohle čtení je nejisté. Dávám otazník.', en: 'Not sure about this reading. Marking it with a “?”.' },
     repo: 'avitus',

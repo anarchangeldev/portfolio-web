@@ -16,6 +16,7 @@ import { Personas } from './demos/Personas';
 import { Themes } from './demos/Themes';
 import { Tree } from './demos/Tree';
 import { Voice } from './demos/Voice';
+import { Years } from './demos/Years';
 import { useText } from './useText';
 
 export function ProjectPage({ slug }: { slug: Slug }) {
@@ -347,6 +348,67 @@ It was you.`}
 
 const avitus = projects.find((p) => p.slug === 'avitus')!;
 
+const evidenceHeads: Text[] = [
+  { cs: 'Zápis', en: 'Record' },
+  { cs: 'Zmínka', en: 'Mention' },
+  { cs: 'Ztotožnění', en: 'Identification' },
+  { cs: 'Osoba', en: 'Person' },
+];
+const evidence = (label: Text, texts: Text[], stop?: number): FlowCase => ({ label, steps: texts.map((text, i) => ({ head: evidenceHeads[i], text, stop: i === stop })) });
+
+const evidenceCases: FlowCase[] = [
+  evidence({ cs: 'Jak to funguje', en: 'How it works' }, [
+    { cs: 'Co stojí v matrice, doslova', en: 'What the register says, word for word' },
+    { cs: 'Člověk tak, jak ho píše ten jeden zápis', en: 'A person as that one record describes them' },
+    { cs: 'Kdo to asi je, s jistotou a důvodem', en: 'Who it probably is, with a certainty and a reason' },
+    { cs: 'Závěr složený z důkazů', en: 'A conclusion built from evidence' },
+  ]),
+  evidence({ cs: 'Dva Josefové', en: 'Two Josefs' }, [
+    { cs: '1838: žení se Josef Novák, syn Václava, z č. 12', en: '1838: Josef Novák gets married, son of Václav, from house 12' },
+    { cs: 'Ženich Josef. Jenže ve vsi se křtili dva, 1812 a 1814.', en: 'Josef the groom. But the village baptised two, in 1812 and 1814.' },
+    { cs: 'Ten z 1814, sedí otec i dům. Druhý zamítnut, jeho otec je Matěj.', en: 'The 1814 one, father and house match. The other is ruled out, his father is Matěj.' },
+    { cs: 'Josef Novák, pokřtěný 1814, ženatý 1838', en: 'Josef Novák, baptised 1814, married 1838' },
+  ]),
+  evidence({ cs: 'A pak se najde úmrtí', en: 'And then a burial turns up' }, [
+    { cs: 'Josef z roku 1814 zemřel jako dítě. Přepis svatby zůstává beze změny.', en: 'The Josef from 1814 died as a child. The wedding transcript stays as it was.' },
+    { cs: 'Ženich Josef pořád existuje. Jen se zase neví, kdo to byl.', en: 'Josef the groom still exists. We just don’t know who he was again.' },
+    { cs: 'Vzato zpět. Mrtví se nežení.', en: 'Taken back. Dead people don’t get married.' },
+    { cs: 'Zatím nikdo, hledá se dál', en: 'Nobody yet, the search goes on' },
+  ], 2),
+];
+
+/** Who makes sure of what. Keep the three groups apart: only the first one is enforced by the code. */
+const practice: { title: Text; items: Text[] }[] = [
+  {
+    title: { cs: 'Tohle kód nepustí', en: 'The code refuses' },
+    items: [
+      { cs: 'Tvrzení nebo rodič bez jediného dokladu', en: 'A claim or a parent without a single piece of evidence' },
+      { cs: 'Ztotožnění bez důvodu', en: 'An identification without a reason' },
+      { cs: 'Jednu zmínku přijatou u dvou různých lidí', en: 'One mention accepted for two different people' },
+      { cs: '„Nestalo se“ opřené o hledání, které nikdo poctivě nedokončil', en: '“It never happened” based on a search nobody properly finished' },
+      { cs: 'Člověka, který je svým vlastním předkem', en: 'Anyone who is their own ancestor' },
+    ],
+  },
+  {
+    title: { cs: 'Tady jen upozorní', en: 'Here it only warns' },
+    items: [
+      { cs: '„Doložené“, co stojí jen na informaci z druhé ruky', en: '“Proven” that rests only on second-hand information' },
+      { cs: 'Rozpor, který nikdo nerozhodl', en: 'A conflict nobody has settled' },
+      { cs: 'Rodiče, co zemřel před narozením dítěte', en: 'A parent who died before the child was born' },
+      { cs: 'Závěr z úvahy, která už neplatí', en: 'A conclusion from reasoning that no longer holds' },
+    ],
+  },
+  {
+    title: { cs: 'Tohle je na lidech a na Claudovi', en: 'This is up to people and Claude' },
+    items: [
+      { cs: 'Doložené je jen to, co Claude sám přečetl na snímku', en: 'Only what Claude has read in the image itself counts as proven' },
+      { cs: 'Tatáž osoba až podle dvou nezávislých znaků', en: 'Same person only after two independent details match' },
+      { cs: 'Příjmení přesně tak, jak ho píše kniha', en: 'Surnames exactly as the book spells them' },
+      { cs: 'Originál má přednost před opisem', en: 'The original goes before a copy' },
+    ],
+  },
+];
+
 function Avitus() {
   return (
     <>
@@ -354,30 +416,33 @@ function Avitus() {
         <H2 cs="Zkus pátrat" en="Try the search" />
         <Tree />
       </Band>
-      <Facts
-        title={{ cs: 'Zajímavosti', en: 'Fun facts' }}
-        items={[
-          [{ cs: 'Jméno je z latiny', en: 'The name is Latin' }, { cs: 'Avitus znamená „po předcích, zděděný“. Dřív se jmenoval Matrikář.', en: 'Avitus means “ancestral, inherited”. It used to be called Matrikář.' }],
-          [{ cs: 'Umí přiznat, že neví', en: 'It can say “I don’t know”' }, { cs: 'Nejisté čtení má otazník. Dva různé roky narození nechá vedle sebe.', en: 'An uncertain reading gets a question mark. Two different birth years stay side by side.' }],
-          [{ cs: 'Pamatuje si i neúspěchy', en: 'It remembers the misses' }, { cs: 'Zapíše i to, kde nic nenašel. Stejnou knihu tak nečte dvakrát.', en: 'It notes where it found nothing, so it never reads the same book twice.' }],
-          [{ cs: 'Má vestavěnou brzdu', en: 'It has a built-in brake' }, { cs: 'Mezi dotazy na archiv čeká. Když ho archiv odmítne, sám se zastaví.', en: 'It waits between requests to an archive. When the archive refuses, it stops on its own.' }],
-          [{ cs: 'Návod zhubnul', en: 'The guide lost weight' }, { cs: 'Claude dřív dostával 26 kB pokynů, dnes 7. Zbytek převzaly příkazy.', en: 'Claude used to get 26 kB of instructions, now it gets 7. Commands took over the rest.' }],
-          [{ cs: 'Přes 6 tisíc testů', en: 'Over 6,000 tests' }, { cs: 'Chyba v rodokmenu se dědí. Lepší ji chytit hned.', en: 'A mistake in a family tree gets inherited. Better to catch it early.' }],
-        ]}
-      />
       <Band tone="dark">
         <H2 cs="Co říká kniha a co si myslíme my" en="What the book says and what we conclude" />
-        <p className="lead"><T cs="Pramen a závěr jsou v modelu zvlášť. Když se úsudek ukáže jako špatný, zruší se jen on a přepis zůstane." en="The model keeps sources and conclusions apart. If a judgement turns out wrong, only the judgement goes and the transcript stays." /></p>
-        <Steps items={[
-          [{ cs: 'Zápis', en: 'Record' }, { cs: 'Co stojí v matrice, doslova', en: 'What the register says, word for word' }],
-          [{ cs: 'Persona', en: 'Persona' }, { cs: 'Člověk tak, jak ho píše ten zápis', en: 'A person as that one record describes them' }],
-          [{ cs: 'Ztotožnění', en: 'Identification' }, { cs: 'Kdo to je, s jistotou a důvodem', en: 'Who it is, with a certainty and a reason' }],
-          [{ cs: 'Osoba', en: 'Person' }, { cs: 'Závěr složený z důkazů', en: 'A conclusion built from evidence' }],
-        ]} />
+        <p className="lead"><T cs="Ve vsi žili dva Josefové Novákové. Který se oženil? Přepis z knihy a náš závěr jsou uložené zvlášť, takže když se spleteme, zahodí se jen závěr." en="A village had two men called Josef Novák. Which one got married? The transcript and our conclusion are stored apart, so if we get it wrong, only the conclusion goes." /></p>
+        <Flow cases={evidenceCases} />
+        <p className="note"><T cs="Vesnice i Josefové jsou vymyšlení." en="The village and both Josefs are made up." /></p>
+      </Band>
+      <Band tone="paper">
+        <H2 cs="Kdo hlídá, aby si nevymýšlel" en="Who keeps it honest" />
+        <p className="lead"><T cs="Vymyslet si předka je snadné. Něco proto hlídá kód, na něco jen upozorní a zbytek je na poctivosti." en="Making up an ancestor is easy. So the code enforces some rules, warns about others, and the rest comes down to honest work." /></p>
+        <div className="cols gap">
+          {practice.map(({ title, items }) => (
+            <div key={title.en}>
+              <h3><T {...title} /></h3>
+              <ul className="checks">{items.map((item) => <li key={item.en}><T {...item} /></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <p className="gap measure"><T cs="V praxi má důvod každé ztotožnění a skoro každý zápis má přepis i snímek. Pravidla nejsou z mojí hlavy. Oddělení zápisu, zmínky a závěru vychází z modelů GENTECH a GEDCOM X, hodnocení pramenů z knihy Evidence Explained od Elizabeth Shown Mills a postup z Genealogical Proof Standard." en="In practice every identification has a reason, and almost every record has both a transcript and an image. I didn’t come up with the rules. Keeping record, mention and conclusion apart is based on the GENTECH and GEDCOM X models, the rating of sources on Evidence Explained by Elizabeth Shown Mills, and the process on the Genealogical Proof Standard." /></p>
+      </Band>
+      <Band tone="calm">
+        <H2 cs="„Nenašel jsem“ se taky počítá" en="“Not found” counts too" />
+        <p className="lead"><T cs="Hledá se křest Anny Novákové, někdy mezi lety 1850 a 1860. Zatím nic. Znamená to, že tam není?" en="We’re looking for the baptism of Anna Nováková, some time between 1850 and 1860. Nothing so far. Does that mean it isn’t there?" /></p>
+        <Years />
       </Band>
       <Band tone="mint">
         <H2 cs="Co z toho vznikne" en="What comes out" />
-        <p className="lead"><T cs="Rodinný web jen pro příbuzné. Tihle Novákovi jsou vymyšlení." en="A family website, just for the relatives. These Nováks are made up." /></p>
+        <p className="lead"><T cs="Rodinný web jen pro příbuzné: strom, vějíř předků, řeka času, 3D mapa a příběhy se zdroji. Tihle Novákovi jsou vymyšlení." en="A family website, just for the relatives: a tree, a fan of ancestors, a river of time, a 3D map and stories with sources. These Nováks are made up." /></p>
         <div className="shots">
           <Shot className="b" file="avitus-uvod" width={1360} height={850}
             alt={{ cs: 'Úvod rodinného webu s řadou předků od roku 1850', en: 'Home page of a family website with a line of ancestors since 1850' }}
@@ -388,16 +453,20 @@ function Avitus() {
         </div>
       </Band>
       <Facts
-        title={{ cs: 'Pod kapotou', en: 'Under the hood' }}
+        title={{ cs: 'Co ještě umí', en: 'What else it can do' }}
         items={[
-          [{ cs: 'Soubory jsou pravda', en: 'Files are the truth' }, { cs: 'Každá entita je jeden JSON v gitu. SQLite je jen index, dá se kdykoli smazat a postavit znovu.', en: 'Each entity is one JSON file in git. SQLite is only an index that can be deleted and rebuilt at any time.' }],
-          [{ cs: 'Zápis celý, nebo vůbec', en: 'All or nothing writes' }, { cs: 'Zápis jde přes žurnál. Přerušený se dokončí při dalším spuštění, nebo po něm nezbude stopa.', en: 'Writes go through a journal. An interrupted one is finished on the next run, or leaves no trace.' }],
-          [{ cs: 'Chyba se chytí hned', en: 'Errors are caught early' }, { cs: 'Přísné typy a pravidla nad celou databází odmítnou zápis, který by něco rozbil.', en: 'Strict types and rules over the whole database reject a write that would break something.' }],
-          [{ cs: 'Nic není zamčené', en: 'No lock-in' }, { cs: 'Čte i zapisuje GEDCOM, takže strom jde přenést do jiných programů.', en: 'It reads and writes GEDCOM, so the tree can move to other programs.' }],
-          [{ cs: 'Datum není jen datum', en: 'A date is not just a date' }, { cs: '„Asi 1754“ i „před rokem 1781“ mají svůj typ a dají se řadit.', en: '“About 1754” and “before 1781” have a type of their own and can be sorted.' }],
-          [{ cs: 'Soukromí hlídá sestavení', en: 'The build guards privacy' }, { cs: 'Když by se na web dostalo něco o žijícím, vydání nevznikne.', en: 'If something about a living person would get out, there is no release.' }],
+          [{ cs: 'Postaví rodiče vedle sebe', en: 'It lines up possible parents' }, { cs: 'U každých možných rodičů ukáže, co mluví pro a co proti. Sám nevybírá.', en: 'For each possible couple it shows what speaks for and against. It doesn’t pick.' }],
+          [{ cs: 'Všímá si sousedů', en: 'It notices the neighbours' }, { cs: 'Kdo se vrací jako kmotr, svědek nebo pod stejným domem? Vždycky jen stopa, ne důkaz.', en: 'Who keeps coming back as a godparent, a witness or at the same house? Always a lead, never proof.' }],
+          [{ cs: 'Ví, co chybí', en: 'It knows what’s missing' }, { cs: 'Ukáže díry a navrhne, kde hledat dál. Ve zprávě s citacemi je i marné hledání.', en: 'It shows the gaps and suggests where to look next. Its report cites sources and lists the failed searches too.' }],
+          [{ cs: 'Pomáhá se čtením', en: 'It helps with reading' }, { cs: 'Vyřízne zápis, zesílí vybledlé písmo a pamatuje si, co už je přečtené.', en: 'It crops an entry, boosts faded ink and remembers what has already been read.' }],
+          [{ cs: 'Cizí strom je jen vodítko', en: 'Someone else’s tree is just a hint' }, { cs: 'GEDCOM čte i zapisuje. Co přijde z cizího stromu, se ale nepočítá jako doklad.', en: 'It reads and writes GEDCOM. But whatever comes from another tree doesn’t count as evidence.' }],
+          [{ cs: 'Hlídá soukromí živých', en: 'It protects the living' }, { cs: 'Hotové vydání projde druhou, nezávislou kontrolou. Když v něm najde údaj o žijícím, který tam nemá být, vydání zastaví.', en: 'A finished release goes through a second, independent check. If that finds something about a living person that shouldn’t be there, it stops the release.' }],
         ]}
       />
+      <Band tone="paper">
+        <H2 cs="Co neumí" en="What it can’t do" />
+        <p className="lead"><T cs="Staré písmo čte Claude s chybami, proto ty otazníky. Vyzkoušené je to na macOS a na jednom skutečném rodokmenu. Přímo na Windows to nefunguje." en="Claude makes mistakes reading old handwriting, hence the question marks. It’s been tested on macOS and on one real family tree. It doesn’t run directly on Windows." /></p>
+      </Band>
       <Deep
         code={{
           cs: `# instalace na macOS
@@ -406,10 +475,10 @@ uv tool install \\
 avitus init ~/Rodokmen --name "Novákovi"
 
 # kdo by člověk z tohohle zápisu mohl být?
-avitus persona candidates vy-0042
+avitus persona candidates vy-000042
 
 # rozhodnutí má vždycky důvod
-avitus identify vy-0042 os-0007 \\
+avitus identify vy-000042 os-0007 \\
   --propose --reason "sedí věk i dům"`,
           en: `# install on macOS
 uv tool install \\
@@ -417,17 +486,22 @@ uv tool install \\
 avitus init ~/Rodokmen --name "Novákovi"
 
 # who could the person in this record be?
-avitus persona candidates vy-0042
+avitus persona candidates vy-000042
 
 # a decision always has a reason
-avitus identify vy-0042 os-0007 \\
+avitus identify vy-000042 os-0007 \\
   --propose --reason "age and house match"`,
         }}
         note={{ cs: 'Starší příkaz rodokmen funguje dál. Čísla jsou vymyšlená.', en: 'The older command, rodokmen, still works. The numbers are made up.' }}
         specs={[
+          [{ cs: 'Jméno', en: 'Name' }, { cs: 'Latinsky „po předcích, zděděný“. Dřív Matrikář.', en: 'Latin for “ancestral, inherited”. It used to be called Matrikář.' }],
+          [{ cs: 'Data', en: 'Data' }, { cs: 'Každá entita je jeden JSON v gitu. SQLite je jen index, dá se kdykoli smazat a postavit znovu.', en: 'Each entity is one JSON file in git. SQLite is only an index that can be deleted and rebuilt at any time.' }],
+          [{ cs: 'Zápis dat', en: 'Writes' }, { cs: 'Přes žurnál. Přerušený se dokončí při dalším spuštění, nebo po něm nezbude stopa.', en: 'Through a journal. An interrupted one is finished on the next run, or leaves no trace.' }],
+          [{ cs: 'Návod pro Clauda', en: 'Claude’s guide' }, { cs: 'Zhubnul z 27 kB na 9. Podrobnosti si Claude otevře, až když je potřebuje.', en: 'Went from 27 kB down to 9. Claude opens the details only when it needs them.' }],
+          [{ cs: 'Testy', en: 'Tests' }, { cs: 'Přes 6 tisíc. Chyba v rodokmenu se dědí.', en: 'Over 6,000. A mistake in a family tree gets inherited.' }],
           [{ cs: 'Rozhraní', en: 'Interface' }, { cs: 'Každý příkaz vrátí jeden řádek JSON. Uživatel je Claude, ne já.', en: 'Every command returns one line of JSON. The user is Claude, not me.' }],
           [{ cs: 'Návratové kódy', en: 'Exit codes' }, { cs: '2 je očekávaná chyba i s nápovědou, 3 porušená integrita', en: '2 is an expected error with a hint, 3 is broken integrity' }],
-          [{ cs: 'Souběh', en: 'Concurrency' }, { cs: 'Víc sessions v různých worktree nikdy nedostane stejné ID', en: 'Several sessions in different worktrees never get the same ID' }],
+          [{ cs: 'Souběh', en: 'Concurrency' }, { cs: 'Víc sessions ve worktree jednoho klonu nikdy nedostane stejné ID', en: 'Several sessions in worktrees of one clone never get the same ID' }],
           [{ cs: 'Cizí úprava', en: 'Edit conflicts' }, { cs: 'Změna řekne, co čeká. Když to mezitím někdo přepsal, nezapíše se nic.', en: 'An edit states what it expects. If someone changed it meanwhile, nothing is written.' }],
           [{ cs: 'Brzda', en: 'Brake' }, { cs: 'Každý archiv má svůj limit, společný pro všechny procesy', en: 'Each archive has its own limit, shared by all processes' }],
           [{ cs: 'Předci', en: 'Ancestors' }, { cs: 'Kekulého číslování: otec je dvojnásobek, matka o jednu víc', en: 'Kekulé numbering: the father is double, the mother one more' }],

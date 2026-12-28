@@ -261,6 +261,12 @@ button, input, textarea { font: inherit; color: inherit; }
 .top .art svg { width: 100%; }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .cols p { margin-top: 8px; }
+.checks { list-style: disc; padding-left: 1.1em; margin-top: 12px; display: grid; gap: 8px; }
+.measure { max-width: 44em; }
+.years ol { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; max-width: 760px; }
+.years ol li { display: grid; place-items: center; height: 56px; border: 2px solid var(--ink); border-radius: 10px; background: var(--c); font-weight: 600; }
+.years i { font-style: normal; }
+.years .status { margin-top: 22px; }
 .shots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; margin-top: 36px; align-items: start; }
 .shots .a { grid-column: span 12; } .shots .b { grid-column: span 5; } .shots .c { grid-column: span 7; }
 figure img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--night-rule); }
@@ -306,6 +312,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .flow li:nth-child(2) { background: var(--pink); } .flow li:nth-child(3) { background: var(--cyan); } .flow li:nth-child(4) { background: var(--mint); }
 .t-violet .flow li:nth-child(2) { background: var(--sun); }
 .flow li.bad { background: var(--ink); color: var(--on-ink); }
+.dark .flow li.bad { background: var(--coral); color: var(--ink); }
 .flow span { display: block; font-size: 15px; margin-bottom: 10px; }
 .flow b { font-size: 19px; line-height: 1.25; font-weight: 600; display: block; }
 @keyframes rise { from { opacity: .15; translate: 0 10px; } }
@@ -358,6 +365,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .tiles p { font-size: 16px; line-height: 1.4; }
   h3 { font-size: 17px; }
   .shots .b, .shots .c { grid-column: span 12; }
+  .years i { display: none; }
   /* široký snímek by byl nečitelný: ukaž jen levou část */
   .shots .a img { height: 380px; object-fit: cover; object-position: 0 0; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
