@@ -58,8 +58,7 @@ test('the sitemap has every page of a project, except the drafts', () => {
   assert.deepEqual(inSitemap.filter((path) => path.startsWith('/projects/')).sort(), finished.map((slug) => `/projects/${slug}`).sort());
 });
 
-test('HashHeater stays a draft until its texts are approved, and no filler text is left', () => {
-  assert.deepEqual(drafts, ['hashheater']);
+test('a draft stays out of search engines, and no filler text is left', () => {
   assert.doesNotMatch(['config/site.ts', 'config/drafts.ts', 'components/site/ProjectPage.tsx'].map(read).join(), /lorem ipsum/i);
   assert.match(read('app/(site)/projects/[slug]/page.tsx'), /isDraft\(project\)\) return .*robots: \{ index: false \}/);
 });

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
 import { siteConfig } from '@/config/content';
 import { projects, ui, type Slug, type Text, siteHistory } from '@/config/site';
-import { hashheaterSections } from '@/config/drafts';
 import type { Releases } from '@/lib/releases';
 import { Art } from './Art';
 import { land } from './dive';
@@ -741,6 +740,22 @@ function Portfolio({ releases }: { releases: Releases }) {
     </>
   );
 }
+
+/** Sections of the HashHeater page. The last one is a plan, so it has to stay in the future tense. */
+const hashheaterSections: [title: Text, text: Text][] = [
+  [{ cs: 'Přímotop, který umí počítat', en: 'A space heater that can do maths' }, {
+    cs: 'Co si počítač vezme ze zásuvky, to nakonec skončí jako teplo v pokoji. Z jedné kilowatthodiny ho udělá stejně jako přímotop. Jenže přímotop u toho nic nespočítá.',
+    en: 'Whatever a computer takes from the socket ends up as heat in the room. One kilowatt-hour gives you as much of it as a space heater would. The space heater just doesn’t compute anything along the way.',
+  }],
+  [{ cs: 'Co už umí', en: 'What it does now' }, {
+    cs: 'Ukáže, kolik wattů zrovna topí, jak rychle se pokoj ohřeje a na kolik stupňů to vůbec může dotáhnout. A když je počítačů doma víc, sečte je dohromady.',
+    en: 'It shows how many watts are heating the room right now, how fast the room will warm up and how far it can get. With more computers at home, it adds them up.',
+  }],
+  [{ cs: 'Co přijde', en: 'What’s next' }, {
+    cs: 'Dát tomu teplu práci. Buď si na sebe počítač něco vydělá, nebo bude počítat pro vědu a pomůže světu. Topit bude tak jako tak.',
+    en: 'Giving that heat a job. The computer either earns a little back, or crunches numbers for science and helps the world. It’ll be warm either way.',
+  }],
+];
 
 function HashHeater({ releases }: { releases: Releases }) {
   const tx = useText();

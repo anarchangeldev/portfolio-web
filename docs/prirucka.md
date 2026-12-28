@@ -178,8 +178,8 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
 
 ### HashHeater
 
-- Pořadí: Přímotop, který umí počítat, Co už umí, Co přijde (vedle sebe), Co je nového. Texty čekají na schválení
-  (`config/drafts.ts`). „Co přijde“ je plán, musí zůstat v budoucím čase.
+- Pořadí: Přímotop, který umí počítat, Co už umí, Co přijde (vedle sebe), Co je nového. Texty schválil Lukáš
+  28. 12. 2026. „Co přijde“ je plán, musí zůstat v budoucím čase.
 - Ukázka: žádná, místo ní je vtip s páskami. Dvě pásky přiletí a přelepí obrazovku do X, kliknutím se odlepí.
 - Jiné: má vlastní tmavé barvy podle své ikony. Pásky nikdy nesmí překážet: odkazy pod nimi fungují, z klávesnice jdou
   odlepit taky a bez animací tam prostě jsou. Z Lukášovy skutečné aplikace sem nepatří nic: hodnoty, názvy počítačů ani snímky.

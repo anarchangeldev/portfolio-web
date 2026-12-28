@@ -87,7 +87,12 @@ export const projects: Project[] = [
     name: 'HashHeater',
     stack: 'Rust, Tauri, Svelte',
     tone: 'heat',
-    ...drafts.hashheater,
+    blurb: { cs: 'Počítač stejně topí. Tak ať u toho aspoň maká.', en: 'Your PC heats the room anyway. Might as well make it work for it.' },
+    lead: {
+      cs: 'Rozbil se nám kotel a přímotop je strašně drahý. Pak mi došlo, že jedno topení už pod stolem mám.',
+      en: 'Our boiler broke and running a space heater costs a fortune. Then I realised I already had a heater under my desk.',
+    },
+    says: { cs: 'Topím. A počítám, kolik.', en: 'Heating. And keeping count.' },
     repo: 'hashheater',
     isUnderConstruction: true,
   },
@@ -145,7 +150,10 @@ export const listed: Listed[] = [
     name: 'dl',
     stack: 'Rust',
     tone: 'mint',
-    ...drafts.dl,
+    blurb: {
+      cs: 'Claude pořád něco stahuje. Teď aspoň vím co. Postup, rychlost a zbývající čas přímo vedle chatu.',
+      en: 'Claude is always downloading something. Now I know what. Progress, speed and time left, right next to the chat.',
+    },
     href: 'https://github.com/anarchangeldev/cc-progress-widget',
   },
 ];
