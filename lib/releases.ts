@@ -15,7 +15,8 @@ const sources: Partial<Record<Slug, Source>> = {
   portfolio: { repo: 'portfolio-web' },
 };
 
-const SHOWN = 3;
+/** The page shows a few of them and the rest on request. */
+const MOST = 20;
 const HOUR = 3600;
 const TIMEOUT = 3000;
 const MAX_BODY = 20_000;
@@ -46,7 +47,7 @@ export async function fetchReleases(slug: Slug, account: string, env: Record<str
   const home = `${account}/${source.repo}`;
   const owner = account.split('/').at(-1);
   const answer = await inTime(async () => {
-    const res = await fetch(`https://api.github.com/repos/${owner}/${source.repo}/releases?per_page=20`, {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${source.repo}/releases?per_page=${MOST}`, {
       headers: { Accept: 'application/vnd.github+json', ...(token && { Authorization: `Bearer ${token}` }) },
       next: { revalidate: HOUR },
     } as RequestInit);
@@ -83,7 +84,7 @@ export function pickReleases(answer: unknown, closed?: string): Release[] {
       body: bodyOf(r.body, closed),
     }))
     .filter(({ body }) => body.en.length > 0)
-    .slice(0, SHOWN);
+    .slice(0, MOST);
 }
 
 /** English comes first, Czech under `## Česky`. A missing half is replaced by the other one. */

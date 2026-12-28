@@ -15,8 +15,16 @@ const answer = (respond) => {
   return calls;
 };
 
-test('takes the three latest releases by date, whatever the order', () => {
-  assert.deepEqual(versions(pickReleases(['2.0', '5.0', '1.0', '4.0', '3.0'].map((v) => release(v)))), ['5.0', '4.0', '3.0']);
+test('takes all releases, the latest first, whatever the order', () => {
+  assert.deepEqual(versions(pickReleases(['2.0', '5.0', '1.0', '4.0', '3.0'].map((v) => release(v)))), ['5.0', '4.0', '3.0', '2.0', '1.0']);
+});
+
+test('stops at the twenty latest and counts only those it can show', () => {
+  const day = (n) => ({ created_at: new Date(Date.UTC(2026, 0, n)).toISOString() });
+  const list = [release('0.0', { ...day(31), draft: true }), ...Array.from({ length: 25 }, (_, i) => release(`1.${i + 1}`, day(i + 1)))];
+  const shown = versions(pickReleases(list));
+  assert.equal(shown.length, 20);
+  assert.deepEqual([shown[0], shown.at(-1)], ['1.25', '1.6']);
 });
 
 test('leaves out drafts, prereleases and releases without a description', () => {

@@ -181,6 +181,7 @@ export const ui = {
   projects: { cs: 'Co stavím', en: 'What I build' },
   news: {
     title: { cs: 'Co je nového', en: 'What’s new' },
+    more: { cs: 'Zobrazit víc', en: 'Show more' },
     all: { cs: 'Všechny verze na GitHubu', en: 'All releases on GitHub' },
   },
   style: {

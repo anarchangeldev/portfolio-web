@@ -702,7 +702,7 @@ function Portfolio({ releases }: { releases: Releases }) {
           ))}
         </ol>
       </Band>
-      <News tone="paper" releases={releases} />
+      <News tone="paper" releases={releases} showAll />
       <Band tone="dark">
         <H2 cs="Takhle vypadal předtím" en="What it looked like before" />
         <Themes />

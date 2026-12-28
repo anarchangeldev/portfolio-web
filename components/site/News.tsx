@@ -1,5 +1,6 @@
 'use client';
-import { Fragment } from 'react';
+import { Fragment, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ui, type Tone } from '@/config/site';
 import type { Block, Inline, Releases } from '@/lib/releases';
 import { useLocale } from '@/components/LocaleProvider';
@@ -7,27 +8,40 @@ import { When } from './ArticleParts';
 import { Band } from './blocks';
 import { useText } from './useText';
 
-/** The latest releases from GitHub. A project without any has no such section. */
-export function News({ tone, releases: { list, all } }: { tone: Tone | 'paper' | 'calm'; releases: Releases }) {
+const SHOWN = 3;
+
+/** Releases from GitHub: the latest few, the older ones after a click, or all of them at once with `showAll`. A project without any has no such section. */
+export function News({ tone, releases: { list, all }, showAll = false }: { tone: Tone | 'paper' | 'calm'; releases: Releases; showAll?: boolean }) {
   const tx = useText();
   const { locale } = useLocale();
+  const [isOpen, setIsOpen] = useState(showAll);
+  const firstOlder = useRef<HTMLHeadingElement>(null);
   if (!list.length) return null;
+
+  // the button goes away, so whoever uses a keyboard continues at the first release it uncovered
+  const open = () => {
+    flushSync(() => setIsOpen(true));
+    firstOlder.current?.focus();
+  };
 
   return (
     <Band tone={tone}>
       <h2>{tx(ui.news.title)}</h2>
       <ol className="time news">
-        {list.map(({ version, name, date, body }) => (
+        {(isOpen ? list : list.slice(0, SHOWN)).map(({ version, name, date, body }, i) => (
           <li key={version}>
             <span>{!name.includes(version) && <b>{version}</b>}<When date={date} /></span>
             <div>
-              <h3>{name}</h3>
+              <h3 {...(i === SHOWN && { ref: firstOlder, tabIndex: -1 })}>{name}</h3>
               {body[locale].map((block, i) => <Part key={i} block={block} />)}
             </div>
           </li>
         ))}
       </ol>
-      {all && <p className="gap"><a className="link" href={all}>{tx(ui.news.all)}</a></p>}
+      <div className="row">
+        {!isOpen && list.length > SHOWN && <button className="btn line-btn" type="button" onClick={open}>{tx(ui.news.more)}</button>}
+        {all && <a className="link" href={all}>{tx(ui.news.all)}</a>}
+      </div>
     </Band>
   );
 }
