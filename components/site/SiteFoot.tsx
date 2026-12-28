@@ -45,6 +45,7 @@ export function SiteFoot() {
           <a className="link" href={siteConfig.socials.github}>GitHub</a>
           <a className="link" href={siteConfig.socials.linkedin}>LinkedIn</a>
           <Link className="link" href="/articles">{tx(ui.nav.articles)}</Link>
+          <Link className="link" href="/services">{tx(ui.services.name)}</Link>
           <Link className="link" href="/cv">{tx(ui.cv.title)}</Link>
         </nav>
       </div>

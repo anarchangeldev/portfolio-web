@@ -236,37 +236,104 @@ export const ui = {
       },
     } as Record<string, Text>,
   },
+  /** The short version is on the home page, the whole offer at /services. */
   services: {
+    name: { cs: 'Služby', en: 'Services' },
     title: { cs: 'S čím můžu pomoct', en: 'What I can help with' },
-    contact: { cs: 'Napiš mi, co řešíš', en: 'Tell me what you need' },
+    short: {
+      cs: 'Děláš něco pořád dokola ručně? Napíšu ti na to nástroj, nebo propojím systémy, které spolu nemluví.',
+      en: 'Doing something by hand over and over? I’ll write you a tool for it, or connect systems that don’t talk to each other.',
+    },
+    more: { cs: 'Co přesně dělám a jak to probíhá', en: 'What exactly I do and how it works' },
+    question: { cs: 'Děláš něco pořád dokola ručně?', en: 'Doing something by hand, over and over?' },
+    lead: {
+      cs: 'Napíšu ti na to nástroj, nebo propojím systémy, které spolu nemluví. Pracuju sám, takže celou dobu mluvíš přímo se mnou.',
+      en: 'I’ll write you a tool for it, or connect systems that don’t talk to each other. I work alone, so you talk directly to me the whole time.',
+    },
+    job: { cs: 'Živím se backendem v\u00a0Javě, tohle dělám vedle toho.', en: 'I make my living as a Java backend developer and do this on the side.' },
+    about: { cs: 'Víc o mně', en: 'More about me' },
+    ask: { cs: 'Napiš mi, co tě zdržuje', en: 'Tell me what slows you down' },
+    examples: {
+      title: { cs: 'Třeba tohle', en: 'Things like this' },
+      note: { cs: 'Příklady problémů, na které se dá napsat nástroj.', en: 'Examples of problems a tool can solve.' },
+      list: [
+        { cs: 'Objednávky z e-shopu přepisuješ ručně do účetnictví.', en: 'You retype orders from your online shop into your accounting.' },
+        { cs: 'Každý týden lepíš jeden přehled z\u00a0několika tabulek.', en: 'Every week you piece one report together from several spreadsheets.' },
+        { cs: 'Pořád se díváš, jestli něco přišlo. Nebo hůř, jestli něco nepřišlo.', en: 'You keep checking whether something has arrived. Or worse, whether something hasn’t.' },
+      ] as Text[],
+    },
     list: [
       {
-        name: { cs: 'Backend v Javě', en: 'Java backends' },
+        name: { cs: 'Automatizace', en: 'Automation' },
+        short: { cs: 'Přepisování, importy, hlídání a upozornění.', en: 'Retyping, imports, checks and alerts.' },
         text: {
-          cs: 'Systémy, kde musí data sedět na korunu: fakturace, objednávky a napojení na cizí služby.',
-          en: 'Systems where the data has to add up to the last crown: billing, orders and connections to other services.',
+          cs: 'Přepisování, importy, hlídání a upozornění. Co se dělá pokaždé stejně, může běžet samo.',
+          en: 'Retyping, imports, checks and alerts. Whatever is done the same way every time can run by itself.',
         },
-        with: { cs: 'Spring Boot, REST API, MongoDB, SQL', en: 'Spring Boot, REST APIs, MongoDB, SQL' },
+        proof: ['avitus'],
+        why: { cs: 'ze zápisů ve starých matrikách skládá rodokmen', en: 'it builds a family tree from entries in old parish registers' },
       },
       {
         name: { cs: 'Nástroje na míru', en: 'Custom tools' },
+        short: { cs: 'Malá aplikace nebo přehled místo tabulek.', en: 'A small app or a dashboard instead of spreadsheets.' },
         text: {
-          cs: 'Když něco děláš pořád dokola ručně, dá se na to napsat nástroj. Přehledy, importy, automatizace.',
-          en: 'If you keep doing something by hand, there can be a tool for it. Overviews, imports, automation.',
+          cs: 'Malá interní aplikace nebo přehled místo tabulky, ve které se už nikdo nevyzná.',
+          en: 'A small internal app or a dashboard instead of a spreadsheet nobody can find their way around any more.',
         },
-        with: { cs: 'Jako třeba', en: 'Such as' },
         proof: ['tabule', 'sidequest'],
       },
       {
-        name: { cs: 'Claude ve vývoji', en: 'Claude in development' },
+        name: { cs: 'Napojení', en: 'Integrations' },
+        short: { cs: 'E-shop, účetnictví, banka nebo cizí API.', en: 'Online shop, accounting, bank or someone else’s API.' },
         text: {
-          cs: 'Nastavím Claude Code, aby znal pravidla projektu, psal kód ve stylu týmu a neviděl hesla ani tokeny.',
-          en: 'I set up Claude Code so that it knows the project’s rules, writes in the team’s style and never sees passwords or tokens.',
+          cs: 'E-shop, účetnictví, banka nebo cizí API. Data si předají systémy mezi sebou a ty je nemusíš přenášet.',
+          en: 'Online shop, accounting, bank or someone else’s API. The systems pass the data between them, so you don’t have to.',
         },
-        with: { cs: 'Jako třeba', en: 'Such as' },
-        proof: ['tokward', 'jarvis'],
+        work: { cs: 'Z práce: fakturace, objednávky a napojení na cizí služby', en: 'From my job: invoicing, orders and connecting to other services' },
       },
-    ] as { name: Text; text: Text; with: Text; proof?: Slug[] }[],
+    ] as { name: Text; short: Text; text: Text; proof?: Slug[]; why?: Text; work?: Text }[],
+    developers: {
+      name: { cs: 'Pro vývojáře: Claude Code', en: 'For developers: Claude Code' },
+      text: {
+        cs: 'Nastavím Claude Code, aby znal pravidla projektu, psal kód ve stylu týmu a neviděl hesla ani tokeny.',
+        en: 'I set up Claude Code so that it knows the project’s rules, writes in the team’s style and never sees passwords or tokens.',
+      },
+      proof: ['tokward', 'jarvis'] as Slug[],
+    },
+    own: { cs: 'Z vlastních projektů', en: 'From my own projects' },
+    process: {
+      title: { cs: 'Jak to probíhá', en: 'How it works' },
+      steps: [
+        [{ cs: 'Nejdřív', en: 'First' }, { cs: 'Napíšeš mi, co tě zdržuje', en: 'You write to me about what slows you down' }],
+        [{ cs: 'Pak', en: 'Then' }, { cs: 'Krátký hovor', en: 'A short call' }],
+        [{ cs: 'Než začnu', en: 'Before I start' }, { cs: 'Domluvíme se na ceně', en: 'We agree on the price' }],
+        [{ cs: 'Nakonec', en: 'Finally' }, { cs: 'Předám ti to a ukážu, jak to funguje', en: 'I hand it over and show you how it works' }],
+      ] as [Text, Text][],
+      terms: {
+        cs: 'Cena záleží na tom, co potřebuješ. Dokud ji neodsouhlasíš, nic neplatíš.',
+        en: 'The price depends on what you need. You pay nothing until you agree to it.',
+      },
+      after: {
+        cs: 'Když do dvou měsíců po předání najdeš chybu, opravím ji zdarma. Nové věci naceníme zvlášť.',
+        en: 'If you find a bug within two months of delivery, I’ll fix it for free. New things get a separate price.',
+      },
+      capacity: { cs: 'Beru jednu menší zakázku najednou.', en: 'I take one smaller job at a time.' },
+    },
+    form: {
+      title: { cs: 'Co tě zdržuje?', en: 'What slows you down?' },
+      lead: { cs: 'Stačí pár vět. Na zbytek se doptám.', en: 'A few sentences will do. I’ll ask about the rest.' },
+      manual: { cs: 'Co děláš ručně?', en: 'What do you do by hand?' },
+      systems: { cs: 'Jaké systémy používáš? (nepovinné)', en: 'Which systems do you use? (optional)' },
+      privacy: {
+        cs: 'Jméno, e-mail a zprávu použiju jen k tomu, abych ti odpověděl. Formulář doručuje služba Formspree z\u00a0USA. Když se nedomluvíme, zprávu do půl roku smažu. Kdykoli mi můžeš napsat, ať ji smažu hned.',
+        en: 'I’ll use your name, e-mail and message only to reply to you. The form is delivered by Formspree, a service based in the USA. If we don’t end up working together, I’ll delete the message within six months. You can write to me at any time and I’ll delete it right away.',
+      },
+      business: {
+        cs: 'Lukáš Petráček, IČO\u00a021373388, sídlo Milotice\u00a031, 285\u00a022\u00a0Čestín. Zapsaný v\u00a0živnostenském rejstříku.',
+        en: 'Lukáš Petráček, company ID (IČO)\u00a021373388, registered at Milotice\u00a031, 285\u00a022\u00a0Čestín, Czechia. Listed in the Czech Trade Register.',
+      },
+      deadline: { cs: 'Do kdy to potřebuješ? (nepovinné)', en: 'When do you need it by? (optional)' },
+    },
   },
   now: { cs: 'dosud', en: 'present' },
   cv: {
