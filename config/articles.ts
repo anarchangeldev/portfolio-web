@@ -40,7 +40,7 @@ export const articles: Article[] = [
     slug: 'runes',
     about: 'runes',
     date: '2026-12-28',
-    title: { cs: 'Runy, co fungují', en: 'Runes that work' },
+    title: { cs: 'Hrom do kamene', en: 'Lightning in a rock' },
     lead: {
       cs: 'Jeden kámen popsali v 9. století, druhý v roce 2019. Na tom druhém běží Excel.',
       en: 'One stone was written on in the 9th century, the other one in 2019. The second one runs Excel.',
@@ -68,7 +68,8 @@ export const articles: Article[] = [
         'Hláška, že procesor je kámen, který jsme obelstili, aby myslel, není moje. Koluje minimálně od března 2017, kdy ji [tweetnul účet daisyowl](https://x.com/daisyowl/status/841802094361235456). Hned pod tím je upřesnění, že kámen se musí nejdřív rozplácnout a dát do něj blesk. Technicky vzato bez připomínek.',
         '„Myslet“ je teda silné slovo. Umí sčítat, porovnávat a skočit jinam, jenom nechutně rychle. Co z toho má vzniknout, mu píšu já. V Javě.',
         'Arthur C. Clarke napsal [v roce 1968](https://en.wikipedia.org/wiki/Clarke%27s_three_laws), že dost vyspělá technologie se nedá rozeznat od magie. Pokreslili jsme kámen miliardami znaků a on kvůli tomu počítá. Kdyby tohle uměl ten z Röku, tak o magii run nikdo nepochybuje.',
-        'Mimochodem, runa se staroseversky řekne `rún`. Bez čárky je to příkaz.',
+        'Runy mám rád, protože jsou to symboly a předávají nějaký význam, stejně jako jiné písmo. A symboliku taky, i když tenhle význam je úplně překroucený a vzdálený od reality. Vždycky se mi líbila mytologie, severská obzvlášť. Tohle mě trklo náhodou před spaním, když jsem byl v limbu.',
+        'Mimochodem, runa se staroseversky řekne `rún` a znamená to i tajemství. Bez čárky je to příkaz.',
       ],
       en: [
         { photos: [
@@ -92,7 +93,8 @@ export const articles: Article[] = [
         'The line about a CPU being a rock we tricked into thinking isn’t mine. It’s been going around since at least March 2017, when [daisyowl tweeted it](https://x.com/daisyowl/status/841802094361235456). Right below there’s a clarification that first you have to flatten the rock and put lightning inside it. No notes.',
         '“Thinking” is generous, by the way. It can add, compare and jump somewhere else, just stupidly fast. What’s supposed to come out of that is on me. I tell it in Java.',
         'Arthur C. Clarke wrote [in 1968](https://en.wikipedia.org/wiki/Clarke%27s_three_laws) that any sufficiently advanced technology is indistinguishable from magic. We drew billions of signs on a rock and now it does maths. If the one in Rök could do that, nobody would be arguing about magic runes.',
-        'Oh, and the Old Norse word for a rune is `rún`. Drop the accent and it’s a command.',
+        'I like runes because they’re symbols and they carry some meaning, same as any other writing. I’m into symbolism, even if this meaning is completely twisted and nowhere near reality. I’ve always liked mythology, Norse most of all. And this one just hit me by chance before falling asleep, when I was in limbo.',
+        'Oh, and the Old Norse word for a rune is `rún`, which also means a secret. Drop the accent and it’s a command.',
       ],
     },
   },
