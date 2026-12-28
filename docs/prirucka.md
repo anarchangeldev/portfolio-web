@@ -78,6 +78,8 @@ Než se sáhne na kód, Lukáš si odpoví. Claude si odpovědi nevymýšlí.
   nebo napsat.
 - **`/projects/<slug>`** je pro toho, koho projekt zaujal. Má si něco vyzkoušet, dočíst se podrobnosti a jít na další
   projekt, případně na kód.
+- **`/services`** je pro toho, kdo dělá něco pořád dokola ručně a chce na to nástroj. Má poznat, jestli mu Lukáš může
+  pomoct, a napsat.
 - **`/articles`** a **`/articles/<slug>`** jsou pro vývojáře. Přečíst, zareagovat, pokračovat dalším článkem.
 - **`/style`** je pro vývojáře, které zajímá, jak se Claude naučil psát jako Lukáš. Proklikat osm pravidel.
 - **`/cv`** je pro náboráře. Přečíst, nebo stáhnout PDF.
@@ -93,7 +95,7 @@ Skládá ho `app/(site)/page.tsx`. Sekce shora:
 2. **Co stavím**: dlaždice projektů.
 3. **O mně**, na vlastním barevném pásu.
 4. **Zkušenosti** a odkaz na životopis.
-5. **S čím můžu pomoct**: tři oblasti, u dvou vlastní projekty jako doklad.
+5. **S čím můžu pomoct**: krátká verze nabídky, tři oblasti po jednom řádku a odkaz na `/services`.
 6. **Claude píše jako já**: ukázka stylu Javy a odkaz na `/style`.
 7. **Na GitHubu**: graf příspěvků.
 8. **Napiš mi**: formulář.
@@ -182,6 +184,15 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
 
 ## 5. Ostatní stránky
 
+- **Služby** (`/services`) skládá `components/site/ServicesPage.tsx`, texty jsou v `ui.services` v `config/site.ts`.
+  Vede na ně krátká verze na úvodu a patička, v horním menu nejsou.
+  - Pořadí: Děláš něco pořád dokola ručně?, Třeba tohle, S čím můžu pomoct (dole část pro vývojáře), Jak to probíhá,
+    Co tě zdržuje? (formulář).
+  - Doklady jsou vlastní projekty. Práce ve firmě je tu jen obecně, bez názvů a bez zákazníků.
+  - Co web slibuje: dokud Lukáš a zákazník nemají domluvenou cenu, nic se neplatí. Chyby nalezené do dvou měsíců po
+    předání opraví zdarma, nové věci se naceňují zvlášť. Bere jednu menší zakázku najednou. Částka na webu není.
+  - Co slibuje u formuláře: údaje použije jen k odpovědi, zprávu bez domluvy smaže do půl roku a na požádání hned.
+    Formspree na bezplatném tarifu archivuje zprávy jen 30 dní. Když někdo požádá dřív, smaže ji tam Lukáš.
 - **Články** jsou data v `config/articles.ts`. Čeština a angličtina se píšou zvlášť, nepřekládají se. Každý článek patří
   k projektu nebo tématu (`about`) a od něj má barvu, obrázek i odkaz na konci.
 - **Reakce a zobrazení** jsou pod článkem. Emoji se vybírá z katalogu, ze kterého jsou vyřazené věci, ze kterých by šlo
@@ -242,6 +253,13 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
 **…přidat novinku do historie portfolia.**
 1. `siteHistory` v `config/site.ts`: kdy, název a jedna věta, nejnovější dole.
 2. Zkontroluj `/projects/portfolio` a v terminálu `git log`.
+
+**…změnit Služby nebo údaje podnikatele.**
+1. Jméno, IČO a sídlo jsou v `ui.services.form.business` v `config/site.ts`, zvlášť česky a anglicky. Jinde na webu
+   nejsou. Musí sedět s živnostenským rejstříkem.
+2. Text o osobních údajích je hned vedle, `privacy`. Když se změní, komu formulář data posílá, změň i ten.
+3. Podmínky a kroky jsou v `ui.services.process`. Jsou to sliby zákazníkům, mění je jen Lukáš.
+4. Krátké texty na úvodu (`short`) jsou ve stejném `ui.services`, ať si s celou stránkou neodporují.
 
 **…upravit životopis.**
 1. Zaměstnání a dovednosti jsou v `config/content.ts`, popisy práce v `lib/translations.ts`, ostatní texty v `ui.cv`.
