@@ -14,7 +14,7 @@ const asks: Text[] = [
 ];
 const done: Text = { cs: 'Hotovo', en: 'Done' };
 const t = {
-  title: { cs: 'Kdy se má ozvat člověku', en: 'When to ask a person' },
+  title: { cs: 'Pusť práci dál', en: 'Keep the work moving' },
   lead: {
     cs: 'Každá růžová kostka je jedna rozdělaná věc. Co jde rozhodnout pravidlem, běží samo. Co ne, zastaví se a počká.',
     en: 'Each pink block is one thing in progress. Whatever a rule can decide keeps running. The rest stops and waits.',

@@ -6,6 +6,8 @@
 
 > **Roadmap:** What is still open lives in **`.claude/ROADMAP.md`**. Remove an item when it is done.
 
+> **Handbook:** How the site is laid out and why, and how to add a project: **`docs/prirucka.md`** (in Czech). Whoever changes a page or a section updates the handbook too.
+
 > **Deployments:** Pushing to `devel` auto-deploys a Vercel preview. Pushing to `main` auto-deploys to production. NEVER run `vercel --prod`. You can run `vercel` for a manual preview deploy, but pushing to `devel` is usually enough. The user promotes devel → main for production.
 
 > **Config reuse:** Always import from existing config/lib files (`config/content.ts`, `lib/themes.ts`, `lib/translations.ts`, etc.) rather than duplicating values. If a value is needed somewhere new, export it from its canonical source — never copy-paste constants.

@@ -10,7 +10,7 @@ import { Heat } from './Heat';
 import { StyleSample } from './StyleSample';
 import { useText } from './useText';
 
-/** The quiet half of the page: experience, code style, about, GitHub. Contact closes it in colour. */
+/** The quiet half of the page: experience, what I can help with, code style, GitHub. Contact closes it in colour. */
 export function Calm({ weeks, showGraph }: { weeks: ContributionWeek[] | null; showGraph: boolean }) {
   const tx = useText();
   const { t } = useLocale();
@@ -63,17 +63,6 @@ export function Calm({ weeks, showGraph }: { weeks: ContributionWeek[] | null; s
           </section>
 
           <StyleSample />
-
-          <section className="calm" id="about">
-            <h2>{tx(ui.about.title)}</h2>
-            <div className="body">
-              <p>{tx(ui.about.lead)}</p>
-              <p className="more">{tx(ui.about.more)}</p>
-              <dl className="facts">
-                {ui.about.facts.map(([term, value]) => <div key={term.en}><dt>{tx(term)}</dt><dd>{tx(value)}</dd></div>)}
-              </dl>
-            </div>
-          </section>
 
           {showGraph && (
             <section className="calm">

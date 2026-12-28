@@ -124,6 +124,13 @@ button, input, textarea { font: inherit; color: inherit; }
 .facts { margin-top: 32px; display: grid; gap: 12px; }
 .facts div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 16px; }
 .facts dt { color: var(--muted); }
+/* O mně má vlastní pás, aby na úvodu nezapadlo */
+.about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 22px 80px; }
+.about h2 { grid-column: 1 / -1; }
+.about .lead { margin-top: 0; font-size: clamp(20px, 2vw, 25px); line-height: 1.5; }
+.about .more { margin-top: 18px; max-width: 38em; }
+.about .facts { margin-top: 6px; align-content: start; }
+.about .facts dt { color: inherit; font-weight: 600; }
 .style > div { min-width: 0; }
 .style h2 + p { margin-top: 16px; text-wrap: pretty; }
 .style .pick { margin-top: 0; }
@@ -156,10 +163,16 @@ button, input, textarea { font: inherit; color: inherit; }
 .contact h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; }
 .contact .form input, .contact .form textarea { border-color: var(--ink); }
 .time { list-style: none; margin: 32px 0 0; padding: 0; max-width: 820px; }
-.time li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 6px 32px; padding: 22px 0; border-top: 1px solid var(--rule); }
-.time li:first-child { border: 0; padding-top: 0; }
-.time span { color: var(--muted); }
+.time > li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 6px 32px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.time > li:first-child { border: 0; padding-top: 0; }
+.time > li > span { color: var(--muted); }
 .time p { margin-top: 6px; }
+.news { max-width: 960px; }
+.news b { display: block; color: var(--ink); }
+.news .checks { gap: 6px; margin-bottom: 0; }
+.news ol.checks { list-style: decimal; padding-left: 1.4em; }
+.news code { font: .9em var(--font-code); overflow-wrap: anywhere; }
+.news .code { font-size: 14px; margin-top: 12px; }
 .rules { margin-top: 16px; display: grid; gap: 2px; font-weight: 600; line-height: 1.4; }
 .style .note { margin-top: 12px; }
 .heat { overflow-x: auto; padding-bottom: 8px; }
@@ -358,7 +371,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 
 /* ─── Mobil ──────────────────────────────────────────────────────────────── */
 @media (max-width: 800px) {
-  .hero .in, .top, .cols, .calm, .tree, .book, .deep, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .hero .in, .about, .top, .cols, .calm, .tree, .book, .deep, .quotes { grid-template-columns: minmax(0, 1fr); }
   .calm { gap: 22px; }
   .top .art { max-width: 440px; }
   .orbit { max-width: 460px; }
@@ -390,6 +403,8 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   .picker::backdrop { background: rgb(13 16 23 / .45); }
   html:has(.picker[open]) { overflow: hidden; }
   .head .in { gap: 0 16px; }
+  .news > li { grid-template-columns: minmax(0, 1fr); }
+  .news .code { font-size: 13px; }
   .head nav { order: 3; width: 100%; justify-content: space-between; }
   .head nav { gap: 8px; }
   .head nav a[href$='#about'] { display: none; } /* pět položek se vedle sebe nevejde, sekce je na úvodní stránce */

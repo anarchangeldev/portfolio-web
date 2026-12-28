@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
 import { siteConfig } from '@/config/content';
 import { projects, ui, type Slug, type Text, siteHistory } from '@/config/site';
+import type { Releases } from '@/lib/releases';
 import { Art } from './Art';
 import { land } from './dive';
 import { Band, Deep, Facts, H2, Plans, Steps, T } from './blocks';
@@ -17,9 +18,10 @@ import { Themes } from './demos/Themes';
 import { Tree } from './demos/Tree';
 import { Voice } from './demos/Voice';
 import { Years } from './demos/Years';
+import { News } from './News';
 import { useText } from './useText';
 
-export function ProjectPage({ slug }: { slug: Slug }) {
+export function ProjectPage({ slug, releases }: { slug: Slug; releases: Releases }) {
   const tx = useText();
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
@@ -45,7 +47,7 @@ export function ProjectPage({ slug }: { slug: Slug }) {
             </div>
           </div>
         </section>
-        <Body />
+        <Body releases={releases} />
         <nav className={`band next t-${next.tone}`}>
           <div className="in">
             <Link className="link" href="/#projects">{tx(ui.back)}</Link>
@@ -202,7 +204,7 @@ const access: { command: string; me: Text; claude: Text; denied?: boolean }[] = 
   { command: 'tok delete', me: { cs: 'Smaže token', en: 'Deletes the token' }, claude: { cs: 'Zamítnuto, řekne o to mně', en: 'Denied, asks me to do it' }, denied: true },
 ];
 
-function Tokward() {
+function Tokward({ releases }: { releases: Releases }) {
   const tx = useText();
   return (
     <>
@@ -245,11 +247,15 @@ function Tokward() {
           <div><b>0</b><span><T cs="hodnot v záznamu, kdo co dělal" en="values in the audit log" /></span></div>
         </div>
       </Band>
-      <Facts items={[
-        [{ cs: 'Zašifrováno', en: 'Encrypted' }, { cs: 'Klíč leží v Klíčence macOS.', en: 'The key lives in the macOS Keychain.' }],
-        [{ cs: 'Nic se neztratí', en: 'Nothing gets lost' }, { cs: 'Staré hodnoty jdou do archivu a dají se vrátit.', en: 'Old values go to an archive and can be restored.' }],
-        [{ cs: 'Záznam nejde potichu přepsat', en: 'The log can’t be quietly edited' }, { cs: 'Každý řádek drží otisk toho předchozího.', en: 'Every line carries the fingerprint of the one before.' }],
-      ]} />
+      <Facts
+        title={{ cs: 'Na co se dá spolehnout', en: 'What you can count on' }}
+        items={[
+          [{ cs: 'Zašifrováno', en: 'Encrypted' }, { cs: 'Klíč leží v Klíčence macOS.', en: 'The key lives in the macOS Keychain.' }],
+          [{ cs: 'Nic se neztratí', en: 'Nothing gets lost' }, { cs: 'Staré hodnoty jdou do archivu a dají se vrátit.', en: 'Old values go to an archive and can be restored.' }],
+          [{ cs: 'Záznam nejde potichu přepsat', en: 'The log can’t be quietly edited' }, { cs: 'Každý řádek drží otisk toho předchozího.', en: 'Every line carries the fingerprint of the one before.' }],
+        ]}
+      />
+      <News tone="paper" releases={releases} />
       <Plans tone="violet" items={[
         [plan.next,
           { cs: 'Tokeny i pro aplikace s oknem, nejen pro terminál', en: 'Tokens for apps with a window too, not just the terminal' },
@@ -427,7 +433,7 @@ const practice: { title: Text; items: Text[] }[] = [
   },
 ];
 
-function Avitus() {
+function Avitus({ releases }: { releases: Releases }) {
   return (
     <>
       <Band tone="mint" tight>
@@ -485,6 +491,7 @@ function Avitus() {
         <H2 cs="Co neumí" en="What it can’t do" />
         <p className="lead"><T cs="Staré písmo čte Claude s chybami, proto ty otazníky. Vyzkoušené je to na macOS a na jednom skutečném rodokmenu. Přímo na Windows to zatím nefunguje." en="Claude makes mistakes reading old handwriting, hence the question marks. It’s been tested on macOS and on one real family tree. It doesn’t run directly on Windows yet." /></p>
       </Band>
+      <News tone="calm" releases={releases} />
       <Plans tone="mint" items={[
         [plan.next, { cs: 'Verze pro Windows', en: 'A Windows version' }],
         [plan.then,
@@ -547,7 +554,7 @@ avitus identify vy-000042 os-0007 \\
   );
 }
 
-function Sidequest() {
+function Sidequest({ releases }: { releases: Releases }) {
   return (
     <>
       <Band tone="dark">
@@ -555,11 +562,26 @@ function Sidequest() {
         <Kanban />
         <p className="note"><T cs="Nákres. Web se teprve chystá, dnes se jede z příkazové řádky." en="A sketch. The web UI is still to come, today it runs from the command line." /></p>
       </Band>
-      <Facts items={[
-        [{ cs: 'Ví, na co se čeká', en: 'Knows what’s blocking' }, { cs: 'Úkol může blokovat jiný úkol, nebo čekat na člověka. Ve frontě je jen to, na čem se dá dělat hned.', en: 'A task can block another one, or wait for a person. The queue holds only what can be done right now.' }],
-        [{ cs: 'Claude jako kolega', en: 'Claude as a colleague' }, { cs: 'Má vlastní účet, roli a token. Bere si úkoly přes stejné API jako já.', en: 'It has its own account, role and token, and takes tasks through the same API as I do.' }],
-        [{ cs: 'Bez AI uvnitř', en: 'No AI inside' }, { cs: 'Aplikace sama žádný model nevolá. Funguje, i když Claude ne.', en: 'The app itself never calls a model. It works even when Claude doesn’t.' }],
-      ]} />
+      <Facts
+        title={{ cs: 'Proč to není jen seznam úkolů', en: 'Why it’s more than a to-do list' }}
+        items={[
+          [{ cs: 'Ví, na co se čeká', en: 'Knows what’s blocking' }, { cs: 'Úkol může blokovat jiný úkol, nebo čekat na člověka. Ve frontě je jen to, na čem se dá dělat hned.', en: 'A task can block another one, or wait for a person. The queue holds only what can be done right now.' }],
+          [{ cs: 'Claude jako kolega', en: 'Claude as a colleague' }, { cs: 'Má vlastní účet, roli a token. Bere si úkoly přes stejné API jako já.', en: 'It has its own account, role and token, and takes tasks through the same API as I do.' }],
+          [{ cs: 'Bez AI uvnitř', en: 'No AI inside' }, { cs: 'Aplikace sama žádný model nevolá. Funguje, i když Claude ne.', en: 'The app itself never calls a model. It works even when Claude doesn’t.' }],
+        ]}
+      />
+      <Facts
+        title={{ cs: 'Pod kapotou', en: 'Under the hood' }}
+        items={[
+          [{ cs: 'Jeden proces, jeden soubor', en: 'One process, one file' }, { cs: 'Server v Bunu a databáze SQLite. Žádný Redis, žádné fronty, cíl je pod 100 MB paměti.', en: 'A Bun server and a SQLite database. No Redis, no queues, and a target of under 100 MB of memory.' }],
+          [{ cs: 'Cizí data neprojdou překladem', en: 'Leaks don’t compile' }, { cs: 'Dotaz do databáze chce typ Scope a ten umí vyrobit jen kontrola práv. Kdo ji vynechá, kód nepřeloží.', en: 'A database query needs a Scope, and only the permission check can make one. Skip the check and the code won’t compile.' }],
+          [{ cs: 'Architekturu hlídá test', en: 'A test guards the architecture' }, { cs: 'SQL smí jen do repository, HTTP jen do routes. Soubor na špatném místě shodí testy.', en: 'SQL belongs in repositories, HTTP in routes. A file in the wrong place fails the tests.' }],
+          [{ cs: 'Dokumentace se nepíše', en: 'Nobody writes the API docs' }, { cs: 'OpenAPI se generuje ze schémat v Zodu a z něj typy pro příkazovou řádku.', en: 'OpenAPI is generated from the Zod schemas, and the types for the command line from that.' }],
+          [{ cs: 'Pořadí bez přečíslování', en: 'Reordering without renumbering' }, { cs: 'Pozice je zlomkový index. Přesun karty změní jeden řádek, ne celý sloupec.', en: 'A position is a fractional index. Moving a card changes one row, not the whole column.' }],
+          [{ cs: 'Bot nikdy nešéfuje', en: 'A bot is never the boss' }, { cs: 'Každý má svého člověka. Vlastnit prostor ani spravovat uživatele nesmí.', en: 'Each one has a human owner. It can’t own a workspace or manage users.' }],
+        ]}
+      />
+      <News tone="paper" releases={releases} />
       <Plans tone="sun" items={[
         [{ cs: 'Hotovo', en: 'Done' }, { cs: 'API a příkazová řádka, používám je denně', en: 'The API and the command line, in daily use' }],
         [{ cs: 'Teď', en: 'Now' }, { cs: 'Návrh webu: nejdřív jak se bude ovládat, pak vzhled', en: 'Designing the web: first how it works, then how it looks' }],
@@ -574,17 +596,6 @@ function Sidequest() {
           { cs: 'Ukázka, která celá poběží v prohlížeči', en: 'A demo that runs entirely in the browser' },
           { cs: 'Stroj času: jak nástěnka vypadala třeba před měsícem', en: 'A time machine: what the board looked like a month ago, say' }],
       ]} />
-      <Facts
-        title={{ cs: 'Pod kapotou', en: 'Under the hood' }}
-        items={[
-          [{ cs: 'Jeden proces, jeden soubor', en: 'One process, one file' }, { cs: 'Server v Bunu a databáze SQLite. Žádný Redis, žádné fronty, cíl je pod 100 MB paměti.', en: 'A Bun server and a SQLite database. No Redis, no queues, and a target of under 100 MB of memory.' }],
-          [{ cs: 'Cizí data neprojdou překladem', en: 'Leaks don’t compile' }, { cs: 'Dotaz do databáze chce typ Scope a ten umí vyrobit jen kontrola práv. Kdo ji vynechá, kód nepřeloží.', en: 'A database query needs a Scope, and only the permission check can make one. Skip the check and the code won’t compile.' }],
-          [{ cs: 'Architekturu hlídá test', en: 'A test guards the architecture' }, { cs: 'SQL smí jen do repository, HTTP jen do routes. Soubor na špatném místě shodí testy.', en: 'SQL belongs in repositories, HTTP in routes. A file in the wrong place fails the tests.' }],
-          [{ cs: 'Dokumentace se nepíše', en: 'Nobody writes the API docs' }, { cs: 'OpenAPI se generuje ze schémat v Zodu a z něj typy pro příkazovou řádku.', en: 'OpenAPI is generated from the Zod schemas, and the types for the command line from that.' }],
-          [{ cs: 'Pořadí bez přečíslování', en: 'Reordering without renumbering' }, { cs: 'Pozice je zlomkový index. Přesun karty změní jeden řádek, ne celý sloupec.', en: 'A position is a fractional index. Moving a card changes one row, not the whole column.' }],
-          [{ cs: 'Bot nikdy nešéfuje', en: 'A bot is never the boss' }, { cs: 'Každý má svého člověka. Vlastnit prostor ani spravovat uživatele nesmí.', en: 'Each one has a human owner. It can’t own a workspace or manage users.' }],
-        ]}
-      />
       <Deep
         code={{
           cs: `sq add 'Zalít kytky !high +domov'
@@ -679,7 +690,7 @@ function Server() {
   );
 }
 
-function Portfolio() {
+function Portfolio({ releases }: { releases: Releases }) {
   const tx = useText();
   return (
     <>
@@ -691,6 +702,7 @@ function Portfolio() {
           ))}
         </ol>
       </Band>
+      <News tone="paper" releases={releases} />
       <Band tone="dark">
         <H2 cs="Takhle vypadal předtím" en="What it looked like before" />
         <Themes />
@@ -727,7 +739,7 @@ function Portfolio() {
   );
 }
 
-const bodies: Record<Slug, () => ReactNode> = {
+const bodies: Record<Slug, (props: { releases: Releases }) => ReactNode> = {
   tabule: Tabule,
   jarvis: Jarvis,
   avitus: Avitus,

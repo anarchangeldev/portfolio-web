@@ -179,6 +179,10 @@ export const ui = {
     contact: { cs: 'Napiš mi', en: 'Get in touch' },
   },
   projects: { cs: 'Co stavím', en: 'What I build' },
+  news: {
+    title: { cs: 'Co je nového', en: 'What’s new' },
+    all: { cs: 'Všechny verze na GitHubu', en: 'All releases on GitHub' },
+  },
   style: {
     title: { cs: 'Claude píše jako já. Ne naopak.', en: 'Claude writes like me. Not the other way round.' },
     lead: {

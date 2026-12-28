@@ -17,8 +17,8 @@ export function SiteHead({ tone }: { tone: Tone }) {
         <Link className="brand" href="/">{siteConfig.nickname}</Link>
         <nav aria-label="Menu">
           <Link href="/#projects">{tx(ui.nav.projects)}</Link>
-          <Link href="/#experience">{tx(ui.nav.experience)}</Link>
           <Link href="/#about">{tx(ui.nav.about)}</Link>
+          <Link href="/#experience">{tx(ui.nav.experience)}</Link>
           <Link href="/articles">{tx(ui.nav.articles)}</Link>
           <Link className="btn" href="/#contact">{tx(ui.nav.contact)}</Link>
         </nav>

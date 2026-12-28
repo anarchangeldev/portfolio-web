@@ -18,12 +18,12 @@ export function T({ cs, en }: Text) {
   return <>{useText()({ cs, en })}</>;
 }
 
-export function Facts({ title, items }: { title?: Text; items: [title: Text, text: Text][] }) {
+export function Facts({ title, items }: { title: Text; items: [title: Text, text: Text][] }) {
   const tx = useText();
   return (
     <Band tone="calm">
-      {title && <H2 {...title} />}
-      <div className={`cols${title ? ' gap' : ''}`}>
+      <H2 {...title} />
+      <div className="cols gap">
         {items.map(([head, text]) => <div key={head.en}><h3>{tx(head)}</h3><p>{tx(text)}</p></div>)}
       </div>
     </Band>

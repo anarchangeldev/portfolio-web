@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { projects, slugs } from '@/config/site';
+import { siteConfig } from '@/config/content';
+import { projects, slugs, type Slug } from '@/config/site';
 import { ProjectPage } from '@/components/site/ProjectPage';
+import { fetchReleases, type Releases } from '@/lib/releases';
 
 export const dynamicParams = false;
 
@@ -25,5 +27,21 @@ export async function generateMetadata({ params }: PageProps<'/projects/[slug]'>
 
 export default async function Page({ params }: PageProps<'/projects/[slug]'>) {
   const { slug } = await params;
-  return <ProjectPage slug={projects.find((p) => p.slug === slug)!.slug} />;
+  const project = projects.find((p) => p.slug === slug)!;
+  return <ProjectPage slug={project.slug} releases={await releasesOf(project.slug)} />;
+}
+
+/**
+ * The page is made during the build and again once an hour. If GitHub fails then, the error stops only that renewal
+ * and visitors keep getting the last good page. A build has nothing to fall back on, so it goes on without the section.
+ */
+async function releasesOf(slug: Slug): Promise<Releases> {
+  try {
+    return await fetchReleases(slug, siteConfig.socials.github);
+  } catch (e) {
+    const isRenewal = process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build';
+    if (isRenewal) throw e;
+    console.warn(`No releases for ${slug}: ${e instanceof Error ? e.message : 'unknown error'}`);
+    return { list: [] };
+  }
 }

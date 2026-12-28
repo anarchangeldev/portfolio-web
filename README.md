@@ -31,10 +31,12 @@ npm install
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Two optional variables go to `.env.local`:
+Open [localhost:3000](http://localhost:3000). Optional variables go to `.env.local`:
 
 - `NEXT_PUBLIC_FORMSPREE_ID`: where the contact form sends messages
-- `GITHUB_TOKEN`: with the `read:user` scope, for the contribution graph
+- `GITHUB_TOKEN`: with the `read:user` scope, for the contribution graph; it also raises GitHub's limit for reading releases
+- `SIDEQUEST_RELEASES_TOKEN`: a fine-grained token for the private `sidequest` repository only, with read access to
+  *Contents*. Its releases then show on the project page. Only the server uses it; without it the section is missing
 
 Views and reactions of articles are kept in memory during development. The deployed site keeps them in Redis
 behind the REST interface that Upstash uses, hosted anywhere: `KV_REST_API_URL` is its address and `KV_REST_API_TOKEN`
@@ -52,8 +54,12 @@ app/(terminal)/        the terminal, a separate root layout at /terminal
 components/site/       sections, project pages and their demos
 components/terminal/   shell, file system, puzzles and the screen
 config/                texts, projects, jobs
+docs/                  the handbook and a template of a project page
 scripts/               CV as PDF, share images
 ```
+
+What each page is for, why it looks the way it does and how to add a project is in the
+[handbook](docs/prirucka.md) (in Czech).
 
 After changing texts, regenerate the files against a running server:
 

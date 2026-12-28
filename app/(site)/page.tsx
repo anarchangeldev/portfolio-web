@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { About } from '@/components/site/About';
 import { Calm } from '@/components/site/Calm';
 import { HeroOrbit } from '@/components/site/HeroOrbit';
 import { ProjectTiles } from '@/components/site/ProjectTiles';
@@ -18,6 +19,7 @@ export default async function Home() {
       <main id="obsah">
         <HeroOrbit />
         <ProjectTiles />
+        <About />
         <Calm weeks={weeks} showGraph={showGraph} />
       </main>
     </>
