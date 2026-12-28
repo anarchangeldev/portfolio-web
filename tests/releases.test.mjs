@@ -74,6 +74,25 @@ test('reads paragraphs, lists and code', () => {
   ]);
 });
 
+test('knows what stays visible in a folded release', () => {
+  const intro = (text) => pickReleases([release('1.0', { body: text })])[0].intro.en;
+  assert.equal(intro('New.\n\n- one\n- two'), 1);
+  assert.equal(intro('New.'), 1);
+  assert.equal(intro('## Hello\n\nNew.\n\n- one'), 2);
+  assert.equal(intro('**Big** news.\n\nMore.'), 1);
+});
+
+test('a release without an opening sentence is never folded into nothing', () => {
+  for (const text of ['- one\n- two', '## Fixes\n\n- one\n\nMore.', '```\ncode\n```\n\nMore.', '## Only a heading']) {
+    const [{ body, intro }] = pickReleases([release('1.0', { body: text })]);
+    assert.equal(intro.en, body.en.length, text);
+  }
+});
+
+test('each language has its own opening', () => {
+  assert.deepEqual(pickReleases([release('1.0', { body: 'New.\n\n- one\n\n## Česky\n\n- jedna\n\nDalší.' })])[0].intro, { cs: 2, en: 1 });
+});
+
 test('keeps HTML as text and lets only https addresses become links', () => {
   assert.deepEqual(blocksOf('<img src=x onerror=alert(1)><script>x</script>'), [{ text: ['<img src=x onerror=alert(1)><script>x</script>'] }]);
   for (const address of ['javascript:alert', 'JaVaScRiPt:x', 'data:text/html,x', 'http://example.com', '//example.com', '/cv', 'https://user:secret@example.com', 'https:']) {

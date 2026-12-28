@@ -10,7 +10,10 @@ import { useText } from './useText';
 
 const SHOWN = 3;
 
-/** Releases from GitHub: the latest few, the older ones after a click, or all of them at once with `showAll`. A project without any has no such section. */
+/**
+ * Releases from GitHub: the latest one whole, a few older ones folded and the rest after a click.
+ * With `showAll` all of them at once and whole. A project without any has no such section.
+ */
 export function News({ tone, releases: { list, all }, showAll = false }: { tone: Tone | 'paper' | 'calm'; releases: Releases; showAll?: boolean }) {
   const tx = useText();
   const { locale } = useLocale();
@@ -28,12 +31,12 @@ export function News({ tone, releases: { list, all }, showAll = false }: { tone:
     <Band tone={tone}>
       <h2>{tx(ui.news.title)}</h2>
       <ol className="time news">
-        {(isOpen ? list : list.slice(0, SHOWN)).map(({ version, name, date, body }, i) => (
+        {(isOpen ? list : list.slice(0, SHOWN)).map(({ version, name, date, body, intro }, i) => (
           <li key={version}>
             <span>{!name.includes(version) && <b>{version}</b>}<When date={date} /></span>
             <div>
               <h3 {...(i === SHOWN && { ref: firstOlder, tabIndex: -1 })}>{name}</h3>
-              {body[locale].map((block, i) => <Part key={i} block={block} />)}
+              <Body blocks={body[locale]} intro={showAll || i === 0 ? Infinity : intro[locale]} name={name} />
             </div>
           </li>
         ))}
@@ -43,6 +46,23 @@ export function News({ tone, releases: { list, all }, showAll = false }: { tone:
         {all && <a className="link" href={all}>{tx(ui.news.all)}</a>}
       </div>
     </Band>
+  );
+}
+
+/** Everything after the first `intro` blocks waits behind a click. */
+function Body({ blocks, intro, name }: { blocks: Block[]; intro: number; name: string }) {
+  const tx = useText();
+  const parts = blocks.map((block, i) => <Part key={i} block={block} />);
+  return (
+    <>
+      {parts.slice(0, intro)}
+      {parts.length > intro && (
+        <details>
+          <summary>{tx(ui.news.details)}<span className="sr">: {name}</span></summary>
+          {parts.slice(intro)}
+        </details>
+      )}
+    </>
   );
 }
 

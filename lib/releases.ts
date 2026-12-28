@@ -31,6 +31,8 @@ export interface Release {
   /** When the released commit was made (ISO). The date of publishing would be wrong for a release written later. */
   date: string;
   body: Record<'cs' | 'en', Block[]>;
+  /** how many blocks at the beginning stay visible when the release is folded */
+  intro: Record<'cs' | 'en', number>;
 }
 export interface Releases {
   list: Release[];
@@ -77,12 +79,16 @@ export function pickReleases(answer: unknown, closed?: string): Release[] {
   return answer
     .filter((r) => r && !r.draft && !r.prerelease && typeof r.body === 'string' && typeof r.tag_name === 'string' && !Number.isNaN(Date.parse(r.created_at)))
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
-    .map((r) => ({
-      version: r.tag_name.replace(/^v(?=\d)/, ''),
-      name: (typeof r.name === 'string' && r.name.trim()) || r.tag_name,
-      date: r.created_at,
-      body: bodyOf(r.body, closed),
-    }))
+    .map((r) => {
+      const body = bodyOf(r.body, closed);
+      return {
+        version: r.tag_name.replace(/^v(?=\d)/, ''),
+        name: (typeof r.name === 'string' && r.name.trim()) || r.tag_name,
+        date: r.created_at,
+        body,
+        intro: { cs: introOf(body.cs), en: introOf(body.en) },
+      };
+    })
     .filter(({ body }) => body.en.length > 0)
     .slice(0, MOST);
 }
@@ -94,6 +100,13 @@ function bodyOf(markdown: string, closed?: string): Release['body'] {
   const en = blocksOf(withoutFooter(english), closed);
   const cs = blocksOf(withoutFooter(czech.join('\n')), closed);
   return { en: en.length ? en : cs, cs: cs.length ? cs : en };
+}
+
+/** The opening paragraph with any headings above it. A release that starts with something else has no short version, so all of it is the intro. */
+function introOf(blocks: Block[]) {
+  const isHeading = (block: Block) => 'text' in block && block.text.length === 1 && typeof block.text[0] === 'object' && 'bold' in block.text[0];
+  const first = blocks.findIndex((block) => !isHeading(block));
+  return first >= 0 && 'text' in blocks[first] ? first + 1 : blocks.length;
 }
 
 /** Drops closing paragraphs about installing and where to read more; the project page says that itself. The first paragraph always stays. */

@@ -168,6 +168,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .time > li > span { color: var(--muted); }
 .time p { margin-top: 6px; }
 .news { max-width: 960px; }
+.news summary { width: fit-content; padding: 8px 0; font-weight: 600; cursor: pointer; }
 .news b { display: block; color: var(--ink); }
 .news .checks { gap: 6px; margin-bottom: 0; }
 .news ol.checks { list-style: decimal; padding-left: 1.4em; }

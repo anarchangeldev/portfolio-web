@@ -121,8 +121,9 @@ Od hry k podrobnostem: nahoře si každý na něco klikne, dole je to pro nerdy.
 4. **Jak to vypadá**, volitelně: snímky skutečné aplikace s vymyšlenými daty.
 5. **Proč je to takhle**, vždycky: tři nebo šest krátkých bodů (`Facts`).
 6. **Co neumí**, volitelně. Hodí se tam, kde si projekt může někdo nainstalovat.
-7. **Co je nového**, u projektů s repozitářem na GitHubu: poslední tři releasy (`News`), starší po kliknutí
-   na „Zobrazit víc“. Bez releasu se sekce neukáže.
+7. **Co je nového**, u projektů s repozitářem na GitHubu: poslední tři releasy (`News`). Nejnovější je
+   celý, starší mají úvodní větu a „Podrobnosti“ na rozkliknutí. Další ukáže „Zobrazit víc“, taky sbalené.
+   Bez releasu se sekce neukáže.
 8. **Kam to míří**, volitelně: schválené plány (`Plans`).
 9. **Až na dno**, vždycky poslední: ukázka kódu a parametry (`Deep`).
 10. **Spodní navigace**, vždycky a sama.
@@ -175,7 +176,7 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
 
 - Pořadí: Jak se měnil, Co je nového, Takhle vypadal předtím, Rozhodnutí, Až na dno.
 - Ukázka: až druhá, přepíná snímky starého terminálu v různých barvách.
-- Jiné: „Co je nového“ ukáže rovnou všechny releasy celé, bez „Zobrazit víc“. Novinky jsou tu hlavní atrakce.
+- Jiné: „Co je nového“ ukáže rovnou všechny releasy celé, bez sbalování a bez „Zobrazit víc“. Novinky jsou tu hlavní atrakce.
 - Jiné: začíná historií, kterou bere ze `siteHistory` i terminál (`git log`). Odkaz na kód je u ukázky, ne v hlavičce.
 
 
@@ -205,8 +206,8 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
   dostane obyčejný odkaz.
 - **Graf z GitHubu** se načítá na serveru jednou za den. Když GitHub neodpoví, ostrý web sekci vynechá.
 - **Novinky u projektů** jsou GitHub Releases. Server je obnovuje jednou za hodinu (`lib/releases.ts`), nejvýš
-  dvacet. Při výpadku zůstanou poslední načtené. Když GitHub neodpoví už při buildu, sekce se objeví až s další obnovou. Sidequest potřebuje
-  vlastní token, bez něj sekci nemá.
+  dvacet. Při výpadku zůstanou poslední načtené. Když GitHub neodpoví už při buildu, sekce se objeví až s další
+  obnovou. Sidequest potřebuje vlastní token, bez něj sekci nemá.
 - **Zobrazení a reakce** jsou v Redisu. Když neodpovídá, čísla se neukážou a článek funguje dál.
 - **Formulář** posílá Formspree. Když se zpráva neodešle, návštěvník to uvidí a web mu poradí LinkedIn.
 
@@ -233,6 +234,7 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
    poslední.
 2. Text: jedna věta a jeden až čtyři body, lidsky. Nejdřív anglicky, pod nadpisem `## Česky` totéž česky.
    Bez českého textu web ukáže anglický, úplně bez popisu release neukáže.
+   Začni větou: jen ta zůstane vidět, až release zestárne. Když text začíná rovnou seznamem, nesbalí se a zůstane celý.
 3. Claude ho může navrhnout sám, vydá se až po Lukášově souhlasu s textem.
 4. Na webu je do hodiny. Koncepty a prerelease se neukazují. Datum je podle commitu, ne podle vydání.
 5. Projdi stránku projektu, hlavně plány: co release splnil, to z nich vyndej.
