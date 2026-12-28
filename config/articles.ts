@@ -15,12 +15,14 @@ export type Block =
   /** What is kept where. */
   | { places: [what: string, where: string][] }
   | { steps: string[] }
+  /** Square photos from public/media next to each other, on a phone one under the other. The caption names the author and the licence. */
+  | { photos: { file: string; alt: string; caption: string }[] }
   | { talk: [who: string, text: string][] };
 
 export interface ArticleHead {
   slug: string;
   /** The project it is about: gives the page its colour, picture and the link at the end. */
-  about: Slug | 'style' | 'workflow' | 'council';
+  about: Slug | 'style' | 'workflow' | 'council' | 'runes';
   /** Day of publishing, YYYY-MM-DD. */
   date: string;
   title: Text;
@@ -34,6 +36,66 @@ export interface Article extends ArticleHead {
 
 /** Every fact here has a source in a repository or in what Lukáš said. Samples of code are shortened or made up. */
 export const articles: Article[] = [
+  {
+    slug: 'runes',
+    about: 'runes',
+    date: '2026-12-28',
+    title: { cs: 'Runy, co fungují', en: 'Runes that work' },
+    lead: {
+      cs: 'Jeden kámen popsali v 9. století, druhý v roce 2019. Na tom druhém běží Excel.',
+      en: 'One stone was written on in the 9th century, the other one in 2019. The second one runs Excel.',
+    },
+    body: {
+      cs: [
+        { photos: [
+          { file: 'runes-rok', alt: 'Šedý kámen hustě popsaný řádky run', caption: 'Runový kámen z Röku (Ög 136) ve Švédsku, výřez. Foto: [L’imaginaire](https://commons.wikimedia.org/wiki/File:R%C3%B6k_runestone_%28R%C3%B6k,_%C3%96desh%C3%B6g_Municipality,_%C3%96sterg%C3%B6tland,_Sweden%29.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)' },
+          { file: 'runes-ryzen', alt: 'Povrch čipu pod mikroskopem, modré bloky oddělené rovnými čarami', caption: 'Čip s jádry z procesoru AMD Ryzen 5 3600 pod mikroskopem, výřez. Foto: [Fritzchens Fritz](https://commons.wikimedia.org/wiki/File:AMD@7nm%2812nmIOD%29@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx11_CCD_polysilicon@5x.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)' },
+        ] },
+        'Runy byly hlavně písmo. Já vím, taky zklamání. Runolog Michael Barnes má v učebnici, že [důkazů o kouzelné moci samotných run je málo](https://scholarworks.iu.edu/journals/index.php/tmr/article/view/18626/24739) a že si kolem nich badatelé občas domýšleli víc, než měli.',
+        'V norském Bergenu se našlo asi 670 středověkých nápisů, většinou na dřívkách. Jsou tam jmenovky na věci, „lásko, polib mě“ a taky [„Gyda ti vzkazuje, ať jdeš domů“](https://en.wikipedia.org/wiki/Bryggen_inscriptions). Runová SMS.',
+        'Úplně bez magie to zase není. [Kámen v Björketorpu](https://en.wikipedia.org/wiki/Bj%C3%B6rketorp_Runestone) slibuje zákeřnou smrt každému, kdo ho rozbije. Takové licenční podmínky.',
+        'Ten na první fotce má kolem [760 znaků](https://en.wikipedia.org/wiki/R%C3%B6k_runestone). Kus textu je zašifrovaný posunem písmen a o tom, co celý nápis znamená, se badatelé přou dodnes. Čili legacy kód.',
+        'Na druhé fotce je kousek křemíku, asi 10 × 7 milimetrů. Je na něm [3,8 miliardy tranzistorů](https://en.wikipedia.org/wiki/Zen_2), malinkých spínačů. To je pět milionů na každou runu z Röku. A recept fakt začíná kamenem:',
+        { steps: [
+          'Vezmi křemen.',
+          'V peci z něj uhlíkem vytáhni kyslík. Zbyde křemík.',
+          'Čisti ho, dokud nemá 99,9999999 %.',
+          'Roztav ho a vytáhni z něj jeden velký krystal.',
+          'Nařež ho na plátky tenčí než milimetr.',
+          'Světlem na ně promítni vzor, vyleptej ho a přidej další vrstvu. A znovu. Celé to může trvat čtyři měsíce.',
+        ] },
+        'Že do kamene ryjeme světlem, je trochu nadsázka. Světlo jen nakreslí vzor do citlivé vrstvy a materiál mizí až potom při leptání. A těch „7 nm“, co má tenhle čip v papírech, na něm pravítkem nenajdeš. [Už od devadesátek](https://en.wikipedia.org/wiki/7_nm_process) to není rozměr ničeho konkrétního, jen jméno výrobní generace.',
+        'Hláška, že procesor je kámen, který jsme obelstili, aby myslel, není moje. Koluje minimálně od března 2017, kdy ji [tweetnul účet daisyowl](https://x.com/daisyowl/status/841802094361235456). Hned pod tím je upřesnění, že kámen se musí nejdřív rozplácnout a dát do něj blesk. Technicky vzato bez připomínek.',
+        '„Myslet“ je teda silné slovo. Umí sčítat, porovnávat a skočit jinam, jenom nechutně rychle. Co z toho má vzniknout, mu píšu já. V Javě.',
+        'Arthur C. Clarke napsal [v roce 1968](https://en.wikipedia.org/wiki/Clarke%27s_three_laws), že dost vyspělá technologie se nedá rozeznat od magie. Pokreslili jsme kámen miliardami znaků a on kvůli tomu počítá. Kdyby tohle uměl ten z Röku, tak o magii run nikdo nepochybuje.',
+        'Mimochodem, runa se staroseversky řekne `rún`. Bez čárky je to příkaz.',
+      ],
+      en: [
+        { photos: [
+          { file: 'runes-rok', alt: 'A grey stone densely covered in rows of runes', caption: 'The Rök runestone (Ög 136) in Sweden, cropped. Photo: [L’imaginaire](https://commons.wikimedia.org/wiki/File:R%C3%B6k_runestone_%28R%C3%B6k,_%C3%96desh%C3%B6g_Municipality,_%C3%96sterg%C3%B6tland,_Sweden%29.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)' },
+          { file: 'runes-ryzen', alt: 'The surface of a chip under a microscope, blue blocks separated by straight lines', caption: 'The chip with the cores of an AMD Ryzen 5 3600 under a microscope, cropped. Photo: [Fritzchens Fritz](https://commons.wikimedia.org/wiki/File:AMD@7nm%2812nmIOD%29@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx11_CCD_polysilicon@5x.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)' },
+        ] },
+        'Runes were mostly just writing. I know, bummer. The runologist Michael Barnes says in his handbook that [there’s little evidence anyone thought the runes themselves were magic](https://scholarworks.iu.edu/journals/index.php/tmr/article/view/18626/24739), and that some scholars let their imagination run a bit.',
+        'In Bergen, Norway, they dug up about 670 medieval inscriptions, mostly on bits of wood. There are name tags, there’s “my darling, kiss me”, and there’s [“Gyda tells you to go home”](https://en.wikipedia.org/wiki/Bryggen_inscriptions). A text message, in runes.',
+        'It’s not completely magic-free though. [The stone in Björketorp](https://en.wikipedia.org/wiki/Bj%C3%B6rketorp_Runestone) promises an insidious death to whoever breaks it. So, terms and conditions.',
+        'The one in the first photo has around [760 characters](https://en.wikipedia.org/wiki/R%C3%B6k_runestone). Part of the text is encrypted by shifting letters, and scholars still argue about what the whole thing means. Legacy code, basically.',
+        'The second photo is a piece of silicon, about 10 × 7 millimetres. It has [3.8 billion transistors](https://en.wikipedia.org/wiki/Zen_2) on it, which are tiny switches. That’s five million for every rune on the Rök stone. And the recipe really does start with a rock:',
+        { steps: [
+          'Take some quartz.',
+          'Use carbon and a furnace to pull the oxygen out. You’re left with silicon.',
+          'Keep cleaning until it’s 99.9999999% pure.',
+          'Melt it and pull out one big crystal.',
+          'Slice it thinner than a millimetre.',
+          'Project a pattern on it with light, etch it, add another layer. Repeat. The whole thing can take four months.',
+        ] },
+        'Saying we carve it with light is a bit of a stretch. The light only draws the pattern into a sensitive layer, and the material goes away later, when it’s etched. And don’t go looking for the “7 nm” from the spec sheet with a ruler. [Since the nineties](https://en.wikipedia.org/wiki/7_nm_process) that number hasn’t been the size of anything in particular, it’s just what that generation is called.',
+        'The line about a CPU being a rock we tricked into thinking isn’t mine. It’s been going around since at least March 2017, when [daisyowl tweeted it](https://x.com/daisyowl/status/841802094361235456). Right below there’s a clarification that first you have to flatten the rock and put lightning inside it. No notes.',
+        '“Thinking” is generous, by the way. It can add, compare and jump somewhere else, just stupidly fast. What’s supposed to come out of that is on me. I tell it in Java.',
+        'Arthur C. Clarke wrote [in 1968](https://en.wikipedia.org/wiki/Clarke%27s_three_laws) that any sufficiently advanced technology is indistinguishable from magic. We drew billions of signs on a rock and now it does maths. If the one in Rök could do that, nobody would be arguing about magic runes.',
+        'Oh, and the Old Norse word for a rune is `rún`. Drop the accent and it’s a command.',
+      ],
+    },
+  },
   {
     slug: 'job-for-an-if',
     about: 'workflow',

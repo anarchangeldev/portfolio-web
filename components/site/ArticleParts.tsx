@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale } from '@/components/LocaleProvider';
 import type { ArticleHead, Block, Layer } from '@/config/articles';
@@ -6,7 +7,7 @@ import { projects, type Tone } from '@/config/site';
 import { Art } from './Art';
 import { Lines } from './CodeDeck';
 
-export const toneOf = ({ about }: ArticleHead): Tone => about === 'workflow' ? 'pink' : about === 'council' ? 'violet' : projects.find((p) => p.slug === about)?.tone ?? 'cyan';
+export const toneOf = ({ about }: ArticleHead): Tone => about === 'workflow' ? 'pink' : about === 'council' ? 'violet' : about === 'runes' ? 'coral' : projects.find((p) => p.slug === about)?.tone ?? 'cyan';
 
 /** One session in the middle, the others around it. */
 const sessions = [[42, 34, 'mint'], [178, 30, 'cyan'], [190, 104, 'sun'], [36, 112, 'on-ink'], [112, 134, 'mint']] as const;
@@ -14,7 +15,7 @@ const sessions = [[42, 34, 'mint'], [178, 30, 'cyan'], [190, 104, 'sun'], [36, 1
 /** Six chairs around the plan. */
 const seats = [[62, 32, 'sun'], [110, 20, 'mint'], [158, 32, 'cyan'], [62, 120, 'coral'], [110, 132, 'on-ink'], [158, 120, 'pink']] as const;
 
-/** The picture of the project; the Java style, the workflow and the council have none, so they get their own. */
+/** The picture of the project; the other topics have none, so they get their own. */
 export function ArticleArt({ about }: Pick<ArticleHead, 'about'>) {
   if (about === 'workflow') {
     return (
@@ -33,6 +34,16 @@ export function ArticleArt({ about }: Pick<ArticleHead, 'about'>) {
         <ellipse cx="110" cy="76" rx="58" ry="32" fill="var(--ink)" />
         <rect x="94" y="62" width="32" height="28" rx="4" fill="var(--on-ink)" />
         {[69, 76, 83].map((y) => <rect key={y} x="100" y={y - 1.5} width={y === 83 ? 12 : 20} height="3" rx="1.5" fill="var(--ink)" />)}
+      </svg>
+    );
+  }
+  if (about === 'runes') {
+    return (
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        {[52, 74, 96].map((y) => <path key={y} d={`M44 ${y}H176`} stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />)}
+        <path d="M62 128 58 58 76 24 128 18 162 44 158 128Z" fill="var(--ink)" stroke="var(--ink)" strokeWidth="6" strokeLinejoin="round" />
+        {/* ᚱᚢᚾ, the word for a rune */}
+        <path d="M76 106V50L92 62 76 76 92 106M106 106V50L122 66V106M142 106V50M133 70 151 84" fill="none" stroke="var(--sun)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
@@ -102,6 +113,18 @@ function BlockView({ block }: { block: Block }) {
     );
   }
   if ('steps' in block) return <ol className="steps">{block.steps.map((text) => <li key={text}>{text}</li>)}</ol>;
+  if ('photos' in block) {
+    return (
+      <div className="photos">
+        {block.photos.map(({ file, alt, caption }) => (
+          <figure key={file}>
+            <Image src={`/media/${file}.webp`} width={980} height={980} alt={alt} loading="eager" sizes="(max-width: 560px) 92vw, 480px" />
+            <figcaption><Inline text={caption} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    );
+  }
   if ('talk' in block) {
     return (
       <ol className="talk">
