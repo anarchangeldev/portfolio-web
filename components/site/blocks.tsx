@@ -40,6 +40,26 @@ export function Steps({ items }: { items: [head: Text, text: Text][] }) {
   );
 }
 
+/** What comes next for a project, from the nearest to the wildest. No dates and no promises. */
+export function Plans({ tone, items }: { tone: Tone; items: [when: Text, ...what: Text[]][] }) {
+  const tx = useText();
+  return (
+    <Band tone={tone}>
+      <H2 cs="Kam to míří" en="Where it’s heading" />
+      <ol className="flow plans">
+        {items.map(([when, ...what]) => (
+          <li key={when.en}>
+            <span>{tx(when)}</span>
+            {what.length > 1
+              ? <ul className="checks">{what.map((item) => <li key={item.en}><b>{tx(item)}</b></li>)}</ul>
+              : <b>{tx(what[0])}</b>}
+          </li>
+        ))}
+      </ol>
+    </Band>
+  );
+}
+
 /** The bottom of every project page: the nerdiest details, as a sample of code and a spec sheet. */
 export function Deep({ code, note, specs }: { code: string | Text; note: Text; specs: [label: Text, value: Text][] }) {
   const tx = useText();

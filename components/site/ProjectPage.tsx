@@ -6,7 +6,7 @@ import { siteConfig } from '@/config/content';
 import { projects, ui, type Slug, type Text, siteHistory } from '@/config/site';
 import { Art } from './Art';
 import { land } from './dive';
-import { Band, Deep, Facts, H2, Steps, T } from './blocks';
+import { Band, Deep, Facts, H2, Plans, Steps, T } from './blocks';
 import { SiteHead } from './SiteHead';
 import { Flow, type FlowCase } from './demos/Flow';
 import { Generations } from './demos/Generations';
@@ -67,6 +67,13 @@ function Shot({ file, width, height, alt, caption, className }: { file: string; 
     </figure>
   );
 }
+
+/** The usual steps of `Plans`. */
+const plan = {
+  next: { cs: 'Další na řadě', en: 'Up next' },
+  then: { cs: 'Pak', en: 'Then' },
+  maybe: { cs: 'Možná jednou', en: 'Maybe one day' },
+} satisfies Record<string, Text>;
 
 /* ─── Tabule ─────────────────────────────────────────────────────────────── */
 
@@ -243,6 +250,18 @@ function Tokward() {
         [{ cs: 'Nic se neztratí', en: 'Nothing gets lost' }, { cs: 'Staré hodnoty jdou do archivu a dají se vrátit.', en: 'Old values go to an archive and can be restored.' }],
         [{ cs: 'Záznam nejde potichu přepsat', en: 'The log can’t be quietly edited' }, { cs: 'Každý řádek drží otisk toho předchozího.', en: 'Every line carries the fingerprint of the one before.' }],
       ]} />
+      <Plans tone="violet" items={[
+        [plan.next,
+          { cs: 'Tokeny i pro aplikace s oknem, nejen pro terminál', en: 'Tokens for apps with a window too, not just the terminal' },
+          { cs: 'Dočasné povolení pro AI, které jde zase vzít zpátky', en: 'Temporary permission for the AI that can be taken back' }],
+        [plan.then,
+          { cs: 'Linux', en: 'Linux' },
+          { cs: 'Automatická výměna tokenů', en: 'Automatic token rotation' },
+          { cs: 'Úrovně přístupu a odemykání přes Touch ID', en: 'Access levels and unlocking with Touch ID' }],
+        [plan.maybe,
+          { cs: 'Windows', en: 'Windows' },
+          { cs: 'Schvalování z telefonu', en: 'Approving from a phone' }],
+      ]} />
       <Deep
         code={{
           cs: `# instalace na macOS
@@ -278,7 +297,6 @@ tok run github=GH_TOKEN -- gh pr list
           [{ cs: 'Přihlášení', en: 'Sign-in' }, { cs: 'Jednorázová služba na localhostu, na jeden web a šedesát sekund', en: 'A one-shot service on localhost, for one site and sixty seconds' }],
           [{ cs: 'Audit', en: 'Audit' }, { cs: 'JSON řádky v hashovém řetězu. Ukáže první, který nesedí.', en: 'JSON lines in a hash chain. It points at the first one that doesn’t match.' }],
           [{ cs: 'Licence', en: 'Licence' }, { cs: 'Apache 2.0, zatím jen pro macOS', en: 'Apache 2.0, macOS only for now' }],
-          [{ cs: 'Co se chystá', en: 'What’s next' }, { cs: 'Třídy přístupu: citlivější tokeny až po Touch ID', en: 'Access classes: sensitive tokens only after Touch ID' }],
         ]}
       />
     </>
@@ -465,8 +483,19 @@ function Avitus() {
       />
       <Band tone="paper">
         <H2 cs="Co neumí" en="What it can’t do" />
-        <p className="lead"><T cs="Staré písmo čte Claude s chybami, proto ty otazníky. Vyzkoušené je to na macOS a na jednom skutečném rodokmenu. Přímo na Windows to nefunguje." en="Claude makes mistakes reading old handwriting, hence the question marks. It’s been tested on macOS and on one real family tree. It doesn’t run directly on Windows." /></p>
+        <p className="lead"><T cs="Staré písmo čte Claude s chybami, proto ty otazníky. Vyzkoušené je to na macOS a na jednom skutečném rodokmenu. Přímo na Windows to zatím nefunguje." en="Claude makes mistakes reading old handwriting, hence the question marks. It’s been tested on macOS and on one real family tree. It doesn’t run directly on Windows yet." /></p>
       </Band>
+      <Plans tone="mint" items={[
+        [plan.next, { cs: 'Verze pro Windows', en: 'A Windows version' }],
+        [plan.then,
+          { cs: 'Okno místo terminálu', en: 'A window instead of the terminal' },
+          { cs: 'Kontrola cizího rodokmenu (GEDCOM) i bez AI. Najde třeba otce, co umřel před narozením syna.', en: 'Checking someone else’s family tree (GEDCOM), even without AI. Say, a father who died before his son was born.' },
+          { cs: 'Rodinná kniha v PDF', en: 'A family book as a PDF' }],
+        [plan.maybe,
+          { cs: 'Režim, kde čtení potvrzuje člověk', en: 'A mode where a person confirms what was read' },
+          { cs: 'Víc rodokmenů vedle sebe', en: 'Several family trees side by side' },
+          { cs: 'Jiná AI než Claude', en: 'An AI other than Claude' }],
+      ]} />
       <Deep
         code={{
           cs: `# instalace na macOS
@@ -531,15 +560,20 @@ function Sidequest() {
         [{ cs: 'Claude jako kolega', en: 'Claude as a colleague' }, { cs: 'Má vlastní účet, roli a token. Bere si úkoly přes stejné API jako já.', en: 'It has its own account, role and token, and takes tasks through the same API as I do.' }],
         [{ cs: 'Bez AI uvnitř', en: 'No AI inside' }, { cs: 'Aplikace sama žádný model nevolá. Funguje, i když Claude ne.', en: 'The app itself never calls a model. It works even when Claude doesn’t.' }],
       ]} />
-      <Band tone="sun">
-        <H2 cs="Kam to jde" en="Where it’s heading" />
-        <Steps items={[
-          [{ cs: 'Hotovo', en: 'Done' }, { cs: 'API a příkazová řádka, používám je denně', en: 'The API and the command line, in daily use' }],
-          [{ cs: 'Teď', en: 'Now' }, { cs: 'Návrh webu: nejdřív jak se bude ovládat, pak vzhled', en: 'Designing the web: first how it works, then how it looks' }],
-          [{ cs: 'Dál', en: 'Next' }, { cs: 'Z mého Macu na vlastní VPS, s denní zálohou', en: 'From my Mac to my own VPS, with a daily backup' }],
-          [{ cs: 'Později', en: 'Later' }, { cs: 'Pustit k tomu i rodinu, pak zveřejnit kód', en: 'Let the family in, then publish the code' }],
-        ]} />
-      </Band>
+      <Plans tone="sun" items={[
+        [{ cs: 'Hotovo', en: 'Done' }, { cs: 'API a příkazová řádka, používám je denně', en: 'The API and the command line, in daily use' }],
+        [{ cs: 'Teď', en: 'Now' }, { cs: 'Návrh webu: nejdřív jak se bude ovládat, pak vzhled', en: 'Designing the web: first how it works, then how it looks' }],
+        [plan.then,
+          { cs: 'Samotný web', en: 'The web itself' },
+          { cs: 'Stěhování na vlastní server, i se zálohou', en: 'Moving to my own server, with a backup' }],
+        [{ cs: 'Později', en: 'Later' },
+          { cs: 'Přílohy a obrázky', en: 'Attachments and pictures' },
+          { cs: 'Opakované úkoly', en: 'Recurring tasks' },
+          { cs: 'Upozornění', en: 'Notifications' }],
+        [plan.maybe,
+          { cs: 'Ukázka, která celá poběží v prohlížeči', en: 'A demo that runs entirely in the browser' },
+          { cs: 'Stroj času: jak nástěnka vypadala třeba před měsícem', en: 'A time machine: what the board looked like a month ago, say' }],
+      ]} />
       <Facts
         title={{ cs: 'Pod kapotou', en: 'Under the hood' }}
         items={[
@@ -573,7 +607,6 @@ sq done HOME-7`,
           [{ cs: 'Token', en: 'Token' }, { cs: 'Půjčí si ho z tokwardu na jeden příkaz', en: 'Borrowed from tokward for one command' }],
           [{ cs: 'Historie', en: 'History' }, { cs: 'Každá změna zapíše událost ve stejné transakci', en: 'Every change writes an event in the same transaction' }],
           [{ cs: 'Cizí prostor', en: 'Someone else’s workspace' }, { cs: 'Odpoví 404, ne 403. Neprozradí ani, že existuje.', en: 'Answers 404, not 403. It won’t even admit it exists.' }],
-          [{ cs: 'Bláznivý nápad', en: 'Wild idea' }, { cs: 'Demo, kde celý server poběží v prohlížeči nad SQLite ve WebAssembly', en: 'A demo with the whole server running in the browser, on SQLite in WebAssembly' }],
         ]}
       />
     </>

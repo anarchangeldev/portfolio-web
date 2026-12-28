@@ -308,13 +308,17 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
 .node.done { background: var(--mint); box-shadow: 0 6px 0 color-mix(in oklab, var(--mint) 60%, black); }
 
 .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
-.flow li { background: var(--calm); color: var(--ink); border-radius: 22px; padding: 20px; min-height: 150px; box-shadow: 0 7px 0 color-mix(in oklab, var(--bg) 68%, black); animation: rise .35s both; animation-delay: calc(var(--i) * .4s); }
-.flow li:nth-child(2) { background: var(--pink); } .flow li:nth-child(3) { background: var(--cyan); } .flow li:nth-child(4) { background: var(--mint); }
-.t-violet .flow li:nth-child(2) { background: var(--sun); }
-.flow li.bad { background: var(--ink); color: var(--on-ink); }
-.dark .flow li.bad { background: var(--coral); color: var(--ink); }
+.flow > li { background: var(--calm); color: var(--ink); border-radius: 22px; padding: 20px; min-height: 150px; box-shadow: 0 7px 0 color-mix(in oklab, var(--bg) 68%, black); animation: rise .35s both; animation-delay: calc(var(--i) * .4s); }
+.flow > li:nth-child(2) { background: var(--pink); } .flow > li:nth-child(3) { background: var(--cyan); } .flow > li:nth-child(4) { background: var(--mint); }
+.t-violet .flow > li:nth-child(2) { background: var(--sun); }
+.flow > li.bad { background: var(--ink); color: var(--on-ink); }
+.dark .flow > li.bad { background: var(--coral); color: var(--ink); }
 .flow span { display: block; font-size: 15px; margin-bottom: 10px; }
 .flow b { font-size: 19px; line-height: 1.25; font-weight: 600; display: block; }
+.flow.plans { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); padding: 0; list-style: none; margin-bottom: 0; }
+.flow.plans > li { min-height: 0; }
+.plans > li:nth-child(5) { background: var(--violet); }
+.flow.plans .checks { margin-top: 0; }
 @keyframes rise { from { opacity: .15; translate: 0 10px; } }
 
 .line { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; align-items: center; padding: 22px 0; border-top: 2px solid var(--night-rule); }
@@ -369,7 +373,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   /* široký snímek by byl nečitelný: ukaž jen levou část */
   .shots .a img { height: 380px; object-fit: cover; object-position: 0 0; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
-  .flow li { padding: 16px; min-height: 130px; } .flow b { font-size: 17px; }
+  .flow > li { padding: 16px; min-height: 130px; } .flow b { font-size: 17px; }
   .kan { gap: 8px; } .kan > div { padding: 10px 8px; min-height: 230px; } .kan h3 { font-size: 14px; } .kan p { font-size: 14px; padding: 9px; overflow-wrap: anywhere; }
   .gens li { width: 62px; height: 62px; font-size: 18px; } .gens { min-height: 62px; }
   .who thead { font-size: 18px; } .who th, .who td { padding-right: 12px; } .who code { font-size: 14px; }
