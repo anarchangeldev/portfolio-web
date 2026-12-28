@@ -186,6 +186,12 @@ button, input, textarea { font: inherit; color: inherit; }
 .form input, .form textarea { width: 100%; border: 1.5px solid var(--muted); border-radius: 12px; background: #fff; padding: 12px 14px; font-weight: 400; }
 .form textarea { resize: vertical; min-height: 130px; }
 .form .btn { justify-self: start; }
+/* Short fields go in pairs. They stay level even when one of the labels wraps. */
+@media (min-width: 561px) {
+  .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form > * { grid-column: 1 / -1; }
+  .form > label:has(input) { grid-column: auto; align-self: end; }
+}
 .topics { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .topics legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
 .topics label { position: relative; display: block; }
