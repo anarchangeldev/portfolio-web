@@ -43,8 +43,8 @@ export function HeroOrbit() {
           <p className="lead">{tx(ui.hero.lead)}</p>
           <p className="cred"><a href="#experience">{current.role}, {current.name}</a> <span>{tx(ui.hero.before)} {before}</span></p>
           <p className="cred try">
-            <span>{tx(ui.hero.tryIt)}</span> {projects.filter((p) => p.repo && !p.isUnderConstruction).map((p, i) => (
-              <Fragment key={p.slug}>{i > 0 && <span>&nbsp;{tx(ui.hero.and)}&nbsp;</span>}<Link href={`/projects/${p.slug}`}>{p.name}</Link></Fragment>
+            <span>{tx(ui.hero.tryIt)}</span> {projects.filter((p) => p.repo).map((p, i, all) => (
+              <Fragment key={p.slug}>{i > 0 && <span>{i < all.length - 1 ? <>,&nbsp;</> : <>&nbsp;{tx(ui.hero.and)}&nbsp;</>}</span>}<Link href={`/projects/${p.slug}`}>{p.name}</Link></Fragment>
             ))}
           </p>
           <div className="say">

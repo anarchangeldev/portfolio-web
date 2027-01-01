@@ -111,7 +111,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .tiles .pic svg { width: 100%; height: 100%; }
 .tiles a:hover .pic, .tiles a:focus-visible .pic { translate: 0 -6px; box-shadow: 0 8px 0 var(--ink); }
 .tiles .title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.wip { background: var(--sun); color: var(--ink); border-radius: 9px; padding: 2px 10px; font-weight: 600; font-size: 14px; white-space: nowrap; margin-block: -3px; }
 .tiles p { margin-top: 5px; max-width: 34em; }
 .tiles .stack { color: var(--muted); font-size: 15px; }
 .top .stack { margin-top: 14px; font-weight: 600; }
@@ -138,7 +137,7 @@ html:not([data-projects='list']) .switch [value='bands'], [data-projects='list']
 .group p { grid-column: 1 / -1; margin-top: 3px; line-height: 1.45; }
 .group .stack, .group .go { color: var(--muted); font-size: 15px; }
 .group .go { font-weight: 600; white-space: nowrap; }
-.group .wip, .group .go { align-self: center; }
+.group .go { align-self: center; }
 
 [data-projects='list'] .group { --bg: var(--paper); padding-block: 0; }
 [data-projects='list'] .group .in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 20px 48px; padding-block: 34px; border-top: 2px solid var(--ink); }
@@ -153,7 +152,7 @@ html:not([data-projects='list']) .switch [value='bands'], [data-projects='list']
 [data-projects='list'] .group .pic { height: 70px; border-radius: 16px; }
 [data-projects='list'] .group .txt { padding: 0; }
 [data-projects='list'] .group p { grid-column: 1; }
-[data-projects='list'] .group :is(.go, .wip) { grid-area: 1 / 2 / 4; }
+[data-projects='list'] .group .go { grid-area: 1 / 2 / 4; }
 
 /* ─── Klidná část ────────────────────────────────────────────────────────── */
 .calm { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px 80px; }
@@ -329,38 +328,11 @@ html:not([data-projects='list']) .switch [value='bands'], [data-projects='list']
 .top .art svg { width: 100%; }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .cols p { margin-top: 8px; }
-.cols.short h2 { font-size: clamp(20px, 2vw, 25px); }
 .checks { list-style: disc; padding-left: 1.1em; margin-top: 12px; display: grid; gap: 8px; }
 .measure { max-width: 44em; }
-/* HashHeater: záře za plamenem a místo pro pásky */
-.t-heat:has(> .in > .top) { background-image: radial-gradient(circle at 74% 40%, var(--heat-lit), var(--heat) 58%); min-height: min(720px, 84svh); }
-.t-heat:has(> .in > .top) .top { margin-top: clamp(16px, 5vh, 60px); }
-/* Pásky přes obrazovku. Myš ani prst nechytají, klikání řeší components/site/Tapes.tsx.
-   Úhel se řídí tvarem okna, aby i na telefonu vyšlo X. */
-.tapes { position: fixed; inset: 0; z-index: 30; overflow: clip; pointer-events: none; }
-.tape {
-  --angle: clamp(27deg, atan2(100vh, 100vw) * .8, 52deg); --side: -1; --stripes: repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--tape) 14px 28px);
-  position: absolute; left: 50%; top: 50%; width: 170vmax; height: clamp(56px, 6vw, 78px); margin: calc(clamp(56px, 6vw, 78px) / -2) 0 0 -85vmax; padding: 0;
-  display: flex; align-items: center; justify-content: center; border: 0; overflow: hidden; pointer-events: none; rotate: var(--angle);
-  background: var(--stripes) 0 0 / 100% 20% no-repeat, var(--stripes) 0 100% / 100% 20% no-repeat, var(--tape); color: var(--ink);
-  font: 800 clamp(19px, 2.1vw, 27px)/1 var(--font-display); letter-spacing: .03em; white-space: nowrap; box-shadow: 0 12px 26px rgb(0 0 0 / .5);
-  animation: stick .75s .5s cubic-bezier(.2, .7, .2, 1) backwards;
-}
-.tape:nth-child(2) { --side: 1; --angle: clamp(-52deg, atan2(100vh, 100vw) * -.8, -27deg); animation-delay: .85s; }
-.tape.falling { animation: peel .95s cubic-bezier(.5, 0, .9, .6) forwards; }
-.tape:focus-visible { outline: 4px solid var(--calm); outline-offset: -4px; }
-.solid .tape.stuck { pointer-events: auto; }
-.on-tape, .on-tape * { cursor: pointer; }
-.diving .tape { animation-play-state: paused; }
-.head:has(.skip:focus) { z-index: 40; }
-@keyframes stick {
-  from { transform: translateX(calc(var(--side) * 110%)); }
-  70% { transform: translateX(0) scale(1.06); }
-}
-@keyframes peel {
-  22% { translate: 0 -14px; rotate: calc(var(--angle) - var(--side) * 4deg); }
-  to { translate: 0 calc(100vh + 60vw); rotate: calc(var(--angle) - var(--side) * 14deg); }
-}
+/* HashHeater: záře za plamenem */
+.t-heat:has(> .in > .top) { background-image: radial-gradient(circle at 74% 40%, var(--heat-lit), var(--heat) 58%); }
+
 /* Služby */
 .problems li { font-size: 20px; line-height: 1.4; font-weight: 600; padding-top: 16px; border-top: 3px solid var(--ink); }
 .cols .proof, .developers .proof { color: var(--muted); font-size: 16px; }
@@ -520,7 +492,7 @@ figcaption { margin-top: 12px; font-weight: 600; font-size: 18px; }
   [data-projects='list'] .group .pic { height: 60px; }
   [data-projects='list'] .group .pic svg { height: 100%; }
   [data-projects='list'] .group p { grid-column: 1 / -1; }
-  .group :is(.go, .wip), [data-projects='list'] .group :is(.go, .wip) { grid-area: auto; order: 1; justify-self: start; margin-block: 8px 0; }
+  .group .go, [data-projects='list'] .group .go { grid-area: auto; order: 1; justify-self: start; margin-block: 8px 0; }
   .posts a { grid-template-columns: 1fr; gap: 14px; }
   .layers li { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
   .brief div { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -665,7 +637,7 @@ html.diving { scroll-behavior: auto; }
 @page cv { size: A4; margin: 0; }
 @media print {
   body { background: #fff; }
-  .head, .foot, .cv-bar, .tapes { display: none; }
+  .head, .foot, .cv-bar { display: none; }
   .cv-band { background: none; padding: 0; }
   .cv { page: cv; --u: 1mm; width: 210mm; max-width: none; min-height: 297mm; margin: 0; border-radius: 0; font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

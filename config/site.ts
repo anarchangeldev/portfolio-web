@@ -24,8 +24,6 @@ export interface Project {
   says: Text;
   /** name of the public repository on GitHub */
   repo?: string;
-  /** gets a label, and tapes across its page */
-  isUnderConstruction?: true;
 }
 
 export const projects: Project[] = [
@@ -94,7 +92,6 @@ export const projects: Project[] = [
     },
     says: { cs: 'Topím. A počítám, kolik.', en: 'Heating. And keeping count.' },
     repo: 'hashheater',
-    isUnderConstruction: true,
   },
   {
     slug: 'server',
@@ -141,7 +138,7 @@ export const isDraft = ({ slug }: Pick<Project, 'slug'>) => slug in drafts;
 export const orbit: Slug[] = ['tabule', 'hashheater', 'avitus', 'tokward', 'sidequest', 'server', 'portfolio'];
 
 /** An entry in the list of all projects. Without a page of its own it has `href` and leads straight out. */
-export type Listed = Pick<Project, 'name' | 'stack' | 'tone' | 'blurb' | 'isUnderConstruction'> & ({ id: Slug; href?: undefined } | { id: 'dl'; href: string });
+export type Listed = Pick<Project, 'name' | 'stack' | 'tone' | 'blurb'> & ({ id: Slug; href?: undefined } | { id: 'dl'; href: string });
 
 export const listed: Listed[] = [
   ...projects.map((p) => ({ ...p, id: p.slug, href: undefined })),
@@ -234,11 +231,6 @@ export const ui = {
     lead: { cs: 'Věci, které stavím. Některé používám každý den, jiné se teprve rodí.', en: 'The things I build. Some I use every day, others are only just taking shape.' },
     view: { cs: 'Zobrazení', en: 'View' },
     views: { bands: { cs: 'Barevné pásy', en: 'Colour bands' }, list: { cs: 'Seznam', en: 'List' } } satisfies Record<ProjectView, Text>,
-  },
-  wip: { cs: 'Ve výstavbě', en: 'Under construction' },
-  tapes: {
-    note: { cs: 'Tahle stránka je ve výstavbě.', en: 'This page is under construction.' },
-    peel: [{ cs: 'Odlepit první pásku', en: 'Peel off the first tape' }, { cs: 'Odlepit druhou pásku', en: 'Peel off the second tape' }] as Text[],
   },
   news: {
     title: { cs: 'Co je nového', en: 'What’s new' },

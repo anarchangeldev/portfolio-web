@@ -21,7 +21,6 @@ export function ProjectTiles() {
                 </span>
                 <div className="title">
                   <h3>{p.name}</h3>
-                  {p.isUnderConstruction && <span className="wip">{tx(ui.wip)}</span>}
                 </div>
                 <p>{tx(p.blurb)}</p>
                 <p className="stack">{p.stack}</p>

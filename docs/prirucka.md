@@ -40,8 +40,7 @@ Než se sáhne na kód, Lukáš si odpoví. Claude si odpovědi nevymýšlí.
    - `says`: co projekt „řekne“ na úvodu a v terminálu, klidně vtip
    - `stack`: technologie oddělené čárkou a mezerou, terminál z nich skládá příkaz `skills`
 
-   Zařaď ho i do jedné skupiny v `categories`, jinak nebude na `/projects`. Rozdělaný projekt dostane
-   `isUnderConstruction`: štítek „Ve výstavbě“ a pásky přes stránku.
+   Zařaď ho i do jedné skupiny v `categories`, jinak nebude na `/projects`.
    Texty, které Lukáš ještě neschválil, patří do `config/drafts.ts`. Dokud tam projekt je, jeho stránka je `noindex`,
    chybí v mapě webu a nemá sdílecí obrázek. Na ostrý web s nimi nechoď. Po schválení je přesuň do `config/site.ts`.
 
@@ -178,11 +177,11 @@ Dnešní stránky kostru drží volně. Níž je u každé, co má v jakém poř
 
 ### HashHeater
 
-- Pořadí: Přímotop, který umí počítat, Co už umí, Co přijde (vedle sebe), Co je nového. Texty schválil Lukáš
-  28. 12. 2026. „Co přijde“ je plán, musí zůstat v budoucím čase.
-- Ukázka: žádná, místo ní je vtip s páskami. Dvě pásky přiletí a přelepí obrazovku do X, kliknutím se odlepí.
-- Jiné: má vlastní tmavé barvy podle své ikony. Pásky nikdy nesmí překážet: odkazy pod nimi fungují, z klávesnice jdou
-  odlepit taky a bez animací tam prostě jsou. Z Lukášovy skutečné aplikace sem nepatří nic: hodnoty, názvy počítačů ani snímky.
+- Pořadí: Přímotop, který umí počítat (snímky), Co už umí, Když je počítačů doma víc, Co zatím neumí, Co je nového,
+  Kam to míří, Až na dno.
+- Ukázka: žádná, místo ní jsou hned nahoře snímky.
+- Jiné: má vlastní tmavé barvy podle své ikony. Z Lukášovy skutečné aplikace sem nepatří nic: hodnoty, názvy počítačů
+  ani snímky. Obrázky jsou ze simulace (`hashheater --sim`), z `docs/media` v repozitáři HashHeateru.
 
 ### Server
 

@@ -6,7 +6,7 @@ import { siteConfig } from '@/config/content';
 import { useText } from './useText';
 
 const TERMINAL = '/terminal';
-const YEAR = 2026;
+const YEAR = 2027;
 
 /** `~` opens the terminal. */
 function useTerminalKey() {

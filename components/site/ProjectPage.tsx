@@ -19,7 +19,6 @@ import { Tree } from './demos/Tree';
 import { Voice } from './demos/Voice';
 import { Years } from './demos/Years';
 import { News } from './News';
-import { Tapes } from './Tapes';
 import { useText } from './useText';
 
 export function ProjectPage({ slug, releases }: { slug: Slug; releases: Releases }) {
@@ -34,7 +33,6 @@ export function ProjectPage({ slug, releases }: { slug: Slug; releases: Releases
     <>
       <SiteHead tone={project.tone} />
       <main id="obsah">
-        {project.isUnderConstruction && <Tapes />}
         <section className={`band t-${project.tone}`} style={{ paddingTop: 12 }}>
           <div className="in">
             <Link className="link" href="/projects">{tx(ui.back)}</Link>
@@ -491,13 +489,12 @@ function Avitus({ releases }: { releases: Releases }) {
       />
       <Band tone="paper">
         <H2 cs="Co neumí" en="What it can’t do" />
-        <p className="lead"><T cs="Staré písmo čte Claude s chybami, proto ty otazníky. Vyzkoušené je to na macOS a na jednom skutečném rodokmenu. Přímo na Windows to zatím nefunguje." en="Claude makes mistakes reading old handwriting, hence the question marks. It’s been tested on macOS and on one real family tree. It doesn’t run directly on Windows yet." /></p>
+        <p className="lead"><T cs="Staré písmo čte Claude s chybami, proto ty otazníky. Vyzkoušené je to na macOS a na jednom skutečném rodokmenu, na Windows zatím jen krátce." en="Claude makes mistakes reading old handwriting, hence the question marks. It’s been tested on macOS and on one real family tree, on Windows only briefly so far." /></p>
       </Band>
       <News tone="calm" releases={releases} />
       <Plans tone="mint" items={[
-        [plan.next, { cs: 'Verze pro Windows', en: 'A Windows version' }],
+        [plan.next, { cs: 'Okno místo terminálu', en: 'A window instead of the terminal' }],
         [plan.then,
-          { cs: 'Okno místo terminálu', en: 'A window instead of the terminal' },
           { cs: 'Kontrola cizího rodokmenu (GEDCOM) i bez AI. Najde třeba otce, co umřel před narozením syna.', en: 'Checking someone else’s family tree (GEDCOM), even without AI. Say, a father who died before his son was born.' },
           { cs: 'Rodinná kniha v PDF', en: 'A family book as a PDF' }],
         [plan.maybe,
@@ -507,7 +504,7 @@ function Avitus({ releases }: { releases: Releases }) {
       ]} />
       <Deep
         code={{
-          cs: `# instalace na macOS
+          cs: `# instalace
 uv tool install \\
   git+${siteConfig.socials.github}/${avitus.repo}
 avitus init ~/Rodokmen --name "Novákovi"
@@ -518,7 +515,7 @@ avitus persona candidates vy-000042
 # rozhodnutí má vždycky důvod
 avitus identify vy-000042 os-0007 \\
   --propose --reason "sedí věk i dům"`,
-          en: `# install on macOS
+          en: `# install
 uv tool install \\
   git+${siteConfig.socials.github}/${avitus.repo}
 avitus init ~/Rodokmen --name "Novákovi"
@@ -741,32 +738,104 @@ function Portfolio({ releases }: { releases: Releases }) {
   );
 }
 
-/** Sections of the HashHeater page. The last one is a plan, so it has to stay in the future tense. */
-const hashheaterSections: [title: Text, text: Text][] = [
-  [{ cs: 'Přímotop, který umí počítat', en: 'A space heater that can do maths' }, {
-    cs: 'Co si počítač vezme ze zásuvky, to nakonec skončí jako teplo v pokoji. Z jedné kilowatthodiny ho udělá stejně jako přímotop. Jenže přímotop u toho nic nespočítá.',
-    en: 'Whatever a computer takes from the socket ends up as heat in the room. One kilowatt-hour gives you as much of it as a space heater would. The space heater just doesn’t compute anything along the way.',
-  }],
-  [{ cs: 'Co už umí', en: 'What it does now' }, {
-    cs: 'Ukáže, kolik wattů zrovna topí, jak rychle se pokoj ohřeje a na kolik stupňů to vůbec může dotáhnout. A když je počítačů doma víc, sečte je dohromady.',
-    en: 'It shows how many watts are heating the room right now, how fast the room will warm up and how far it can get. With more computers at home, it adds them up.',
-  }],
-  [{ cs: 'Co přijde', en: 'What’s next' }, {
-    cs: 'Dát tomu teplu práci. Buď si na sebe počítač něco vydělá, nebo bude počítat pro vědu a pomůže světu. Topit bude tak jako tak.',
-    en: 'Giving that heat a job. The computer either earns a little back, or crunches numbers for science and helps the world. It’ll be warm either way.',
-  }],
-];
-
 function HashHeater({ releases }: { releases: Releases }) {
-  const tx = useText();
   return (
     <>
       <Band tone="heat">
-        <div className="cols short">
-          {hashheaterSections.map(([title, text]) => <div key={title.en}><h2>{tx(title)}</h2><p>{tx(text)}</p></div>)}
+        <H2 cs="Přímotop, který umí počítat" en="A space heater that can do maths" />
+        <p className="lead measure"><T
+          cs="Co si počítač vezme ze zásuvky, to nakonec skončí jako teplo v pokoji. Z jedné kilowatthodiny ho udělá stejně jako přímotop. Jenže přímotop u toho nic nespočítá."
+          en="Whatever a computer takes from the socket ends up as heat in the room. One kilowatt-hour gives you as much of it as a space heater would. The space heater just doesn’t compute anything along the way." /></p>
+        <div className="shots">
+          <Shot className="a" file="hashheater-topeni" width={1800} height={1111}
+            alt={{ cs: 'Hlavní obrazovka: plamen, 43 wattů, odhad teploty v pokoji a přirovnání ke svíčce', en: 'Main screen: a flame, 43 watts, the estimated room temperature and a comparison with a candle' }}
+            caption={{ cs: 'Kolik to zrovna topí a kam až se pokoj dostane. Hodnoty na obrázcích jsou simulované.', en: 'How much it heats right now and how warm the room can get. The values in the pictures are simulated.' }} />
+          <Shot className="b" file="hashheater-pokoj" width={1000} height={1078}
+            alt={{ cs: 'Nákres pokoje, ve kterém se dá kliknout na každou stěnu, okno i dveře', en: 'A drawing of a room where every wall, window and door can be clicked' }}
+            caption={{ cs: 'Klikneš na stěnu a řekneš, co je za ní', en: 'Click a wall and say what is behind it' }} />
+          <Shot className="c" file="hashheater-pocitace" width={1400} height={1133}
+            alt={{ cs: 'Dva počítače v jedné pracovně a jejich teplo dohromady', en: 'Two computers in one office and their heat added up' }}
+            caption={{ cs: 'Víc počítačů, jedna místnost, jeden součet', en: 'More computers, one room, one total' }} />
         </div>
       </Band>
+      <Facts
+        title={{ cs: 'Co už umí', en: 'What it does now' }}
+        items={[
+          [{ cs: 'Odhadne pokoj', en: 'It estimates the room' }, { cs: 'Řekne, kolik je v pokoji stupňů, jak rychle se ohřeje a na kolik to vůbec jde dotáhnout. Teploměr k tomu nepotřebuje.', en: 'It tells you the temperature, how fast the room warms up and how far it can get. No thermometer needed.' }],
+          [{ cs: 'Nechá se opravit', en: 'It takes corrections' }, { cs: 'Napíšeš, kolik je doopravdy, a příští odhad je lepší. Počítá i s větráním, lidmi a kočkou.', en: 'Type in the real temperature and the next estimate gets better. It also counts airing, people and the cat.' }],
+          [{ cs: 'Dá teplu práci', en: 'It gives the heat a job' }, { cs: 'Počítač může počítat pro vědu přes Folding@home, těžit, nebo prostě jen topit. Když spustíš hru, těžba počká.', en: 'The computer can crunch numbers for science with Folding@home, mine, or simply heat. Start a game and mining waits.' }],
+        ]}
+      />
+      <Band tone="dark">
+        <H2 cs="Když je počítačů doma víc" en="More than one computer at home" />
+        <Steps items={[
+          [{ cs: 'Najdou se', en: 'They find each other' }, { cs: 'Samy, v domácí síti.', en: 'On their own, on the home network.' }],
+          [{ cs: 'Porovnáš čísla', en: 'You compare digits' }, { cs: 'Na obou je stejných šest. Potvrdíš a hotovo.', en: 'Both show the same six. Confirm and done.' }],
+          [{ cs: 'Sdílejí pokoj', en: 'They share the room' }, { cs: 'Opravu nebo větrání zadáš na jednom, vědí to všechny.', en: 'Enter a correction or airing on one, and all of them know.' }],
+          [{ cs: 'Zastoupí se', en: 'They stand in' }, { cs: 'Hlavní počítač zhasne a jiný to vezme za něj.', en: 'The main computer goes off and another takes over.' }],
+        ]} />
+        <p className="note"><T cs="Sdílení je vypnuté, dokud ho nezapneš. Kdo v pokoji je, cizí počítač v síti neuvidí." en="Sharing is off until you turn it on. Other computers on the network can’t see who is in the room." /></p>
+      </Band>
+      <Facts
+        title={{ cs: 'Co zatím neumí', en: 'What it can’t do yet' }}
+        items={[
+          [{ cs: 'Držet teplotu', en: 'Hold a temperature' }, { cs: 'Topení zapínáš a vypínáš sám. Termostat teprve přijde.', en: 'You turn the heating on and off yourself. A thermostat is still to come.' }],
+          [{ cs: 'Topit grafikou jen tak', en: 'Heat with the GPU alone' }, { cs: 'Bez těžby a vědy topí jen procesor.', en: 'Without mining or science, only the processor heats.' }],
+          [{ cs: 'Hue a Home Assistant', en: 'Hue and Home Assistant' }, { cs: 'Podpora v něm je, ale na skutečných zařízeních ji ještě nikdo nezkusil.', en: 'The support is there, but nobody has tried it on real devices yet.' }],
+        ]}
+      />
       <News tone="heat" releases={releases} />
+      <Plans tone="heat" items={[
+        [plan.next,
+          { cs: 'Termostat, který pohlídá teplotu sám', en: 'A thermostat that keeps the temperature by itself' },
+          { cs: 'Tichý režim na noc', en: 'A quiet mode for the night' }],
+        [plan.then,
+          { cs: 'Aby bylo ráno v sedm teplo', en: 'A warm room at seven in the morning' },
+          { cs: 'Topit, když je elektřina levná', en: 'Heating when electricity is cheap' }],
+        [plan.maybe,
+          { cs: 'Domluva s hlavicemi na radiátorech', en: 'Working together with radiator valves' }],
+      ]} />
+      <Deep
+        code={{
+          cs: `# v terminálu, i s ohněm
+hashheater
+
+# přehled v prohlížeči, localhost:7878
+hashheater serve
+
+# které senzory našel
+hashheater detect
+
+# jak moc se odhad pokoje pletl
+hashheater model-report
+
+# cokoli z toho bez skutečného topení
+hashheater --sim serve`,
+          en: `# in the terminal, fire included
+hashheater
+
+# dashboard in the browser, localhost:7878
+hashheater serve
+
+# which sensors it found
+hashheater detect
+
+# how far off the room estimate was
+hashheater model-report
+
+# any of it without real heating
+hashheater --sim serve`,
+        }}
+        note={{ cs: 'Když přestanou chodit teploty, přestane topit. Nehádá.', en: 'When the temperatures stop coming, it stops heating. It doesn’t guess.' }}
+        specs={[
+          [{ cs: 'Model pokoje', en: 'Room model' }, { cs: 'Stěny, okna, strop a podlaha, u každé plochy vlastní ztráta a teplota za ní. Odhad říká i to, o kolik se může plést.', en: 'Walls, windows, ceiling and floor, each with its own loss and the temperature behind it. The estimate also says how far off it may be.' }],
+          [{ cs: 'Pojistka', en: 'Guard' }, { cs: 'Zátěž skončí při 83 °C na grafice, 90 °C na procesoru a 70 °C na disku. Meze jdou změnit.', en: 'The load stops at 83 °C on the GPU, 90 °C on the CPU and 70 °C on a drive. The limits can be changed.' }],
+          [{ cs: 'Když program spadne', en: 'If it crashes' }, { cs: 'Topení i těžba skončí s ním. Folding@home je samostatný program a běží dál.', en: 'Heating and mining end with it. Folding@home is a separate program and carries on.' }],
+          [{ cs: 'Spojení počítačů', en: 'Links' }, { cs: 'Šifrované protokolem Noise. Heslo si vymyslí sám.', en: 'Encrypted with the Noise protocol. It makes up the password itself.' }],
+          [{ cs: 'Kde běží', en: 'Runs on' }, { cs: 'Windows, macOS a Linux. Okno, terminál nebo prohlížeč.', en: 'Windows, macOS and Linux. A window, the terminal or a browser.' }],
+          [{ cs: 'Licence', en: 'Licence' }, { cs: 'MIT', en: 'MIT' }],
+        ]}
+      />
     </>
   );
 }

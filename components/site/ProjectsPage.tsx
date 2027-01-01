@@ -47,14 +47,13 @@ export function ProjectsPage() {
 
 function Card({ project }: { project: Listed }) {
   const tx = useText();
-  const { id, name, stack, tone, blurb, isUnderConstruction } = project;
+  const { id, name, stack, tone, blurb } = project;
   return (
     <Target project={project}>
       <span data-tile className={`pic t-${tone}`}><Art slug={id} /></span>
       <div className="txt">
         <h3>{name}</h3>
         {project.href && <span className="go">GitHub <span aria-hidden="true">↗</span></span>}
-        {isUnderConstruction && <span className="wip">{tx(ui.wip)}</span>}
         <p>{tx(blurb)}</p>
         <p className="stack">{stack}</p>
       </div>
